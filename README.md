@@ -8,7 +8,8 @@ Personal site and CV for [ligouras.com](https://ligouras.com), built with Astro 
 - **Astro** static site with OLED dark theme (`#09090b`), `Archivo` + `Space Grotesk` typography, and `#2563eb` accent
 - **Build-time GitHub activity:** `src/lib/github-contributions.ts` fetches the 365-day contribution heatmap (without listing repos)
 - **CV PDF generation:** `scripts/generate-cv.mjs` prints `/cv/` to `dist/ligouras-cv.pdf` via headless Chrome/Chromium
-- **Unlisted static subpaths:** `hashimoto/`, `job/`, and `CNAME` are copied into `dist/` by `scripts/copy-static.mjs`
+- **Unlisted static subpaths:** `hashimoto/`, `job/`, `theology/`, and `CNAME` are copied into `dist/` by `scripts/copy-static.mjs`
+- **Theology paper:** `theology/index.html` (and its PDF) is generated locally from the paper's Typst sources with `npm run theology` (needs `typst`; set `THEO_SRC` to override the source path) and committed, since CI has no access to the source
 
 ## Local development
 

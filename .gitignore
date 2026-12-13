@@ -15,6 +15,7 @@
 
 # Book source files
 *.pdf
+!theology/*.pdf
 *.epub
 
 # Astro build & dependencies
