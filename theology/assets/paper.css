@@ -233,6 +233,7 @@ main { padding: 0 max(var(--gutter), env(safe-area-inset-right)) env(safe-area-i
 .toc li.d1 a .num { min-width: 1.1rem; }
 .toc li a.current { color: var(--accent); }
 .toc li a.current .num { color: var(--accent); }
+.toc li.d2 { display: none; }
 
 body.toc-open .toc {
   position: fixed; inset: auto 0 0 0; z-index: 40; max-width: none; padding: 0;
@@ -268,7 +269,7 @@ blockquote {
 
 sup { line-height: 0; }
 .fnref a {
-  position: relative; display: inline-block; padding: 0.15em 0.1em 0.15em 0.04em; margin: -0.15em 0;
+  position: relative; display: inline; padding: 0.15em 0.1em 0.15em 0.04em;   /* inline: no line break before the marker */
   border-radius: 4px; text-align: center; text-decoration: none;
   font: 600 0.68rem/1 var(--sans); vertical-align: 0.35em;
   -webkit-tap-highlight-color: transparent;
@@ -307,6 +308,30 @@ sup { line-height: 0; }
 .sheet-head .btn { margin-right: -0.6rem; }
 .sheet-body { font-size: 0.95rem; line-height: 1.6; }
 .sheet-body a { color: inherit; text-decoration-color: var(--rule); }
+/* ---------- Footnote popover (wider screens) ---------- */
+.pop {
+  position: absolute; z-index: 35;
+  padding: 12px 16px 14px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  font-size: 0.86rem; line-height: 1.55;
+  animation: pop-down 0.14s ease-out;
+}
+.pop.above { animation-name: pop-up; }
+.pop:focus { outline: none; }
+.pop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop-n { margin-bottom: 4px; color: var(--muted); font: 600 11px/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.pop-body a { color: inherit; text-decoration: none; }
+.pop-body a:hover { color: var(--accent); text-decoration: underline; }
+.pop-arrow {
+  position: absolute; top: -7px; width: 12px; height: 12px; margin-left: -6px;
+  background: var(--surface); border-left: 1px solid var(--rule); border-top: 1px solid var(--rule);
+  transform: rotate(45deg);
+}
+.pop.above .pop-arrow { top: auto; bottom: -7px; transform: rotate(225deg); }
+@keyframes pop-down { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes pop-up { from { opacity: 0; transform: translateY(4px); } }
+
 .scrim { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.32); animation: fade 0.2s; }
 
 @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
@@ -322,10 +347,58 @@ sup { line-height: 0; }
   article p { text-align: justify; }
 }
 
+/* ---------- Desktop: TOC as a toggled left sidebar (like an editor's outline) ---------- */
+@media (min-width: 1080px) {
+  :root { --side-w: 300px; }
+  .toc {
+    position: fixed; z-index: 10;
+    top: calc(var(--bar-h) + env(safe-area-inset-top)); bottom: 0; left: 0;
+    width: var(--side-w); max-width: none; margin: 0;
+    padding: 20px 12px 40px 16px;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    background: var(--bg); border-right: 1px solid var(--rule);
+    transition: transform 0.22s ease, visibility 0s linear 0s;
+  }
+  .sidebar-closed .toc { transform: translateX(-100%); visibility: hidden; transition: transform 0.22s ease, visibility 0s linear 0.22s; }
+  .toc-head { padding: 0 8px 6px; }
+  .toc-head h2 { font-size: 12px; }
+  .toc ol { margin-top: 4px; }
+  .toc li a {
+    position: relative; gap: 8px; padding: 7px 8px; border-radius: 8px;
+    font-size: 14px; line-height: 1.35;
+  }
+  .toc li a:hover { background: var(--accent-soft); }
+  .toc li.d1 a { padding-left: 28px; font-size: 13.5px; }
+  .toc li.d2 { display: block; }
+  .toc li.d2 a { padding: 5px 8px 5px 46px; color: var(--muted); font-size: 13px; }
+  .toc li a .num { min-width: 22px; }
+  .toc li.d1 a .num, .toc li.d2 a .num { min-width: 16px; }
+  .toc li a.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .toc li a.current::before {
+    content: ""; position: absolute; left: -16px; top: 6px; bottom: 6px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--accent);
+  }
+
+  /* The text stays centred on the page; it only moves right when the open sidebar would cover it.
+     Percent margins resolve against main's width, so this needs no JS. */
+  main { padding-inline: 3rem; }
+  .cover, article, .notes, .bib, .foot {
+    margin-right: auto;
+    margin-left: max(calc((100% - var(--measure)) / 2), calc(var(--side-w) - 1rem));
+    max-width: min(var(--measure), calc(100% - var(--side-w) + 1rem));
+    transition: margin-left 0.22s ease, max-width 0.22s ease;
+  }
+  .sidebar-closed :is(.cover, article, .notes, .bib, .foot) {
+    margin-left: calc((100% - var(--measure)) / 2);
+    max-width: var(--measure);
+  }
+  .bar { z-index: 20; }
+}
+
 /* ---------- Print ---------- */
 @media print {
   :root { --size: 11pt; --bg: #fff; --text: #000; --muted: #444; --accent: #000; --rule: #bbb; }
-  .bar, .toc, .pdf, .sheet, .scrim, .skip { display: none !important; }
+  .bar, .toc, .pdf, .sheet, .pop, .scrim, .skip { display: none !important; }
   main { padding: 0; }
   a { text-decoration: none; }
   h2, h3, h4 { break-after: avoid; }

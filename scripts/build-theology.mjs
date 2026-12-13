@@ -33,7 +33,8 @@ const meta = {
   professor: field("professor"),
   course: field("course"),
   courseTitle: field("course-title"),
-  date: field("date"),
+  // The page shows the final-submission month; paper.typ still carries the draft's date.
+  date: process.env.THEO_DATE ?? "Δεκέμβριος 2026",
 };
 const sections = [...paper.matchAll(/^#include "(sections\/[^"]+\.typ)"/gm)].map((m) => m[1]);
 // Text replacements paper.typ applies to the bibliography (e.g. TDNT «10 vols.»)
@@ -139,7 +140,7 @@ const addHeading = (level, inner, idOverride) => {
   const m = inner.match(/^([IVXLC]+\.|[Α-Ω]\.|\d+\.)\s+([\s\S]*)$/);
   const num = m ? m[1] : "";
   const text = m ? m[2] : inner;
-  if (depth <= 1) toc.push({ depth, id, num, text });
+  if (depth <= 2) toc.push({ depth, id, num, text });   // depth 2 only shows in the desktop sidebar
   return `<h${level} id="${id}">${num ? `<span class="num">${num}</span> ` : ""}${text}</h${level}>`;
 };
 body = body.replace(headingRe, (_, level, inner) => addHeading(Number(level), inner));
@@ -153,7 +154,7 @@ const words = body.replace(/<sup[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, " ").
 const minutes = Math.max(1, Math.round(words / 200));
 
 const tocHtml = toc
-  .map((t) => `<li class="d${t.depth}"><a href="#${t.id}"><span class="num">${t.num}</span> ${t.text}</a></li>`)
+  .map((t) => `<li class="d${t.depth}"><a href="#${t.id}"><span class="num">${t.num}</span> <span>${t.text}</span></a></li>`)
   .join("\n          ");
 
 // ---------- PDF ----------
@@ -180,7 +181,7 @@ const page = `<!DOCTYPE html>
   <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/paper.css">
-  <script>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t;var s=localStorage.getItem("theo-size");if(s)document.documentElement.style.setProperty("--size",s+"px")}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t;var s=localStorage.getItem("theo-size");if(s)document.documentElement.style.setProperty("--size",s+"px");if(localStorage.getItem("theo-sidebar")==="closed")document.documentElement.classList.add("sidebar-closed")}catch(e){}</script>
   <script src="assets/paper.js" defer></script>
 </head>
 <body>
