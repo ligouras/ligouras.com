@@ -177,8 +177,8 @@ const page = `<!DOCTYPE html>
   <meta name="author" content="${esc(meta.author)}">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/paper.css">
   <script>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t;var s=localStorage.getItem("theo-size");if(s)document.documentElement.style.setProperty("--size",s+"px");if(localStorage.getItem("theo-sidebar")==="closed")document.documentElement.classList.add("sidebar-closed")}catch(e){}</script>

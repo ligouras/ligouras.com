@@ -12,7 +12,7 @@
     root.dataset.theme = next;
     store("theo-theme", next);
     var meta = document.querySelectorAll('meta[name="theme-color"]');
-    meta.forEach(function (m) { m.content = next === "dark" ? "#121110" : "#f7f4ee"; m.removeAttribute("media"); });
+    meta.forEach(function (m) { m.content = next === "dark" ? "#171513" : "#f8f5ef"; m.removeAttribute("media"); });
   });
 
   // ---------- Text size: panel with A−/A+ and a 5-step slider ----------
