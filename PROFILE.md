@@ -2,7 +2,7 @@
 name: Spyros Ligouras
 fullName: Spyridon Antonios Ligouras
 brand: ligouras
-title: Senior Cloud & Software Engineer
+title: Senior Cloud & DevOps Engineer
 headline: DevOps | CloudOps | SecOps
 location: Athens, Greece
 email: spyros@ligouras.com
@@ -12,7 +12,7 @@ githubUsername: ligouras
 linkedin: https://www.linkedin.com/in/spyrosligouras
 x: https://x.com/ligouras
 summary: >-
-  Senior Cloud & Software Engineer with 20+ years across cloud infrastructure,
+  Software Engineer with 20+ years across cloud infrastructure,
   DevOps, network telemetry, and web security. Partner at LL Cloud (devop.sh),
   Co-Founder of LinkSentry (linksentry.io), and Senior Cloud Engineer at GRNET.
 ---

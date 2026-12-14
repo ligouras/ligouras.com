@@ -72,7 +72,7 @@ export interface Profile {
   name: string;
   fullName: string;
   brand: string;
-  /** Job title, e.g. "Senior Cloud & Software Engineer". */
+  /** Job title, e.g. "Software Engineer". */
   title: string;
   /** Focus areas separated by "|", e.g. "DevOps | CloudOps | SecOps". */
   headline: string;

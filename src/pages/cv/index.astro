@@ -16,7 +16,7 @@ const focusAreas = profile.headline
   .filter(Boolean);
 
 const pageTitle = `${profile.name} — Curriculum Vitae`;
-const description = `Curriculum Vitae of ${profile.name}, ${profile.title} (${focusAreas.join(", ")}).`;
+const description = `Curriculum Vitae of ${profile.name}, ${profile.title}.`;
 const pageUrl = new URL("/cv/", Astro.site ?? profile.website).href;
 const ogImage = new URL("/og.jpg", Astro.site ?? profile.website).href;
 
