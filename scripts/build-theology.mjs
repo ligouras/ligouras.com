@@ -1,19 +1,20 @@
-// Builds the unlisted /theology/ page from the Typst sources of the paper
+// Builds the unlisted /grbc/theology/ page from the Typst sources of the paper
 // «Το Έλεος του Θεού» (kept outside this repo).
 //
 //   npm run theology                         # default source dir below
 //   THEO_SRC=/path/to/theo1 npm run theology
 //
 // Needs `typst` (>= 0.13, HTML export) on PATH. Not part of `npm run build`: CI has no
-// access to the source, so the generated theology/index.html (+ PDF) is committed.
+// access to the source, so the generated grbc/theology/index.html (+ PDF) is committed.
+// Shared styles, script and fonts live in grbc/assets and grbc/fonts (also used by grbc/index.html).
 
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const SRC = resolve(process.env.THEO_SRC ?? "/Users/ligouras/Desktop/GRBC/ARME101/theo1");
-const OUT_DIR = resolve(process.cwd(), "theology");
+const OUT_DIR = resolve(process.cwd(), "grbc/theology");
 const PDF_NAME = "ligouras-to-eleos-tou-theou.pdf";
 
 if (!existsSync(join(SRC, "paper.typ"))) {
@@ -160,6 +161,7 @@ const tocHtml = toc
 // ---------- PDF ----------
 let pdfLink = "";
 if (existsSync(join(SRC, "paper.pdf"))) {
+  mkdirSync(OUT_DIR, { recursive: true });
   copyFileSync(join(SRC, "paper.pdf"), join(OUT_DIR, PDF_NAME));
   pdfLink = `<a class="pdf" href="${PDF_NAME}" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>PDF</a>`;
 }
@@ -179,12 +181,12 @@ const page = `<!DOCTYPE html>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
-  <link rel="preload" href="fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/paper.css">
+  <link rel="preload" href="../fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/paper.css">
   <script>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t;var s=localStorage.getItem("theo-size");if(s)document.documentElement.style.setProperty("--size",s+"px");if(localStorage.getItem("theo-sidebar")==="closed")document.documentElement.classList.add("sidebar-closed")}catch(e){}</script>
-  <script src="assets/paper.js" defer></script>
+  <script src="../assets/paper.js" defer></script>
 </head>
-<body>
+<body class="paper">
 <a class="skip" href="#text">Μετάβαση στο κείμενο</a>
 <header class="bar" id="bar">
   <button class="btn" id="toc-btn" aria-controls="toc" aria-expanded="false" aria-label="Περιεχόμενα">
@@ -217,6 +219,7 @@ const page = `<!DOCTYPE html>
 
 <main id="top">
   <header class="cover">
+    <a class="crumb" href="../">Ελληνικό Βιβλικό Κολέγιο</a>
     <p class="kicker">${esc(meta.course)} · ${esc(meta.courseTitle)}</p>
     <h1>${esc(meta.title)}</h1>
     <p class="byline">${esc(meta.author)}</p>
@@ -276,8 +279,9 @@ ${body}
 </html>
 `;
 
+mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(join(OUT_DIR, "index.html"), page);
 console.log(
-  `theology/index.html: ${sections.length} sections, ${noteCount} notes, ${bibN} references, ${divs} block quotes, ~${words} words` +
+  `grbc/theology/index.html: ${sections.length} sections, ${noteCount} notes, ${bibN} references, ${divs} block quotes, ~${words} words` +
     (pdfLink ? `; copied ${PDF_NAME}` : ""),
 );

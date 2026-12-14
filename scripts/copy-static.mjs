@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 const root = process.cwd();
 const dist = resolve(root, "dist");
 
-const passthroughEntries = ["CNAME", "hashimoto", "job", "theology"];
+const passthroughEntries = ["CNAME", "hashimoto", "job", "grbc", "theology"];
 
 for (const entry of passthroughEntries) {
   const src = resolve(root, entry);

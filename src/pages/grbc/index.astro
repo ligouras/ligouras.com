@@ -1,0 +1,161 @@
+---
+// Unlisted Greek Bible College hub (/grbc/). Not linked from the site; noindex.
+// Content lives in src/data/grbc.ts. Styles are shared with the papers: /grbc/assets/paper.css.
+import { certificate, semesters, show, works } from "../../data/grbc";
+
+type Status = "done" | "progress" | "todo";
+
+const taken = new Map<string, { current: boolean }>();
+for (const s of semesters) for (const c of s.courses) taken.set(c.code, { current: !!s.current });
+const electives = semesters.flatMap((s) => s.courses.filter((c) => c.elective).map(() => !!s.current));
+
+const slots = certificate.slots.map((slot) => {
+  let status: Status = "todo";
+  if (slot.code === "elective") {
+    if (electives.includes(false)) status = "done";
+    else if (electives.length) status = "progress";
+  } else if (slot.code && taken.has(slot.code)) {
+    status = taken.get(slot.code)!.current ? "progress" : "done";
+  }
+  return { ...slot, status };
+});
+const count = (s: Status) => slots.filter((x) => x.status === s).length;
+const done = count("done"), progress = count("progress"), todo = count("todo");
+const remaining = slots.filter((x) => x.status === "todo").map((x) => x.title);
+const order: Status[] = ["done", "progress", "todo"];
+const bar = [...slots].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+
+const workByCourse = new Map(works.map((w) => [w.course, w]));
+const courseTitle = new Map(semesters.flatMap((s) => s.courses.map((c) => [c.code, c.title] as const)));
+---
+
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ελληνικό Βιβλικό Κολέγιο · Σπύρος Λιγούρας</title>
+    <meta name="description" content="Εργασίες και πορεία σπουδών στο Ελληνικό Βιβλικό Κολέγιο." />
+    <meta name="author" content="Σπύρος Λιγούρας" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/grbc/fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/grbc/assets/paper.css" />
+    <script is:inline>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="hub">
+    <header class="bar">
+      <button class="btn" id="theme-btn" aria-label="Φωτεινό ή σκοτεινό θέμα">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
+      </button>
+    </header>
+
+    <main>
+      <header class="cover">
+        <p class="kicker">Σπύρος Λιγούρας</p>
+        <h1>Ελληνικό Βιβλικό Κολέγιο</h1>
+        <p class="lede">Εργασίες από τις σπουδές μου στο Ελληνικό Πρόγραμμα, με μερική φοίτηση.</p>
+      </header>
+
+      <section class="entries" aria-labelledby="works-h">
+        <h2 id="works-h">Εργασίες</h2>
+        {works.map((w) => (
+          <article class="entry">
+            <p class="kicker">{w.course}{courseTitle.has(w.course) && ` · ${courseTitle.get(w.course)}`}</p>
+            <h3><a href={w.href}>{w.title}</a></h3>
+            <p class="desc">{w.summary}</p>
+            <p class="meta">
+              <span>{w.date}</span>
+              {w.readingTime && <span>{w.readingTime}</span>}
+            </p>
+          </article>
+        ))}
+      </section>
+
+      {show.studies && (
+        <section class="studies" aria-labelledby="studies-h">
+          <h2 id="studies-h">Πορεία σπουδών</h2>
+
+          {show.progress && (
+            <div class="progress-card">
+              <div class="progress-head">
+                <span class="progress-label">{certificate.label}</span>
+                <span class="progress-count">{done} / {slots.length}</span>
+              </div>
+              <div
+                class="segments"
+                role="img"
+                aria-label={`${done} ολοκληρωμένα, ${progress} σε εξέλιξη, ${todo} απομένουν`}
+              >
+                {bar.map((s) => <span class={`s-${s.status}`} title={s.title}></span>)}
+              </div>
+              <p class="legend">
+                <span class="k s-done">{done} ολοκληρωμένα</span>
+                {progress > 0 && <span class="k s-progress">{progress} σε εξέλιξη</span>}
+                {todo > 0 && <span class="k s-todo">{todo} απομένουν</span>}
+              </p>
+              {remaining.length > 0 ? (
+                <p class="remaining">Απομένουν: {remaining.join(", ")}</p>
+              ) : (
+                <p class="remaining">Επόμενος στόχος: {certificate.next}</p>
+              )}
+            </div>
+          )}
+
+          {semesters.map((s) => (
+            <section class="term" aria-label={s.label}>
+              <h3>
+                {s.label}
+                {s.current && <span class="badge">τρέχον</span>}
+              </h3>
+              <ul>
+                {s.courses.map((c) => {
+                  const w = workByCourse.get(c.code);
+                  return (
+                    <li class={w ? "course has-work" : "course"}>
+                      <span class="code">{c.code}</span>
+                      <span class="title">
+                        {c.title}
+                        {(c.intensive || c.elective) && (
+                          <span class="tags">
+                            {c.intensive && <span>εντατικό</span>}
+                            {c.elective && <span>επιλογής</span>}
+                          </span>
+                        )}
+                      </span>
+                      {w && <a class="work-link" href={w.href} aria-label={`Εργασία: ${w.title}`}>Εργασία →</a>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </section>
+      )}
+
+      <footer class="foot">
+        <p>
+          Το τριετές <a href="https://www.grbc.gr/elliniko-programma/">Ελληνικό Πρόγραμμα</a> του{" "}
+          <a href="https://www.grbc.gr/">Ελληνικού Βιβλικού Κολεγίου</a> είναι πιστοποιημένο από το European Council for Theological Education (EQF επίπεδο 6).
+        </p>
+        <p>Σπύρος Λιγούρας · <a href="/">ligouras.com</a></p>
+      </footer>
+    </main>
+
+    <script is:inline>
+      document.getElementById("theme-btn").addEventListener("click", function () {
+        var root = document.documentElement;
+        var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var next = cur === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theo-theme", next); } catch (e) {}
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+          m.content = next === "dark" ? "#171513" : "#f8f5ef";
+          m.removeAttribute("media");
+        });
+      });
+    </script>
+  </body>
+</html>
