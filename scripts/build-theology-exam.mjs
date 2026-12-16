@@ -22,14 +22,15 @@ const OUT = join(OUT_DIR, "index.html");
 const THEME_KEY = "theology-exam-theme";
 
 // Sidebar labels, by source file. Files not listed here still appear, labelled from their H1.
+// The notes letter their sections (Α–ΣΤ); the page names them instead.
 const LABELS = {
   "00-INDEX.md": ["Επισκόπηση", "Χάρτης, καθηγητής, πλάνο μελέτης"],
-  "01-prolegomena-apokalypsi.md": ["Α · Προλεγόμενα", "Αποκάλυψη (Εβδ. 1–5)"],
-  "02-triada.md": ["Β · Αγία Τριάδα", "Εβδ. 6–8"],
-  "03-idiotites-methodologia.md": ["Γ · Ιδιότητες", "Αναλογία, απλότητα, αγάπη (Εβδ. 9–11)"],
-  "04-eidikes-idiotites.md": ["Δ · Επιμέρους ιδιότητες", "Χάρη, αγιότητα, έλεος, δικαιοσύνη, σοφία"],
-  "05-glossario-theologoi-choria.md": ["Ε · Λεξιλόγιο", "Όροι, θεολόγοι, χωρία"],
-  "06-epanaliptiko-kai-erotiseis.md": ["ΣΤ · Επανάληψη", "SOS checklist & ερωτήσεις"],
+  "01-prolegomena-apokalypsi.md": ["Προλεγόμενα", "Αποκάλυψη (Εβδ. 1–5)"],
+  "02-triada.md": ["Αγία Τριάδα", "Εβδ. 6–8"],
+  "03-idiotites-methodologia.md": ["Ιδιότητες", "Αναλογία, απλότητα, αγάπη (Εβδ. 9–11)"],
+  "04-eidikes-idiotites.md": ["Επιμέρους ιδιότητες", "Χάρη, αγιότητα, έλεος, δικαιοσύνη, σοφία"],
+  "05-glossario-theologoi-choria.md": ["Λεξιλόγιο", "Όροι, θεολόγοι, χωρία"],
+  "06-epanaliptiko-kai-erotiseis.md": ["Επανάληψη", "SOS checklist & ερωτήσεις"],
 };
 
 if (!existsSync(SRC)) {
@@ -46,6 +47,8 @@ if (!files.length) {
   process.exit(1);
 }
 
+// Sections in file order after the overview: 01-… is Α, 02-… is Β, and so on.
+const SECTION_LETTERS = ["Α", "Β", "Γ", "Δ", "Ε", "ΣΤ"];
 const idOf = (file) => file.replace(/^\d\d-/, "").replace(/\.md$/, "").toLowerCase();
 const ids = new Map(files.map((f) => [f, idOf(f)]));
 
@@ -65,6 +68,15 @@ const sections = files.map((file) => {
     const label = text === target && LABELS[target] ? LABELS[target][0] : text;
     return `[${label}](#${ids.get(target)})`;
   });
+  // The notes letter their sections («Ενότητα Α: …»); the page drops the letter from each title
+  // and turns a mention of another section by letter into a link to it.
+  md = md
+    .replace(/^(#\s+)Ενότητα (?:Α|Β|Γ|Δ|Ε|ΣΤ):\s*/m, "$1")
+    .replace(/(Ε|ε)νότητα (Α|Β|Γ|Δ|Ε|ΣΤ)(?![\p{L}])/gu, (m, e, letter) => {
+      const prefix = String(SECTION_LETTERS.indexOf(letter) + 1).padStart(2, "0") + "-";
+      const target = files.find((f) => f.startsWith(prefix));
+      return target && LABELS[target] ? `${e}νότητα «[${LABELS[target][0]}](#${ids.get(target)})»` : m;
+    });
   // The notes cite their private working files (`KYLE.md`, `SYLLABUS.md`, …); the page names
   // what they are instead, and the overview's file-map table is headed by section, not file.
   md = md
