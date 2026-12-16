@@ -34,8 +34,7 @@ const meta = {
   professor: field("professor"),
   course: field("course"),
   courseTitle: field("course-title"),
-  // The page shows the final-submission month; paper.typ still carries the draft's date.
-  date: process.env.THEO_DATE ?? "Δεκέμβριος 2026",
+  date: process.env.THEO_DATE ?? field("date"),
 };
 const sections = [...paper.matchAll(/^#include "(sections\/[^"]+\.typ)"/gm)].map((m) => m[1]);
 // Text replacements paper.typ applies to the bibliography (e.g. TDNT «10 vols.»)
