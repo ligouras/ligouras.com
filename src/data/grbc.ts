@@ -6,6 +6,7 @@ export interface Course {
   title: string;           // Greek LMS title
   elective?: boolean;      // Μάθημα Επιλογής
   intensive?: boolean;     // εντατικό, end of semester
+  links?: { label: string; href: string }[];  // other pages for the course, after its work
 }
 
 export interface Semester {
@@ -49,7 +50,11 @@ export const semesters: Semester[] = [
     label: "Φθινόπωρο 2026–27",
     current: true,
     courses: [
-      { code: "ΘΕΟΛ 201", title: "Θεολογία Ι" },
+      {
+        code: "ΘΕΟΛ 201",
+        title: "Θεολογία Ι",
+        links: [{ label: "Οδηγός μελέτης", href: "/grbc/theology-exam/" }],
+      },
       { code: "ΕΛΛΗ 201", title: "Ελληνικά της Καινής Διαθήκης Ι" },
       { code: "ΑΡΜΕ 101", title: "Αρχές Μελέτης / Έρευνας" },
     ],

@@ -114,8 +114,12 @@ const courseTitle = new Map(semesters.flatMap((s) => s.courses.map((c) => [c.cod
               <ul>
                 {s.courses.map((c) => {
                   const w = workByCourse.get(c.code);
+                  const links = [
+                    ...(w ? [{ label: "Εργασία", href: w.href, aria: `Εργασία: ${w.title}` }] : []),
+                    ...(c.links ?? []).map((l) => ({ ...l, aria: `${l.label}: ${c.title}` })),
+                  ];
                   return (
-                    <li class={w ? "course has-work" : "course"}>
+                    <li class={links.length ? "course has-work" : "course"}>
                       <span class="code">{c.code}</span>
                       <span class="title">
                         {c.title}
@@ -126,7 +130,11 @@ const courseTitle = new Map(semesters.flatMap((s) => s.courses.map((c) => [c.cod
                           </span>
                         )}
                       </span>
-                      {w && <a class="work-link" href={w.href} aria-label={`Εργασία: ${w.title}`}>Εργασία →</a>}
+                      {links.length > 0 && (
+                        <span class="course-links">
+                          {links.map((l) => <a class="work-link" href={l.href} aria-label={l.aria}>{l.label} →</a>)}
+                        </span>
+                      )}
                     </li>
                   );
                 })}
