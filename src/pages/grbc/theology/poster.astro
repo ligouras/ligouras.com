@@ -98,9 +98,9 @@ const scholars = [
           <span class="m">«κύριος ὁ θεὸς οἰκτίρμων καὶ ἐλεήμων μακρόθυμος καὶ πολυέλεος καὶ ἀληθινὸς … ἀφαιρῶν ἀνομίας καὶ ἀδικίας καὶ ἁμαρτίας</span>{" "}
           <span class="j">καὶ οὐ καθαριεῖ τὸν ἔνοχον»</span>
         </p>
-        <p class="keys">
-          <span class="m"><span>έλεος: συγχωρεί</span></span>
-          <span class="j"><span>δικαιοσύνη: δεν αθωώνει τον ένοχο</span></span>
+        <p class="keys strip">
+          <span class="m"><b>Έλεος:</b> <span>συγχωρεί</span></span>
+          <span class="j"><b>Δικαιοσύνη:</b> <span>δεν αθωώνει τον ένοχο</span></span>
         </p>
       </section>
 
@@ -131,9 +131,11 @@ const scholars = [
         </ol>
       </section>
 
-      <section class="cols two-up pair-cards" aria-label="Έλεος και δικαιοσύνη· έλεος και χάρη">
+      <section aria-labelledby="pairs-h">
+        <h2 id="pairs-h">Δογματικές διακρίσεις</h2>
+        <div class="cols two-up pair-cards">
         <div class="card">
-          <h2>Έλεος <span class="mute">και</span> <span class="j">δικαιοσύνη</span></h2>
+          <h3 class="pair-title">Έλεος <span class="mute">και</span> <span class="j">δικαιοσύνη</span></h3>
           <div class="cite">
             <p class="label">Έξ 34:7</p>
             <p>Συγχωρεί, αλλά <span class="j">«οὐ καθαριεῖ τὸν ἔνοχον»</span>. Το κείμενο τα λέει μαζί, χωρίς να εξηγεί πώς.</p>
@@ -153,7 +155,7 @@ const scholars = [
         </div>
 
         <div class="card">
-          <h2>Μία αγάπη, δύο εκφράσεις</h2>
+          <h3 class="pair-title">Μία αγάπη, δύο εκφράσεις</h3>
           <div class="love">
             <h3>Αγάπη</h3>
             <p class="small">«διὰ τὴν πολλὴν ἀγάπην» (Εφ 2:4) · «ὁ θεὸς ἀγάπη ἐστίν» (Α΄ Ιω 4:8)</p>
@@ -174,10 +176,12 @@ const scholars = [
           <div class="voices"><p>Η διάκριση είναι ερμηνευτικό εργαλείο, όχι απόλυτη. Ο Tozer γράφει ότι στον Θεό έλεος και χάρη είναι ένα, και φαίνονται δύο μόνο όταν φτάνουν σε εμάς (100).</p></div>
           <p class="take">Η ίδια αγάπη συναντά τον άνθρωπο και στην ενοχή και στην αδυναμία του.</p>
         </div>
+        </div>
       </section>
 
       <section aria-labelledby="words-h">
         <h2 id="words-h">Τρεις εβραϊκές λέξεις</h2>
+        <div class="card words-frame">
         <div class="cols three">
           {words.map((w) => (
             <div class="card">
@@ -191,6 +195,7 @@ const scholars = [
           ))}
         </div>
         <p class="after">Οι λέξεις δεν χωρίζονται αυστηρά: στην Έξ 34:6 οι Ο΄ αποδίδουν τη λέξη της χάρης (<bdi class="heb" lang="he">{"\u05D7\u05B7\u05E0\u05BC\u05D5\u05BC\u05DF"}</bdi>, <i>ḥannun</i>) με λέξη του ελέους.</p>
+        </div>
       </section>
 
       <section aria-labelledby="scholars-h">
