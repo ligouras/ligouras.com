@@ -228,7 +228,7 @@ const page = `<!DOCTYPE html>
     </p>
     <p class="actions">
       ${pdfLink}
-      <a class="pdf" href="poster/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>Αφίσα</a>
+      <a class="pdf" href="poster/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>Poster</a>
     </p>
   </header>
 
