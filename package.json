@@ -8,6 +8,7 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/copy-static.mjs && node scripts/generate-cv.mjs",
     "cv": "node scripts/generate-cv.mjs --sync-public",
     "theology": "node scripts/build-theology.mjs",
+    "theology-exam": "node scripts/build-theology-exam.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro"
   },

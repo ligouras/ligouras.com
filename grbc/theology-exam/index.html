@@ -1,0 +1,2048 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Θεολογία Ι — Οδηγός μελέτης τελικού</title>
+<style>
+  :root {
+    --bg: #fbf9f5;
+    --fg: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #7a3f00;
+    --border: #e2dccf;
+    --code-bg: #f1ece1;
+    --sidebar-bg: #f4efe5;
+    --sidebar-fg: #2a2a2a;
+    --active-bg: #e7dec9;
+    --quote-bg: #f4efe5;
+    --quote-border: #c8b48f;
+    --link: #7a3f00;
+    --link-hover: #4a2600;
+  }
+  /* Dark palette, applied either by media query (auto) or explicit [data-theme="dark"]. */
+  :root[data-theme="dark"], html[data-theme="dark"] :root { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171a;
+      --fg: #e8e6e1;
+      --muted: #9aa0a6;
+      --accent: #d9a566;
+      --border: #2a2d31;
+      --code-bg: #1f2125;
+      --sidebar-bg: #1a1c20;
+      --sidebar-fg: #e8e6e1;
+      --active-bg: #2a2d31;
+      --quote-bg: #1c1e22;
+      --quote-border: #4a3a1f;
+      --link: #d9a566;
+      --link-hover: #f0c489;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15171a;
+    --fg: #e8e6e1;
+    --muted: #9aa0a6;
+    --accent: #d9a566;
+    --border: #2a2d31;
+    --code-bg: #1f2125;
+    --sidebar-bg: #1a1c20;
+    --sidebar-fg: #e8e6e1;
+    --active-bg: #2a2d31;
+    --quote-bg: #1c1e22;
+    --quote-border: #4a3a1f;
+    --link: #d9a566;
+    --link-hover: #f0c489;
+  }
+  /* Theme toggle button */
+  .theme-toggle {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 100ms, border-color 100ms, background-color 100ms;
+  }
+  .theme-toggle:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+    background: var(--active-bg);
+  }
+  .theme-toggle svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+  /* Sidebar */
+  aside.sidebar {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-fg);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .brand {
+    padding: 0 24px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .brand h1 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .brand p { margin: 0; font-size: 13px; color: var(--muted); }
+  .search {
+    padding: 12px 24px;
+  }
+  .search input {
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--fg);
+    box-sizing: border-box;
+  }
+  .nav { padding: 4px 0; }
+  .nav-item {
+    display: block;
+    padding: 10px 24px;
+    text-decoration: none;
+    color: inherit;
+    border-left: 3px solid transparent;
+    transition: background-color 100ms, border-color 100ms;
+  }
+  .nav-item:hover { background: var(--active-bg); }
+  .nav-item.active {
+    background: var(--active-bg);
+    border-left-color: var(--accent);
+  }
+  .nav-item .nav-title {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+  .nav-item .nav-subtitle {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .nav-item.search-hit { background: rgba(217, 165, 102, 0.08); }
+  .nav-item.search-miss { display: none; }
+  /* Main */
+  main {
+    padding: 48px 56px 96px;
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  article h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  article h2 {
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 40px 0 12px;
+    color: var(--fg);
+  }
+  article h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 28px 0 8px;
+    color: var(--fg);
+  }
+  article p { margin: 12px 0; }
+  article ul, article ol { padding-left: 24px; margin: 12px 0; }
+  article li { margin: 4px 0; }
+  article a { color: var(--link); }
+  article a:hover { color: var(--link-hover); }
+  article blockquote {
+    margin: 16px 0;
+    padding: 12px 18px;
+    background: var(--quote-bg);
+    border-left: 4px solid var(--quote-border);
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: var(--fg);
+  }
+  article blockquote p { margin: 8px 0; }
+  article code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.92em;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  article pre {
+    background: var(--code-bg);
+    padding: 12px 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+  article pre code { background: transparent; padding: 0; }
+  article hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
+  article table {
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.95em;
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  article th, article td {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  article th { background: var(--code-bg); font-weight: 600; }
+  article strong { font-weight: 600; }
+  article em { font-style: italic; }
+  /* Prev/next */
+  .pagination {
+    display: flex;
+    justify-content: space-between;
+    margin: 48px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    gap: 16px;
+  }
+  .pagination a {
+    flex: 1;
+    padding: 14px 16px;
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 100ms, background-color 100ms;
+  }
+  .pagination a:hover { border-color: var(--accent); }
+  .pagination .label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .pagination .title {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .pagination .next { text-align: right; }
+  .pagination .placeholder { visibility: hidden; }
+  /* Mobile bottom bar */
+  .mobile-bar {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--border);
+    padding: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    gap: 6px;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+  .mobile-bar button {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 100ms, background-color 100ms, color 100ms;
+  }
+  .mobile-bar button:hover,
+  .mobile-bar button:active {
+    border-color: var(--accent);
+    background: var(--active-bg);
+  }
+  .mobile-bar button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .mobile-bar .arrow {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+  }
+  .mobile-bar .arrow svg { width: 20px; height: 20px; display: block; }
+  .mobile-bar .section {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 44px;
+    padding: 4px 14px;
+    text-align: center;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+  }
+  .mobile-bar .section .section-title {
+    display: block;
+    max-width: 100%;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-bar .section .section-subtitle {
+    display: block;
+    max-width: 100%;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-bar .theme {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    color: var(--muted);
+  }
+  .mobile-bar .theme:hover { color: var(--fg); }
+  .mobile-bar .theme svg { width: 18px; height: 18px; display: block; }
+  /* Section picker sheet (mobile) */
+  .sheet-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 150;
+  }
+  .sheet-backdrop.open { display: block; }
+  .sheet {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 160;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 220ms ease;
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 4px auto 12px;
+  }
+  .sheet .sheet-item {
+    display: block;
+    padding: 12px 20px;
+    color: var(--fg);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+  }
+  .sheet .sheet-item:hover,
+  .sheet .sheet-item:active {
+    background: var(--active-bg);
+  }
+  .sheet .sheet-item.active {
+    background: var(--active-bg);
+    border-left-color: var(--accent);
+  }
+  .sheet .sheet-item .sheet-title {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .sheet .sheet-item .sheet-subtitle {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.sidebar { display: none; }
+    main {
+      padding: 24px 20px 80px;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+    }
+    article { min-width: 0; }
+    article h1 { font-size: 24px; }
+    article h2 { font-size: 19px; }
+    article h3 { font-size: 17px; }
+    .mobile-bar { display: flex; }
+    /* The bottom bar already gives prev/next, so the inline pagination is redundant. */
+    .pagination { display: none; }
+  }
+</style>
+<!--enhance-->
+<style>
+  article th, article td { white-space: normal; vertical-align: top; }
+  article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  article .flow { list-style: none; padding: 0; margin: 20px 0; }
+  article .flow > li { margin: 0; }
+  article .flow > li + li::before {
+    content: "↓"; display: block; text-align: center;
+    color: var(--accent); font-size: 18px; line-height: 1; padding: 8px 0;
+  }
+  article .flow-card {
+    background: var(--quote-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  article .flow-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  article .flow-num {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--bg); font-size: 13px; font-weight: 700;
+  }
+  article .flow-title { font-weight: 700; letter-spacing: 0.03em; }
+  article .flow-meta { font-size: 0.85em; color: var(--muted); }
+  article .flow-lead { margin: 10px 0 4px; font-style: italic; }
+  article .flow ul { margin: 6px 0 0; padding-left: 20px; list-style: disc; }
+  /* "**Label:** answer" list items: the label on its own line. */
+  article .term { display: block; margin-bottom: 2px; }
+  article li.term-item { margin: 10px 0; }
+  /* Numbered lists of labelled items: one card per item, number badge beside the label. */
+  article ol.cards { list-style: none; padding: 0; counter-reset: card; }
+  article ol.cards > li {
+    counter-increment: card;
+    display: flow-root;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  article ol.cards > li::before {
+    content: counter(card);
+    float: left;
+    width: 24px; height: 24px; border-radius: 50%;
+    margin: 0 10px 2px 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--bg);
+    font-size: 13px; font-weight: 700; line-height: 1;
+  }
+  article ol.cards .term { display: flow-root; }
+  article ol.cards > li > p:first-child { margin-top: 0; }
+  article ol.cards > li > p:last-child { margin-bottom: 0; }
+  article ol.cards ul, article ol.cards ol { padding-left: 20px; margin: 8px 0 0; }
+  article ol.cards ul { list-style: disc; }
+  article p.list-note { margin: 8px 0 0; font-size: 0.94em; color: var(--muted); }
+  /* Lists of short entries flow into columns. */
+  article .compact { column-width: 8em; column-gap: 24px; margin: 8px 0 0; }
+  article .compact > li { break-inside: avoid; margin: 2px 0; }
+  /* Quiz: letter-marked options without bullets; the correct one highlighted and ticked. */
+  article ol.cards ul.options, article ul.options { list-style: none; padding-left: 0; }
+  article ul.options > li { display: flex; gap: 10px; margin: 4px -8px; padding: 4px 8px; border-radius: 6px; }
+  article li.quiz-item > p:first-child { font-weight: 600; display: flow-root; }
+  article .opt { flex: none; width: 1.2em; font-weight: 700; color: var(--accent); }
+  article ul.options > li.correct { background: var(--active-bg); font-weight: 600; }
+  article ul.options > li.correct::after {
+    content: "✓"; margin-left: auto; padding-left: 8px; color: var(--accent); font-weight: 700;
+  }
+  article div.answer {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    background: var(--quote-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+  article div.answer.answer-note { padding: 0; background: none; border: 0; font-size: 0.94em; color: var(--muted); }
+  @media (max-width: 640px) {
+    article table, article tbody, article tr, article td { display: block; }
+    article table { border: 0; overflow: visible; font-size: 1em; }
+    article thead { display: none; }
+    article tr {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 14px;
+      margin: 12px 0;
+    }
+    article td { border: 0; padding: 8px 0; }
+    article td + td { border-top: 1px solid var(--border); }
+    article td:first-child { font-weight: 600; }
+    article td + td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+  }
+</style>
+<script>
+window.enhanceArticle = function (root) {
+  root.querySelectorAll('table').forEach(function (table) {
+    var heads = Array.from(table.querySelectorAll('thead th')).map(function (th) { return th.textContent.trim(); });
+    table.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.from(tr.children).forEach(function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });
+    });
+  });
+  // List items that open with a bold label ending in ":" or a question mark ("**Label:** …").
+  function firstNode(el) {
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && !n.textContent.trim()) continue;
+      return n;
+    }
+    return null;
+  }
+  root.querySelectorAll('li').forEach(function (li) {
+    var host = firstNode(li);
+    if (host && host.tagName === 'P') host = firstNode(host);
+    // ***Label:*** renders as <em><strong>…</strong></em>.
+    var isLabel = host && (host.tagName === 'STRONG' ||
+      (host.tagName === 'EM' && host.children.length === 1 && host.firstElementChild.tagName === 'STRONG'));
+    if (!isLabel) return;
+    var after = host.nextSibling ? host.nextSibling.textContent : '';
+    if (/[:;;?]\s*$/.test(host.textContent) || /^\s*:/.test(after)) {
+      host.classList.add('term');
+      li.classList.add('term-item');
+    }
+  });
+  // Answer options ("- Α) …"): the letter is the marker, so the bullet goes.
+  var OPTION = /^\s*([Α-ΩA-Z])\)\s+/;
+  root.querySelectorAll('ul').forEach(function (ul) {
+    var items = Array.from(ul.children);
+    if (items.length < 2 || !items.every(function (li) { return OPTION.test(li.textContent); })) return;
+    ul.classList.add('options');
+    items.forEach(function (li) {
+      var t = li.firstChild;
+      while (t && t.nodeType !== 3) t = t.firstChild;
+      var m = t && t.textContent.match(OPTION);
+      if (!m) return;
+      t.textContent = t.textContent.slice(m[0].length);
+      var letter = document.createElement('span');
+      letter.className = 'opt';
+      letter.textContent = m[1];
+      var text = document.createElement('span');
+      while (li.firstChild) text.appendChild(li.firstChild);
+      li.appendChild(letter);
+      li.appendChild(text);
+    });
+  });
+  // A lone bullet right after a numbered list is a note on it, not another point.
+  root.querySelectorAll('ol + ul').forEach(function (ul) {
+    if (ul.children.length !== 1) return;
+    var note = document.createElement('p');
+    note.className = 'list-note';
+    while (ul.firstElementChild.firstChild) note.appendChild(ul.firstElementChild.firstChild);
+    ul.replaceWith(note);
+  });
+  // A letter answer marks its option; what's left of it (a note) stays under the options.
+  root.querySelectorAll('div.answer[data-letter]').forEach(function (d) {
+    var options = d.parentNode.querySelector(':scope > ul.options');
+    if (!options) return;
+    Array.from(options.children).forEach(function (li) {
+      var opt = li.querySelector('.opt');
+      if (!opt || opt.textContent !== d.dataset.letter) return;
+      li.classList.add('correct');
+      opt.setAttribute('aria-label', opt.textContent + ', σωστή απάντηση');
+    });
+    if (d.textContent.trim()) d.classList.add('answer-note');
+    else d.remove();
+  });
+  root.querySelectorAll('ol').forEach(function (ol) {
+    var items = Array.from(ol.children);
+    var terms = items.filter(function (li) {
+      if (li.querySelector(':scope > ul.options, :scope > div.answer')) li.classList.add('quiz-item');
+      return li.classList.contains('term-item') || li.classList.contains('quiz-item');
+    }).length;
+    if (items.length >= 3 && terms / items.length >= 0.6) {
+      ol.classList.add('cards');
+      var start = parseInt(ol.getAttribute('start') || '1', 10);
+      if (start > 1) ol.style.counterReset = 'card ' + (start - 1);
+    }
+  });
+  root.querySelectorAll('ol, ul').forEach(function (list) {
+    var items = Array.from(list.children);
+    if (list.classList.contains('options')) return;
+    if (items.length >= 4 && items.every(function (li) {
+      return !li.querySelector('ul, ol') && li.textContent.trim().length <= 28;
+    })) list.classList.add('compact');
+  });
+};
+</script>
+<!--/enhance-->
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-header">
+        <h1>Θεολογία Ι</h1>
+        <button class="theme-toggle" id="theme-toggle" title="Cycle theme" aria-label="Cycle theme"></button>
+      </div>
+      <p>Οδηγός μελέτης τελικού · ΘΕΟΛ 201, ΕΒΚ, Δεκέμβριος 2026</p>
+    </div>
+    <div class="search">
+      <input type="search" id="search-input" placeholder="Αναζήτηση…" autocomplete="off">
+    </div>
+    <nav class="nav"><!--nav-->
+<a class="nav-item" data-id="index" href="#index"><span class="nav-title">Επισκόπηση</span><span class="nav-subtitle">Χάρτης, καθηγητής, πλάνο μελέτης</span></a>
+<a class="nav-item" data-id="prolegomena-apokalypsi" href="#prolegomena-apokalypsi"><span class="nav-title">Α · Προλεγόμενα</span><span class="nav-subtitle">Αποκάλυψη (Εβδ. 1–5)</span></a>
+<a class="nav-item" data-id="triada" href="#triada"><span class="nav-title">Β · Αγία Τριάδα</span><span class="nav-subtitle">Εβδ. 6–8</span></a>
+<a class="nav-item" data-id="idiotites-methodologia" href="#idiotites-methodologia"><span class="nav-title">Γ · Ιδιότητες</span><span class="nav-subtitle">Αναλογία, απλότητα, αγάπη (Εβδ. 9–11)</span></a>
+<a class="nav-item" data-id="eidikes-idiotites" href="#eidikes-idiotites"><span class="nav-title">Δ · Επιμέρους ιδιότητες</span><span class="nav-subtitle">Χάρη, αγιότητα, έλεος, δικαιοσύνη, σοφία</span></a>
+<a class="nav-item" data-id="glossario-theologoi-choria" href="#glossario-theologoi-choria"><span class="nav-title">Ε · Λεξιλόγιο</span><span class="nav-subtitle">Όροι, θεολόγοι, χωρία</span></a>
+<a class="nav-item" data-id="epanaliptiko-kai-erotiseis" href="#epanaliptiko-kai-erotiseis"><span class="nav-title">ΣΤ · Επανάληψη</span><span class="nav-subtitle">SOS checklist &amp; ερωτήσεις</span></a>
+<!--/nav--></nav>
+  </aside>
+  <main>
+    <article id="article"></article>
+    <nav class="pagination" id="pagination"></nav>
+  </main>
+</div>
+
+<nav class="mobile-bar" id="mobile-bar" aria-label="Section navigation">
+  <button class="arrow" id="bar-prev" aria-label="Προηγούμενη ενότητα"></button>
+  <button class="section" id="bar-section" aria-label="Επιλογή ενότητας">
+    <span class="section-title"></span>
+    <span class="section-subtitle"></span>
+  </button>
+  <button class="arrow" id="bar-next" aria-label="Επόμενη ενότητα"></button>
+  <button class="theme" id="bar-theme" aria-label="Cycle theme" title="Cycle theme"></button>
+</nav>
+
+<div class="sheet-backdrop" id="sheet-backdrop"></div>
+<aside class="sheet" id="sheet" aria-label="Όλες οι ενότητες">
+  <div class="sheet-handle"></div>
+  <div id="sheet-items"></div>
+</aside>
+
+<!--content-->
+<script type="text/markdown" data-id="index"># ΘΕΟΛ 201 — Εισαγωγή στη Θεολογία Ι: Οδηγός Μελέτης
+
+**Μάθημα:** Εισαγωγή στη Θεολογία Ι (ΘΕΟΛ 201) — Ελληνικό Βιβλικό Κολλέγιο  
+**Καθηγητής:** Kyle McCracken  
+**Κεντρικός Άξονας Μαθήματος:** *«ὁ Θεὸς ἀγάπη ἐστίν»* (Α΄ Ιω. 4:8 · πρβλ. Α΄ Ιω. 3:16)  
+**Πηγές Σύνθεσης:** syllabus, προφίλ καθηγητή, σημειώσεις διαλέξεων, φωτογραφίες slides, εβδομαδιαία αναγνώσματα & σημειώσεις (Εβδ. 1–13), και συμπληρωματική ακαδημαϊκή βιβλιογραφία.
+
+---
+
+## 1. Χάρτης της Βάσης Γνώσης
+
+| Ενότητα | Περιεχόμενο | Κάλυψη Syllabus |
+|---|---|---|
+| [Επισκόπηση](#index) | Χάρτης μαθήματος, προφίλ καθηγητή, πλάνο μελέτης | Επισκόπηση |
+| [Α · Προλεγόμενα](#prolegomena-apokalypsi) | Γιατί θεολογία, 4 πηγές, 10 δόγματα, επιστημολογία, Γενική & Ειδική Αποκάλυψη | Εβδ. 1–5 |
+| [Β · Αγία Τριάδα](#triada) | Τριάδα: επιστημολογία, κανόνας Rahner, εγγενής/οικονομική, ομοούσιος, ουσία/υπόσταση, αιώνια γέννηση & εκπόρευση, *Filioque*, αδιαίρετες ενέργειες | Εβδ. 6–8 |
+| [Γ · Ιδιότητες](#idiotites-methodologia) | Αναλογική γλώσσα, *analogia entis* vs *analogia fidei*, θεία απλότητα, αποφατισμός vs καταφατισμός, Διονύσιος, Gunton, Allen, Karl Barth (*CD* II/1) | Εβδ. 9–11 |
+| [Δ · Επιμέρους ιδιότητες](#eidikes-idiotites) | Αναλυτικά επιμέρους ιδιότητες: Χάρη, Αγιότητα (Cremer/Barth/Allen), Έλεος, Δικαιοσύνη (Bavinck/Barth), Σοφία (Bavinck/Berkhof/Barth) | Εβδ. 12–13 & Διαλέξεις Δεκ. |
+| [Ε · Λεξιλόγιο](#glossario-theologoi-choria) | Συγκεντρωτικό λεξιλόγιο όρων, ευρετήριο θεολόγων & συνόδων, βασικά βιβλικά χωρία ανά θέμα | Όλη η ύλη |
+| [ΣΤ · Επανάληψη](#epanaliptiko-kai-erotiseis) | **SOS Checklist** από την ανασκόπηση της 10ης Δεκ., 20 ερωτήσεις πολλαπλής επιλογής/Σ-Λ, 15 σύντομες απαντήσεις, 8 θέματα ανάπτυξης με υποδειγματική δομή | Προετοιμασία Εξέτασης |
+
+---
+
+## 2. Το Θεολογικό Νήμα του Μαθήματος (Η «Μεγάλη Εικόνα»)
+
+Το μάθημα προχωρά σε τρία στάδια, και το καθένα πατά στο προηγούμενο:
+
+<ol class="flow"><li><div class="flow-card"><div class="flow-head"><span class="flow-num">1</span><span class="flow-title">Προλεγόμενα και αποκάλυψη</span><span class="flow-meta">Εβδ. 1–5</span></div><p class="flow-lead">Πώς κάνουμε θεολογία και πώς γνωρίζουμε τον Θεό;</p><ul><li>Η θεολογία ως πίστη που αναζητά κατανόηση</li><li>Η Γραφή ως πρωταρχική πηγή</li><li>Γενική και ειδική αποκάλυψη</li></ul></div></li><li><div class="flow-card"><div class="flow-head"><span class="flow-num">2</span><span class="flow-title">Το δόγμα της Τριάδας</span><span class="flow-meta">Εβδ. 6–8</span></div><p class="flow-lead">Ποιος είναι ο Θεός που αποκαλύπτεται;</p><ul><li>Η Οικονομική Τριάδα αποκαλύπτει την Εγγενή (κανόνας του Rahner, με τα όρια που θέτει ο Barrett)</li><li>Μία ουσία (ομοούσιος) και τρεις υποστάσεις (Μ. Βασίλειος)</li><li>Το σχήμα της αιώνιας ζωής: γέννηση, εκπόρευση, περιχώρηση</li><li>Οι ενέργειες προς τα έξω (ad extra) είναι αδιαίρετες</li></ul></div></li><li><div class="flow-card"><div class="flow-head"><span class="flow-num">3</span><span class="flow-title">Οι ιδιότητες του Θεού</span><span class="flow-meta">Εβδ. 9–13</span></div><p class="flow-lead">Τι είναι ο Θεός και πώς μιλάμε γι' Αυτόν;</p><ul><li>Δύο δρόμοι: analogia entis (Α΄ Ιω 4:7: απλότητα, αποφατισμός) και analogia fidei (Α΄ Ιω 3:16: αποκάλυψη εν Χριστώ, αγάπη)</li><li>Το κεντρικό ερώτημα: προηγείται το «τι» είναι ο Θεός (Διονύσιος, Ακινάτης, Allen) ή το «ποιος» είναι (Gunton, Cremer, Barth);</li><li>Οι ιδιότητες στα ζεύγη της αγάπης του Barth: Χάρη–Αγιότητα, Έλεος–Δικαιοσύνη, Υπομονή–Σοφία</li></ul></div></li></ol>
+
+---
+
+## 3. Πώς Σκέφτεται και Βαθμολογεί ο Καθηγητής (Kyle McCracken)
+
+Με βάση το ακαδημαϊκό του προφίλ και τις διαλέξεις του:
+
+1. **Επιστημολογική ευαισθησία:**
+   - Ρωτά συνέχεια «πώς το γνωρίζουμε;», π.χ. πώς γνωρίζουμε ότι ο Θεός είναι τριαδικός ή πώς γνωρίζουμε τη δικαιοσύνη και τη σοφία Του.
+   - Όταν περιγράφεις ένα δόγμα, γράψε και **από πού το γνωρίζουμε**.
+2. **Επίδραση του Karl Barth (με συμπάθεια, αλλά και κριτικά):**
+   - Θέλει τις ιδιότητες να ορίζονται από την **αυτο-αποκάλυψη του Θεού** στην ιστορία και στον Σταυρό, και όχι πρώτα αφηρημένα και φιλοσοφικά, για να τις «γεμίσει» μετά με χωρία.
+   - Τονίζει την **ενότητα των ιδιοτήτων**: ο Θεός δεν είναι «ελεήμων σήμερα και δίκαιος αύριο», και μια ιδιότητα που την απομονώνεις γίνεται απρόσωπη «αρχή».
+   - Ακολουθεί τα ζεύγη του Barth (*CD* II/1 §30): Χάρη–Αγιότητα, Έλεος–Δικαιοσύνη, Υπομονή–Σοφία.
+3. **Δίκαιη παρουσίαση της άλλης πλευράς (fair exposition):**
+   - Δεν χρειάζεται να συμφωνήσεις μαζί του, ούτε να δαιμονοποιήσεις την κλασική παράδοση (Ακινάτης, Διονύσιος, Allen, Barrett) ή την Ορθοδοξία (Γιανναράς, Καππαδόκες).
+   - Εκτιμά όταν παρουσιάζεις και τις δύο θέσεις δίκαια.
+   - Για παράδειγμα, να εξηγείς γιατί το *analogia entis* είναι αισιόδοξο αλλά και γιατί είναι απαισιόδοξο, ή ποιες είναι οι δυνάμεις και ποιες οι αδυναμίες του Barth.
+4. **Αμοιβαία ενημέρωση Τριάδας και Ιδιοτήτων:**
+   - Όπως έδειξε στα slides για τον Ωριγένη, το δόγμα της Τριάδας κατευθύνει τη διδασκαλία για τις ιδιότητες, και το αντίστροφο.
+5. **Επαφή με τη Γραφή:**
+   - Χτίζει το επιχείρημα πάνω στα χωρία: Έξ 3:14, Δτ 6:4, Ψλ 19, Παρ 8, Ιώβ 28, Ιω 1, Α΄ Κορ 1, Ρωμ 1–3, Γαλ 4:4–6, Α΄ Ιω 3:16 και 4:7–8.
+
+---
+
+## 4. Προτεινόμενο Πλάνο Μελέτης (Για Απόψε & Αύριο Πρωί)
+
+### Γρήγορη Διαδρομή (2–3 ώρες — υψηλή απόδοση)
+1. **30 λεπτά:**
+   - Διάβασε το **SOS Checklist** στην αρχή του [ΣΤ · Επανάληψη](#epanaliptiko-kai-erotiseis) (βασισμένο αυστηρά στην ανασκόπηση της 10ης Δεκ. και στα slides ανακεφαλαίωσης).
+2. **60 λεπτά:**
+   - Πέρασε τις ενότητες-πυρήνα: [Β · Αγία Τριάδα](#triada) και [Γ · Ιδιότητες](#idiotites-methodologia) (τα 2/3 του μαθήματος).
+3. **30 λεπτά:**
+   - Διάβασε τα 5 επιμέρους χαρακτηριστικά στο [Δ · Επιμέρους ιδιότητες](#eidikes-idiotites) (ιδίως Δικαιοσύνη & Σοφία που διδάχθηκαν 8 και 15 Δεκ.!).
+4. **20 λεπτά:**
+   - Πέρασε τα Προλεγόμενα & Αποκάλυψη στο [Α · Προλεγόμενα](#prolegomena-apokalypsi) (4 πηγές, 10 δόγματα, Καλβίνος, Barth/Barmen, Γενική/Ειδική αποκάλυψη).
+5. **30 λεπτά:**
+   - Λύσε τις ερωτήσεις πολλαπλής επιλογής, σύντομης απάντησης και δοκίμασε να σχεδιάσεις προφορικά τα 8 θέματα ανάπτυξης στο [ΣΤ · Επανάληψη](#epanaliptiko-kai-erotiseis).
+
+### Πρωινή Επανάληψη (30 λεπτά πριν το διαγώνισμα)
+- Ρίξε μια γρήγορη ματιά στους πίνακες όρων, θεολόγων και χωρίων στο [Ε · Λεξιλόγιο](#glossario-theologoi-choria) και ξαναδές τα 15 SOS σημεία στο [ΣΤ · Επανάληψη](#epanaliptiko-kai-erotiseis).
+</script>
+
+<script type="text/markdown" data-id="prolegomena-apokalypsi"># Ενότητα Α: Προλεγόμενα & Η Γνώση του Θεού (Εβδομάδες 1–5)
+
+Καλύπτει: Γιατί Θεολογία (Keith Johnson), Οι 4 Πηγές της Θεολογίας & Erickson («Τι είναι η Θεολογία;»), Τα 10 Δόγματα & Δογματική Σειρά, Προτεραιότητα της Πίστης (Daniel Migliore), Θεολογική Επιστημολογία, Γενική Αποκάλυψη (Erickson, Καλβίνος, Barth/Barmen), Ειδική Αποκάλυψη (Erickson).
+
+---
+
+## 1. Γιατί Θεολογία; Γιατί Συστηματική Θεολογία; (Εβδ. 1 — Keith Johnson)
+
+**Ανάγνωσμα:** Keith L. Johnson, *Θεολογία ως Μαθητεία* (*Theology as Discipleship*), κεφ. 1: «Η Ανάκτηση της Θεολογίας».
+
+### Κεντρική Θέση
+Κάθε χριστιανός κάνει ήδη θεολογία — το ερώτημα δεν είναι *αν* θα κάνουμε θεολογία, αλλά αν θα κάνουμε **καλή ή κακή** θεολογία. Ο Johnson θέλει να γεφυρώσει το ιστορικό χάσμα ανάμεσα στην **εκκλησία** (μαθητεία/πίστη) και το **πανεπιστήμιο** (ακαδημαϊκή αυστηρότητα).
+
+### Βασικές Έννοιες
+- **Λειτουργική θεολογία (functional theology):** Οι αυτόματες, συχνά ασυνείδητες προϋποθέσεις που έχει κάθε άνθρωπος για τον Θεό (π.χ. «ο Θεός είναι καλός» στον Ψλ 73:1 δεν σημαίνει το ίδιο με «καλό σκυλί», ούτε ότι ο Θεός δεν επιτρέπει ποτέ σε αθώους να υποφέρουν, βλ. Β΄ Θεσ 1:4–5). Ο επίσημος κλάδος της θεολογίας υπάρχει για να **ελέγχει και να διορθώνει** τη λειτουργική μας θεολογία με βάση τη Γραφή, την ιστορία της εκκλησίας και τα σύμβολα πίστης.
+- **Τρεις λόγοι που οι άνθρωποι αντιπαθούν τη θεολογία:**
+  1. *Αποσπά από τα σημαντικά* (απλή πίστη vs «ανόητες διαμάχες», Τιτ 3:9).
+  2. *Εμποδίζει τη μαθητεία* — είτε συνθλίβοντας τον νέο πιστό σε αφηρημένους τύπους (Thielicke: «ένας ζωντανός νέος χριστιανός στραγγαλίζεται μέσα στην αρματωσιά αφηρημένων ιδεών»), είτε φουσκώνοντας την υπερηφάνεια («η γνώση φουσκώνει», Α΄ Κορ 8:1).
+  3. *Δημιουργεί διαιρέσεις* και σχολές (Α΄ Κορ 3:2–9).
+- **Ιστορικό ρήγμα Εκκλησίας – Πανεπιστημίου:**
+  - *Πρώιμη εκκλησία:* Επίσκοποι, ποιμένες, μοναχοί — η θεολογία είναι αδιαχώριστη από τη μαθητεία και την κάθαρση της ζωής (**Γρηγόριος Ναζιανζηνός**, **Αυγουστίνος**).
+  - *Μεσαίωνας:* Μεταφορά στο πανεπιστήμιο — η θεολογία ως «βασίλισσα των επιστημών».
+  - *Νεωτερικότητα / Διαφωτισμός:* Οι φυσικές επιστήμες παίρνουν το προβάδισμα. Νέο κριτήριο γίνεται η ουδέτερη, «καθολική» λογική αντί της πίστης.
+- **Το κεντρικό case study — Friedrich Schleiermacher:** Προσπάθησε να συμφιλιώσει εκκλησία και πανεπιστήμιο, αλλά με **λάθος κατεύθυνση**: άφησε το πανεπιστήμιο να θέσει τους όρους (καθολικά ορθολογικά κριτήρια) και η θεολογία έπρεπε να απολογείται σε αυτό. Αποτέλεσμα: η θεολογία έγινε άσκηση λογικής συνοχής και η μαθητεία υποβιβάστηκε σε προαιρετική «εφαρμογή».
+- **Η πρόταση του Johnson:** Αντιστροφή της κατεύθυνσης — **αφετηρία η ομολογία ότι «ο Ιησούς Χριστός είναι Κύριος» (Ρωμ 10:9)**, χωρίς να εγκαταλείπουμε την ακαδημαϊκή αυστηρότητα.
+  - *Πώς ωφελείται η εκκλησία από την ακαδημαϊκή θεολογία:* έλεγχος προϋποθέσεων, διόρθωση λανθασμένης λειτουργικής θεολογίας, διάλογος με αντιρρήσεις, εννοιολογική καθαρότητα.
+  - *Πώς ωφελείται η θεολογία από την εκκλησία:* μένει ριζωμένη στην πίστη, τη λατρεία, την προσευχή και τον σκοπό της — τη γνώση του ζωντανού Θεού και τη μαθητεία.
+
+---
+
+## 2. Οι 4 Πηγές της Θεολογίας & Ορισμός της Συστηματικής Θεολογίας (Εβδ. 2)
+
+### Οι 4 Πηγές της Θεολογίας *(SOS — Ανασκόπηση 10 Δεκ.)*
+Στη χριστιανική παράδοση (γνωστό και ως «Ουεσλεϋανό Τετράπλευρο» / *Wesleyan Quadrilateral*, με ρίζες στον Αγγλικανισμό του Richard Hooker), οι τέσσερις πηγές της θεολογίας είναι:
+
+| # | Πηγή | Ρόλος & Σημασία |
+|---|---|---|
+| 1 | **Αγία Γραφή (Scripture)** | Η **πρωταρχική και κανονιστική** πηγή (*norma normans* — ο κανόνας που κανονίζει). Καταγράφει την ειδική αποκάλυψη του Θεού και τη μαρτυρία για τον Χριστό. |
+| 2 | **Παράδοση (Tradition)** | Η ιστορική πορεία της Εκκλησίας στην ερμηνεία της Γραφής (Πατέρες, Οικουμενικές Σύνοδοι, Σύμβολα Πίστης, Ομολογίες). Δευτερεύουσα, ελεγχόμενη από τη Γραφή (*norma normata*), αλλά ζωτική για να μη διαβάζουμε τη Γραφή απομονωμένα. |
+| 3 | **Λογική (Reason)** | Το εργαλείο ανάλυσης, συνοχής, ερμηνευτικής και διαλόγου. Δεν γεννά αυτόνομα τη σωτήρια αποκάλυψη, αλλά είναι αναγκαία για να κατανοούμε, να συνθέτουμε και να ελέγχουμε τα δόγματα. |
+| 4 | **Εμπειρία (Experience)** | Η βιωμένη χριστιανική ζωή, η λατρεία, η κοινωνία με τον Θεό και η μαρτυρία του Πνεύματος στην εκκλησία και τον πιστό. Δοκιμάζεται και ερμηνεύεται υπό το φως της Γραφής. |
+
+### Millard Erickson, «Τι Είναι η Θεολογία;» (*Christian Theology*)
+- **Θρησκεία vs Θεολογία:** Η θρησκεία είναι το 1ο επίπεδο (βίωμα, πίστη, λατρεία, ηθική — δόγμα + αίσθημα [Schleiermacher] + ηθική [Ritschl/Kant]). Η **θεολογία** είναι η επιστήμη του **2ου επιπέδου** που περιγράφει, αναλύει και οργανώνει τα δόγματα (όπως η ψυχολογία μελετά τα αισθήματα).
+- **Τα 5 στοιχεία του ορισμού της θεολογίας κατά Erickson:**
+  1. **Βιβλική** (πρωταρχική πηγή η Π.Δ. & Κ.Δ. με ορθή ερμηνευτική).
+  2. **Συστηματική** (συσχετίζει όλα τα μέρη της Γραφής σε αρμονική ολότητα).
+  3. **Σχετιζόμενη με τον πολιτισμό και τη γνώση** (διάλογος με επιστήμες και φιλοσοφία).
+  4. **Σύγχρονη** (κατανοητή γλώσσα σήμερα — αποφεύγοντας και τη «μοντερνοποίηση του Ιησού» και την «αρχαιοποίηση του εαυτού μας»).
+  5. **Πρακτική** (συνδεδεμένη με τη ζωή, αν και η αλήθεια του δόγματος προηγείται της εφαρμογής).
+- **Συγγενείς κλάδοι:**
+  - *Βιβλική θεολογία:* ακατέργαστη ύλη για τη συστηματική (3 έννοιες: κίνημα '40–'60, θεολογικό περιεχόμενο της ίδιας της Γραφής [περιγραφική/αμετάβλητη], θεολογία πιστή στη Βίβλο).
+  - *Ιστορική θεολογία:* συγχρονική (μια εποχή/θεολόγος) και διαχρονική (ένα δόγμα μέσα στους αιώνες). Μας αποκαλύπτει προκαταλήψεις, διδάσκει μεθόδους, λειτουργεί ως εργαστήριο ιδεών.
+  - *Φιλοσοφική θεολογία:* (α) παροχή περιεχομένου [φυσική θεολογία — ο Barth την απορρίπτει], (β) απολογητική, (γ) εννοιολογικός έλεγχος/σαφήνεια (το μεγαλύτερο όφελος κατά Erickson).
+- **Το δίλημμα του σημείου εκκίνησης (Θεός ή Γραφή;):**
+  - *Ξεκινώντας από τον Θεό* (Strong ρασιοναλιστικά, Ακινάτης εμπειρικά): δεν γεφυρώνεται λογικά το κενό από «έναν θεό» στον Θεό της Βίβλου.
+  - *Ξεκινώντας από τη Γραφή* (Barth): χωρίς προηγούμενη ιδέα για τον Θεό, γιατί η Γραφή να μην είναι απλή λογοτεχνία («συστηματική μονοκερολογία»);
+  - *Λύση Erickson:* Δεχόμαστε **και τα δύο μαζί** ως ενιαία βασική πρόταση (Τριαδικός Θεός που αποκαλύφθηκε στη φύση, την ιστορία και τη Γραφή) και αξιολογούμε ολόκληρο το σύστημα για συνοχή και ερμηνευτική δύναμη.
+- **Γιατί η Βίβλος είναι αναγκαία:** Ο Χριστιανισμός είναι κίνημα που ακολουθεί τον Χριστό. Σχεδόν ό,τι γνωρίζουμε για τον Χριστό και τους αποστόλους προέρχεται από τη Γραφή — η οποία όμως απαιτεί ερμηνεία και εφαρμογή, όχι μηχανική επανάληψη.
+- **Είναι η θεολογία «επιστήμη»:** Όχι με τον στενό εμπειριστικό ορισμό των φυσικών επιστημών, αλλά **ναι** με την ευρύτερη έννοια (έχει συγκεκριμένο αντικείμενο, μέθοδο, αντικειμενικότητα, εσωτερική συνέπεια). Ο Barth υπερασπίστηκε την αυτονομία της θεολογίας απέναντι στα 6 κριτήρια του Scholz.
+
+---
+
+## 3. Τα 10 Δόγματα, η Δογματική Σειρά & η Προτεραιότητα της Πίστης (Εβδ. 3)
+
+### Τα 10 Βασικά Δόγματα της Συστηματικής Θεολογίας *(SOS — Ανασκόπηση 10 Δεκ.)*
+Σύμφωνα με τη διάλεξη ανασκόπησης της 10ης Δεκεμβρίου, ο χάρτης των 10 βασικών δογμάτων είναι:
+
+1. **Αποκάλυψη** (Γενική / Ειδική — Βιβλιολογία)
+2. **Δημιουργία / Άνθρωπος** (Κτίση & Ανθρωπολογία)
+3. **Τριάδα** (Εγγενής / Οικονομική)
+4. **Θεός** (Ιδιότητες — *Analogia entis/fidei*, *opera ad intra/ad extra*)
+5. **Χριστός** (Χριστολογία — αιώνια γέννηση, ενσάρκωση)
+6. **Άγιο Πνεύμα** (Πνευματολογία — αιώνια εκπόρευση)
+7. **Αμαρτιολογία** (Πτώση, αμαρτία)
+8. **Σωτηριολογία** (Σταύρωση, ανάσταση, λύτρωση, δικαίωση)
+9. **Εκκλησία** (Εκκλησιολογία)
+10. **Εσχατολογία** (Έσχατα, βασιλεία του Θεού, κρίση, νέα κτίση)
+
+### Η Σημασία της Δογματικής Σειράς
+Η σειρά με την οποία εκθέτουμε τα δόγματα **δεν είναι απλή οργανωτική λεπτομέρεια — είναι θεολογική απόφαση** που επηρεάζει το περιεχόμενό τους:
+- Αν ξεκινήσεις από την **ενότητα και τις μεταφυσικές ιδιότητες** του Θεού (*De Deo Uno*) πριν από την **Τριάδα** (*De Deo Trino*) — όπως στην κλασική δυτική σειρά (Ακινάτης, Hodge) — ο Gunton και ο Rahner προειδοποιούν ότι η Τριάδα κινδυνεύει να φανεί «προσθήκη». Αντίθετα, ο **Michael Allen** υπερασπίζεται τη βιβλική προτεραιότητα της ενότητας (*Shema*), δείχνοντας ότι η μοναδικότητα του Γιαχβέ δεν αναιρεί την Τριάδα.
+- Αν ξεκινήσεις από την **αποκάλυψη εν Χριστώ και την αγάπη του Θεού** (Barth, *Church Dogmatics*), τότε ακόμη και οι ιδιότητες της «ελευθερίας» (αιωνιότητα, παντοδυναμία) ερμηνεύονται υπό το πρίσμα της αγάπης και της Τριάδας.
+- Στο ΘΕΟΛ 201 η σειρά είναι σκόπιμα: **Προλεγόμενα/Αποκάλυψη → Τριάδα («Ποιος») → Ιδιότητες («Τι»)**, ώστε να συζητηθεί ανοιχτά η ένταση ανάμεσα στην προτεραιότητα του «τι» και του «ποιος».
+
+### Θεολογική Επιστημολογία & «Πίστη που Αναζητά Κατανόηση» (Daniel Migliore)
+**Ανάγνωσμα:** Daniel L. Migliore, *Faith Seeking Understanding*, κεφ. 1 («The Task of Theology»).
+
+- **Θεολογική Επιστημολογία / Γνωσιολογία:** Ο κλάδος που εξετάζει ερωτήματα σχετικά με **τη φύση, τις πηγές, τις προϋποθέσεις και τα όρια της γνώσης μας περί Θεού** (*Πώς γνωρίζουμε τον Θεό; Μπορεί η ανθρώπινη γλώσσα να μιλήσει αληθινά για Εκείνον;*).
+- ***Fides quaerens intellectum* («Πίστη που αναζητά κατανόηση»):** Κλασική διατύπωση του **Άνσελμου του Καντέρμπουρυ** (11ος αι., σε συνέχεια του Αυγουστίνου: *«πίστευσε για να κατανοήσεις»*).
+  - **Προτεραιότητα της πίστης:** Η θεολογία δεν *δημιουργεί* πίστη από το μηδέν ούτε στέκεται σε υποτιθέμενο «ουδέτερο» έδαφος. Γεννιέται **μέσα από τη ζωντανή πίστη** της κοινότητας της Εκκλησίας.
+  - **Όχι φιντεϊσμός (fideism):** Η πίστη που αναζητά κατανόηση είναι το αντίθετο της τυφλής πίστης που απαγορεύει τις ερωτήσεις. Χωρίς κριτικό στοχασμό, η πίστη εκφυλίζεται σε ιδεολογία, δεισιδαιμονία ή φανατισμό.
+  - **Δύο κριτήρια της θεολογίας (Migliore):**
+    1. *Αλήθεια / πιστότητα στην αποκάλυψη:* Συμφωνούν οι πεποιθήσεις και οι πρακτικές μας με την αυτο-αποκάλυψη του Θεού εν Χριστώ όπως μαρτυρείται στη Γραφή;
+    2. *Συνάφεια (relevance) / επάρκεια στο πλαίσιο:* Μιλά το μήνυμά μας με νόημα στα υπαρξιακά, πνευματικά και κοινωνικά ερωτήματα του σημερινού κόσμου;
+  - **Τρόπος θεολογίας:** Συγκείμενο-ευαίσθητη (contextual), οικουμενική/κοινοτική (όχι ατομικιστική), γραφική και τριαδική.
+
+---
+
+## 4. Γενική Αποκάλυψη & Φυσική Θεολογία (Εβδ. 4 — Erickson, Καλβίνος, Barth)
+
+**Ορισμός:** Η **Γενική (Παγκόσμια) Αποκάλυψη** είναι η αυτο-φανέρωση του Θεού σε **όλους τους ανθρώπους, σε όλους τους τόπους και χρόνους**, ανεξάρτητα από την Αγία Γραφή.
+
+### Τα 3 Μέσα της Γενικής Αποκάλυψης (Erickson)
+1. **Η Φύση / Κτίση:**
+   - Ψλ 19:1 («οἱ οὐρανοὶ διηγοῦνται δόξαν Θεοῦ»), Ρωμ 1:20 (τα αόρατα χαρακτηριστικά Του φαίνονται στα δημιουργήματα).
+2. **Η Ιστορία:**
+   - Η πρόνοια και η διακυβέρνηση των εθνών (π.χ. διατήρηση Ισραήλ, Πράξ 14:17), αν και πιο επιδεκτική πολλαπλών ερμηνειών.
+3. **Η Ανθρώπινη Φύση / Συνείδηση:**
+   - Η ηθική συνείδηση (Ρωμ 2:14–15, Kant) και η παγκόσμια θρησκευτική αίσθηση.
+
+### Τα 4 Φιλοσοφικά Επιχειρήματα για την Ύπαρξη του Θεού (Φυσική Θεολογία)
+
+| Επιχείρημα | Βασική Λογική | Κύριος Εκπρόσωπος | Κύριες Φιλοσοφικές Κριτικές |
+|---|---|---|---|
+| **Κοσμολογικό** *(εμπειρικό)* | Κάθε τι έχει αιτία· δεν υπάρχει άπειρη οπισθοδρόμηση αιτιών → υπάρχει Πρώτη Αιτία (Θεός). | Θωμάς Ακινάτης | Η άπειρη σειρά δεν αποδεικνύεται αδύνατη· δεν αποδεικνύει *άπειρη* αιτία· ο David Hume αμφισβητεί την αναγκαία αιτιότητα. |
+| **Τελεολογικό** *(εμπειρικό)* | Η τάξη και σκοπιμότητα στο σύμπαν (ρολόι στην άμμο) απαιτούν νοήμονα Σχεδιαστή. | Θωμάς Ακινάτης (Paley) | Δαρβίνος (φυσική επιλογή)· **δυστελεολογικά στοιχεία** (φυσικές καταστροφές, αρρώστιες, κακό). |
+| **Ανθρωπολογικό / Ηθικό** *(εμπειρικό)* | Η καθολική ηθική επιταγή απαιτεί έναν Θεό-εγγυητή ηθικής τάξης και ανταπόδοσης. | Immanuel Kant | Μπορεί να ερμηνευθεί κοινωνιολογικά/εξελικτικά· οδηγεί σε ένα ηθικό «αίτημα», όχι αναγκαστικά στον βιβλικό Θεό. |
+| **Οντολογικό** *(το μόνο a priori / λογικό)* | Ο Θεός ορίζεται ως «το ύψιστο νοητό ον» (*id quo maius cogitari nequit*). Αν δεν υπήρχε στην πραγματικότητα, δεν θα ήταν το ύψιστο. Άρα υπάρχει. | Άνσελμος (*Proslogion*), Descartes | Kant: η «ύπαρξη» δεν είναι κατηγόρημα/ιδιότητα που προστίθεται σε μια έννοια. |
+
+> **Γενική θεολογική ένσταση του Erickson:** Ακόμη κι αν αυτά τα επιχειρήματα πετύχαιναν, θα απέδειχναν «κάποιον θεό/πρώτη αιτία», όχι τον **Τριαδικό Θεό της Αγίας Γραφής**.
+
+### Οι Τρεις Μεγάλες Θέσεις για Γενική Αποκάλυψη & Φυσική Θεολογία *(SOS!)*
+
+| Θεολόγος | Γενική Αποκάλυψη; | Φυσική Θεολογία; | Κεντρική Θέση |
+|---|---|---|---|
+| **Θωμάς Ακινάτης** | **Ναι** | **Ναι** | Η ανθρώπινη λογική, παρά την πτώση, μπορεί να γνωρίσει αληθινά την ύπαρξη και βασικές ιδιότητες του Θεού από τη φύση (5 οδοί). |
+| **Ιωάννης Καλβίνος** (*Institutes* I.5–6) & **Erickson** | **Ναι** | **Όχι** (αυτόνομη/σωτήρια) | Ο Θεός αποκαλύπτεται πραγματικά **στη φύση, στην Αγία Γραφή και στην ανθρώπινη λογική (όλα τα παραπάνω!)** — έχει φυτέψει *sensus divinitatis* (αίσθηση της θεότητας) και η φύση είναι «κάτοπτρο/θέατρο» της δόξας Του. Όμως η **αμαρτία** σκοτίζει τον νου μας, ώστε η γενική αποκάλυψη αρκεί μόνο για να μας αφήσει **αναπολόγητους** (Ρωμ 1:20). Για να «διαβάσουμε» σωστά τον Δημιουργό χρειαζόμαστε τα **«ματογυάλια» της Αγίας Γραφής** (*Inst.* I.6.1). |
+| **Karl Barth** | **Όχι** (ως ανεξάρτητη γνώση) | **Όχι (κατηγορηματικό *Nein!* )** | Αποκάλυψη υπάρχει **μόνο εν Χριστώ** και είναι **πάντα πράξη χάρης**, εξίσου με τη σωτηρία. Ο άνθρωπος δεν έχει καμία φυσική «γέφυρα» προς τον Θεό. |
+
+### SOS από την Ανασκόπηση (10 Δεκ.):
+1. **Καλβίνος (*Institutes* I.5):**
+   - Πού αποκαλύπτεται ο Θεός κατά τον Καλβίνο;
+   - Στη φύση, στην Αγία Γραφή, στην ανθρώπινη λογική → **Όλα τα παραπάνω!** (Ο Καλβίνος βλέπει τη δόξα του Θεού τόσο στον ουρανό/φύση όσο και στην κατασκευή του ανθρώπινου σώματος, της ψυχής και της λογικής — αλλά τονίζει ότι η αμαρτία τυφλώνει τη λογική, οπότε η Γραφή είναι αναγκαίος οδηγός.)
+2. **Γιατί ο Karl Barth κατέκρινε τους Ναζί & απέρριψε τη Φυσική Θεολογία;**
+   - Το 1914 είδε τους φιλελεύθερους Γερμανούς θεολόγους (καθηγητές του) να στηρίζουν τον Α΄ Παγκόσμιο Πόλεμο, και τη δεκαετία του 1930 τους *Deutsche Christen* («Γερμανούς Χριστιανούς») να ταυτίζουν τη ναζιστική ιδεολογία, τη «φυλή» (*Blut und Boden*), το κράτος και την άνοδο του Χίτλερ με **«φυσική αποκάλυψη» του Θεού στην ιστορία**.
+   - Απέναντι σε αυτό, ο Barth συνέταξε τη **Θεολογική Διακήρυξη του Barmen (Μάιος 1934)** για την Ομολογιακή Εκκλησία (*Bekennende Kirche*), της οποίας η 1η Θέση διακηρύσσει: *«Ο Ιησούς Χριστός, όπως μαρτυρείται για εμάς στην Αγία Γραφή, είναι ο ένας Λόγος του Θεού τον οποίο οφείλουμε να ακούμε, να εμπιστευόμαστε και να υπακούμε στη ζωή και στον θάνατο.»*
+   - Άρα η απόρριψη της φυσικής θεολογίας και του *analogia entis* δεν ήταν ακαδημαϊκή ιδιοτροπία για τον Barth, αλλά **άμυνα του Ευαγγελίου απέναντι στην ειδωλολατρία** και την υποταγή της Εκκλησίας σε πολιτικές εξουσίες.
+3. **Διαφωνία Erickson – Barth στα βιβλικά χωρία:**
+   - **Ψλ 19:1–3:** Ο Barth διαβάζει το εδ. 3 («δεν υπάρχει λαλιά ούτε λόγος») εναντιωματικά (οι ουρανοί *δεν* μιλούν τελικά). Ο Erickson απαντά ότι το εδ. 3 ενισχύει τα εδ. 1–2 (δεν υπάρχει γλώσσα όπου να *μην* ακούγεται η φωνή τους).
+   - **Ρωμ 1:19–21:** Για τον Erickson δείχνει πραγματική, αντικειμενική γνώση που καταπνίγεται από την αμαρτία — γι' αυτό είναι «αναπολόγητοι». Πρβλ. Πράξ 14:15–17 (Λύστρα) & 17:22–31 (Άρειος Πάγος).
+
+---
+
+## 5. Ειδική Αποκάλυψη (Εβδ. 5 — Erickson)
+
+**Ορισμός:** Η αυτο-εκδήλωση του Θεού σε **συγκεκριμένα πρόσωπα, χρόνους και τόπους**, με σκοπό την αποκατάσταση της λυτρωτικής σχέσης μαζί Του (*εβρ.* *galah* = ξεσκεπάζω · *ελλ.* αποκαλύπτω, φανερόω).
+
+### Αναγκαιότητα & Σχέση με τη Γενική Αποκάλυψη
+- Υπήρχε **και πριν την πτώση** (Γεν 1:28, 3:8), αλλά **μετά την πτώση** γίνεται **επανορθωτική/λυτρωτική** (B. B. Warfield), γιατί στους φυσικούς περιορισμούς του πεπερασμένου ανθρώπου προστέθηκε η αμαρτία.
+- Σκοπός: όχι η απλή περιέργεια, αλλά **η προσωπική γνωριμία με τον Θεό** («η γνώση περί Θεού έχει στόχο τη γνώση του Θεού»).
+- Αλληλεξάρτηση: η ειδική αποκάλυψη χτίζει πάνω στις έννοιες της γενικής (όπως στον Kant: «έννοιες χωρίς αντιλήψεις είναι κενές, αντιλήψεις χωρίς έννοιες είναι τυφλές»).
+
+### Το Ύφος της Ειδικής Αποκάλυψης (3 Χαρακτηριστικά)
+1. **Προσωπική:**
+   - Ένας προσωπικός Θεός φανερώνεται σε πρόσωπα (Όνομα στην Έξ 3:14, Διαθήκες, Φιλ 3:10 «τοῦ γνῶναι αὐτόν»).
+   - Δεν είναι αφηρημένο εγχειρίδιο γεωμετρίας.
+2. **Ανθρώπινη (συγκατάβαση):**
+   - Έρχεται σε ανθρώπινη γλώσσα (Κοινή Ελληνική, Εβραϊκά), ανθρώπινες κατηγορίες σκέψης και τελικά στην ανθρώπινη φύση του Ιησού.
+3. **Αναλογική:**
+   - Μεταξύ μονοσήμαντου (*univocal*) και πολυσήμαντου (*equivocal*) — κατά τον Erickson με μονοσήμαντο πυρήνα (ποιοτικά ίδια, ποσοτικά άπειρη διαφορά).
+   - Αληθινή γνώση, αλλά όχι εξαντλητική (ο Θεός μένει ασύλληπτος).
+   - Δουλεύει επειδή **ο ίδιος ο Θεός διαλέγει την αναλογία**, καθώς μόνο Εκείνος γνωρίζει και τις δύο πλευρές.
+
+### Τα 3 Μέσα της Ειδικής Αποκάλυψης
+1. **Ιστορικά γεγονότα** (Έξοδος, Διαθήκες, Σταυρός, Ανάσταση). Τρεις θεολογικές θέσεις για τη σχέση Αποκάλυψης & Ιστορίας:
+   - *Αποκάλυψη ΣΤΗΝ ιστορία* (**G. Ernest Wright**, *God Who Acts*): η Βίβλος καταγράφει τις πράξεις του Θεού και τα ανθρώπινα συμπεράσματα από αυτές. *(Κριτική Erickson: παραμελεί τη θεία ομιλία.)*
+   - *Αποκάλυψη ΜΕΣΑ ΑΠΟ την ιστορία* (**Νεο-ορθοδοξία: Barth, Brunner, Baillie**): το γεγονός και η Βίβλος είναι το «κέλυφος»/μαρτυρία· αποκάλυψη είναι η άμεση προσωπική συνάντηση, οπότε η Βίβλος **«γίνεται»** Λόγος Θεού (ρήμα, όχι ουσιαστικό).
+   - *Αποκάλυψη ΩΣ ιστορία* (**Wolfhart Pannenberg**): τα ίδια τα ιστορικά γεγονότα είναι αποκάλυψη και αποδεικνύονται ιστορικά (π.χ. Ανάσταση). *(Κριτική Erickson: σβήνει τη διάκριση γενικής και ειδικής αποκάλυψης.)*
+2. **Θεία ομιλία:**
+   - Ακουστή φωνή, εσωτερική ακοή/όραμα, ταυτόχρονη έμπνευση.
+   - Κρίσιμη παρατήρηση του Erickson: **ο Θεός αποκαλύπτει και την ερμηνεία των γεγονότων**, όχι μόνο γυμνά γεγονότα (χωρίς ερμηνεία, ο Σταυρός θα έμοιαζε απλή ήττα ή θάνατος μάρτυρα!).
+   - Επίσης ο **James Barr** επισημαίνει υλικό χωρίς «γεγονότα» (σοφιολογικά βιβλία, δημιουργία, άμεσος λόγος στη βάτο).
+3. **Ενσάρκωση:**
+   - Το **πληρέστερο μέσο** (Εβρ 1:1–2, Ιω 14:9).
+   - Συνενώνει τέλεια γεγονός, λόγο και χαρακτήρα του Θεού.
+
+### Προσωπική ή Προτασιακή; (Κεντρική Συζήτηση του Erickson)
+- **Νεο-ορθοδοξία (Barth, Brunner, Temple, με ρίζα τον Kierkegaard):** Η αποκάλυψη είναι προσωπική αυτο-παρουσίαση («Εγώ–Εσύ»), όχι μετάδοση αφηρημένων προτάσεων («Εγώ–Αυτό»), γιατί η αντικειμενικοποίηση μετατρέπει τον Θεό σε «αντικείμενο». (Ωστόσο ο Barth δέχεται ότι η πίστη είναι *fiducia* που περιλαμβάνει *notitia* και *assensus*.)
+- **Κριτική Erickson:** (1) Η εμπιστοσύνη προϋποθέτει γνώση ότι κάτι ισχύει (παράδειγμα τράπεζας / Carnell). (2) Χωρίς γνωστικό περιεχόμενο πώς ξέρεις *ποιον* συναντάς και ότι δεν είναι προβολή (Feuerbach); (3) Κίνδυνος υποκειμενισμού απέναντι σε άλλες θρησκείες. (4) Αδυναμία να εξηγηθεί πώς βγαίνουν τα δόγματα (ο ίδιος ο Barth έγραψε 6 εκατομμύρια λέξεις προτάσεων!).
+- **Η λύση του Erickson:** **Ψευδές δίλημμα — είναι ΚΑΙ προσωπική ΚΑΙ προτασιακή.** Ο Θεός αποκαλύπτει πρωτίστως τον Εαυτό Του, και το κάνει (εν μέρει) αποκαλύπτοντας αληθινά πράγματα *για* τον Εαυτό Του. Η διχοτομία Εγώ–Εσύ / Εγώ–Αυτό παραλείπει την κατηγορία **«Εγώ–Αυτός/Αυτή»** (Γ΄ πρόσωπο με προσωπικό σεβασμό και αγάπη): το να μιλάς *για* κάποιον δεν τον μετατρέπει σε άψυχο αντικείμενο!
+- **Η Γραφή ως αποκάλυψη & Προοδευτική αποκάλυψη:** Επειδή η αποκάλυψη περιέχει προτασιακή αλήθεια, μπορεί να καταγραφεί και να διατηρηθεί στη Γραφή (αναλογία ηχογραφημένης ομιλίας — Kenneth Pike). Η **προοδευτική αποκάλυψη** σημαίνει ότι η νεότερη αποκάλυψη συμπληρώνει και βαθαίνει την παλαιότερη (Εβρ 1:1–2), **όχι** ότι τη διορθώνει ως ψευδή/εξελικτικά ξεπερασμένη.
+</script>
+
+<script type="text/markdown" data-id="triada"># Ενότητα Β: Το Δόγμα της Αγίας Τριάδας (Εβδομάδες 6–8)
+
+Καλύπτει: Επιστημολογία της Τριάδας, Εγγενής vs Οικονομική Τριάδα, Κανόνας του Rahner & Κριτική Barrett, Ομοουσιότητα (Νίκαια 325), Ουσία & Υποστάσεις (Μ. Βασίλειος, Καππαδόκες, Γιανναράς), Αιρέσεις (Μονταλισμός, Τριθεϊσμός, Αρειανισμός), Αιώνια Γέννηση (Ωριγένης, Butner), Αιώνια Εκπόρευση & *Filioque*, Περιχώρηση, Αδιαίρετες Ενέργειες (*opera ad extra*), Erickson («Η Τρι-Ενότητα»).
+
+> **Κεντρική Αρχή του Μαθήματος:** Η Τριάδα απαντά στο ερώτημα **«ΠΟΙΟΣ είναι ο Θεός;»** — ο Θεός ως Πατέρας, Υιός και Άγιο Πνεύμα σε αιώνια σχέση αγάπης.
+
+---
+
+## 1. Επιστημολογία της Τριάδας: Πώς Γνωρίζουμε ότι ο Θεός είναι Τριαδικός;
+
+Από τις διαλέξεις (27 Οκτ., 5 Νοε., 19 Νοε.):
+- **Γιατί το ερώτημα είναι κεντρικό:** Το επιστημολογικό ερώτημα (*«Πώς γνωρίζουμε…;»*) μπαίνει στο κέντρο της θεολογίας ιδιαίτερα από την περίοδο του **μοντερνισμού** (Διαφωτισμός).
+- **Η απάντηση:** Γνωρίζουμε ότι ο Θεός είναι Τριαδικός **μέσω της ιστορικής Του αποκάλυψης στον Υιό (Χριστολογία) και της αποστολής του Πνεύματος στην ιστορία της λύτρωσης** — όχι από αφηρημένη φιλοσοφική εικασία.
+  - **Alan J. Spence** (*Christology: A Guide for the Perplexed*, σ. 6): η Χριστολογία αποτελεί το θεμέλιο («DNA») της θεολογικής μας επιστημολογίας — η συνάντηση με το πρόσωπο του Ιησού Χριστού και η εμπειρία του Ευαγγελίου οδηγούν την Εκκλησία στην ομολογία της Τριάδας.
+  - **B. B. Warfield** (παράθεμα στον Barrett): η εικόνα του **επιπλωμένου σκοτεινού δωματίου**. Η Τριάδα υπήρχε και «υποκρυπτόταν» στην Παλαιά Διαθήκη (Ελοχίμ, πληθυντικός Γεν 1:26, Άγγελος Κυρίου, Σοφία Παρ 8, Λόγος, Πνεύμα), αλλά με τη σάρκωση του Υιού και την Πεντηκοστή **άναψε το φως** και τα έπιπλα έγιναν καθαρά ορατά. Δεν άλλαξε ο Θεός — άλλαξε η ορατότητά μας. Η Κ.Δ. δεν διορθώνει τον μονοθεϊσμό της Π.Δ. (Δτ 6:4 *Σεμά*), αλλά τον διευρύνει και τον ολοκληρώνει.
+
+---
+
+## 2. Εγγενής vs Οικονομική Τριάδα & Ο Κανόνας του Rahner *(SOS!)*
+
+### Βασική Διάκριση & Πίνακας Σηματοδότησης (Slide/Whiteboard)
+
+| Διάσταση | Εγγενής Τριάδα (*Immanent / Ontological*) | Οικονομική Τριάδα (*Economic*) |
+|---|---|---|
+| **Τι περιγράφει** | Ποιος είναι ο Θεός **στον Εαυτό Του**, στην αιωνιότητα, ανεξάρτητα από τη δημιουργία. | Πώς ενεργεί και φανερώνεται ο Θεός **προς τη δημιουργία** στην ιστορία της σωτηρίας. |
+| **Ενέργειες** | ***Opera ad intra*** (εσωτερικές ενέργειες / σχέσεις προέλευσης: γέννηση, εκπόρευση). | ***Opera ad extra*** (εξωτερικές ενέργειες / χρονικές αποστολές: δημιουργία, ενσάρκωση, λύτρωση, Πεντηκοστή). |
+| **Πατερικοί όροι** | *Θεολογία* (ο Θεός καθ' εαυτόν) | *Οικονομία* (το σχέδιο σωτηρίας) |
+| **Τι ΣΗΜΑΤΟΔΟΤΕΙ** *(Whiteboard Kyle)* | 1. **Υπερβαίνει τη δική μας κατανόηση.**<br>2. **Υπάρχει ανεξάρτητα από εμάς** (αυθυπαρξία / *aseity*). | **Η αποκάλυψη είναι πραγματική** (μας φανερώνει τον αληθινό Θεό, όχι μια μάσκα). |
+| **Προτεραιότητα** | **Οντολογικά πρώτη** (θεμελιώνει την οικονομία). | **Επιστημολογικά πρώτη** (ο μοναδικός δρόμος γνώσης μας για την εγγενή). |
+
+### Ο Κανόνας του Karl Rahner (*Rahner's Rule*)
+> **Διατύπωση:** *«Η Οικονομική Τριάδα είναι η Εγγενής Τριάδα, και η Εγγενής Τριάδα είναι η Οικονομική Τριάδα («και το αντίστροφο»).»*
+
+#### Οι 3 Λόγοι Σημασίας του Κανόνα του Rahner *(SOS — Ανασκόπηση 10 Δεκ.)*
+1. **Αποφεύγει μια αφηρημένη περιγραφή της Τριάδας** (αποκομμένη από τη σωτηρία και τη χριστιανική ζωή).
+2. **Δίνει προτεραιότητα στην αποκάλυψη του Θεού** (γνωρίζουμε ποιος είναι ο Θεός από το πώς ενεργεί υπέρ ημών — δεν υπάρχει ένας «δεύτερος, άγνωστος Θεός» πίσω από την κουρτίνα της αποκάλυψης).
+3. **Οριοθετεί τη σκέψη μας για την Τριάδα** (αποτρέπει ανεξέλεγκτες εικασίες πέρα από την ιστορία της λύτρωσης).
+
+#### Η Κριτική του Matthew Barrett (*Simply Trinity*, κεφ. 4 — Εβδ. 7)
+- **Τι δέχεται ο Barrett:** Την **ασθενή έννοια** του κανόνα — υπάρχει *μία* Τριάδα (όχι «διπρόσωπη»), και η οικονομία αποκαλύπτει κάτι **αληθινό** για την εγγενή Τριάδα.
+- **Τι απορρίπτει:** Την **ισχυρή εξίσωση** («είναι») και ιδίως το **«και το αντίστροφο»**, γιατί οδηγούν στον **κίνδυνο της συγχώνευσης** (να «ιστορικοποιήσουμε» τον Θεό και να νομίζουμε ότι το ευαγγέλιο *συνιστά/δημιουργεί* την Τριάδα αντί απλώς να την *αποκαλύπτει*).
+- **Δύο αντιρρήσεις του Barrett (βασισμένες στον Gilles Emery):**
+  1. *Διαστρεβλώνει την αποκάλυψη και οδηγεί σε προβολή ανθρώπινων περιορισμών στη θεότητα:*
+     - **Jürgen Moltmann** (*The Crucified God*): επειδή ο Υιός υποφέρει στον σταυρό, υποθέτει ότι πάσχει η θεία φύση και όλη η Τριάδα.
+     - **EFS (*Eternal Functional Subordination* — Αιώνια Λειτουργική Υποταγή του Υιού):** επειδή ο Υιός υποτάσσεται στον Πατέρα στη σάρκωση («μορφή δούλου», Φιλ 2), κάποιοι ευαγγελικοί προβάλλουν υποταγή και στην αιωνιότητα.
+     - *Ειρωνεία:* ο Rahner ήθελε να ελευθερώσει την Τριάδα από τη «φυλακή της αιωνιότητας» και την έκλεισε στη «φυλακή της ιστορίας».
+  2. *Υπονομεύει την αυθυπαρξία (aseity) και την ελευθερία του Θεού:* Ο Θεός δεν χρειάζεται τη δημιουργία ή τη σωτηρία για να είναι Τριάδα (Πράξ 17:24–29 · John Gill: *«Ο Τριαδικός Θεός δίνει χάρη από επιλογή, αλλά ζει από τη φύση Του, αναγκαστικά»*). Αν μας είχε ανάγκη, η χάρη δεν θα ήταν ελεύθερο δώρο.
+- **Η λύση του Barrett — «Σχέσεις Προέλευσης» vs «Αποστολές»:**
+  - **Σχέσεις προέλευσης** (*ad intra*, αιώνιες, **αναγκαίες**): αγέννητος Πατέρας, γεννητός Υιός, εκπορευόμενο Πνεύμα. Μόνο αυτές διακρίνουν τα πρόσωπα αιώνια.
+  - **Αποστολές** (*ad extra*, χρονικές, **ελεύθερες**): ο Πατέρας στέλνει τον Υιό· Πατέρας και Υιός στέλνουν το Πνεύμα.
+  - **Κανόνας:** Οι αποστολές *αποκαλύπτουν/αντανακλούν* τις αιώνιες σχέσεις (δεν τις καθορίζουν). *Αυγουστίνος:* «Όπως ο Πατέρας γέννησε και ο Υιός γεννήθηκε, έτσι ο Πατέρας έστειλε και ο Υιός στάλθηκε.» *Βιβλικό πρότυπο:* **Ιω 1:1–18** — ο Ιωάννης ξεκινά από την αιώνια θεότητα και σχέση του Λόγου («ἦν πρὸς τὸν Θεόν, καὶ Θεὸς ἦν ὁ Λόγος») *πριν* μιλήσει για τη δημιουργία και τη σάρκωση.
+  - *Εφαρμογή στη λατρεία (Κάθοδος & Ανάβαση):* Ο Πατέρας στέλνει τον Υιό και το Πνεύμα (κάθοδος)· εμείς προσευχόμαστε **εν Πνεύματι, διά του Υιού, προς τον Πατέρα** (ανάβαση — Εφ 2:18, Μ. Βασίλειος).
+
+---
+
+## 3. Οντολογία της Τριάδας: Ομοουσιότητα, Ουσία & Υποστάσεις, Αιρέσεις (Εβδ. 6 & 8)
+
+### Η Κλασική Ορθόδοξη Ισορροπία *(SOS — Ανασκόπηση 10 Δεκ.)*
+Η ορθόδοξη τριαδική θεολογία κρατά **ταυτόχρονα**:
+- **Την ενότητα** των προσώπων (μία θεία φύση/ουσία), ΚΑΙ
+- **Τη διάκριση** των προσώπων (τρεις πραγματικές, αιώνιες υποστάσεις).
+
+### Τα Δύο Άκρα (Αιρέσεις) που Απορρίπτει η Εκκλησία
+
+| Αίρεση / Άκρο | Τι υπερτονίζει | Περιεχόμενο & Εκπρόσωποι | Γιατί απορρίφθηκε |
+|---|---|---|---|
+| **Μονταλισμός / Τροπικισμός / Σαβελλιανισμός** *(Μοναρχιανισμός)* | **Μόνο ενότητα** | **Σαβέλλιος** (3ος αι.), Noetus, Πραξέας. Ένας Θεός που φανερώνεται με τρία **προσωπεία** (μάσκες/ρόλους): Πατήρ στην Π.Δ., Υιός στην Κ.Δ., Πνεύμα στην Εκκλησία. Συνδέεται με τον **πατριπασιανισμό (*patripassianism*)**: ότι ο Πατέρας έπαθε στον σταυρό. | Αναιρεί την πραγματική διάκριση των προσώπων· καταρρέει στα χωρία όπου τα τρία πρόσωπα εμφανίζονται και διαλέγονται ταυτόχρονα (Βάπτιση Μτ 3:16–17, προσευχές Ιησού στον Πατέρα). |
+| **Δυναμικός Μοναρχιανισμός (Υιοθετισμός)** | Ενότητα εις βάρος της θεότητας του Υιού | Θεόδοτος, Παύλος Σαμοσατεύς (καταδίκη Αντιόχεια 268). Ο Ιησούς ήταν απλός άνθρωπος στον οποίο ενήργησε «δυναμικά» ο Θεός. | Αρνείται την αληθινή θεότητα του Υιού. |
+| **Αρειανισμός** | Διάκριση με ιεραρχία ουσιών | **Άρειος** (4ος αι.). Ο Υιός δεν είναι ομοούσιος με τον Πατέρα, αλλά το πρώτο και ανώτερο **κτίσμα** («ἦν ποτε ὅτε οὐκ ἦν» — υπήρξε χρόνος που ο Υιός δεν υπήρχε). | Υποβαθμίζει τον Υιό σε κτίσμα· αν ο Υιός δεν είναι αληθινός Θεός, δεν μπορεί να μας σώσει (Αθανάσιος). Καταδικάστηκε στη **Νίκαια (325)**. |
+| **Τριθεϊσμός** | **Μόνο διάκριση** | Τρεις ξεχωριστοί θεοί με τρεις θελήσεις που απλώς συνεργάζονται. | Παραβιάζει τον βιβλικό μονοθεϊσμό (*Σεμά*, Δτ 6:4). |
+
+### Ορολογία-Κλειδιά (Νίκαια 325 & Κωνσταντινούπολη 381)
+- **«Ομοούσιος» (*homoousios*):** Καθιερώθηκε στην **Α΄ Οικουμενική Σύνοδο της Νίκαιας (325 μ.Χ.)** ενάντια στον Άρειο. Σημαίνει **ίδια ουσία, ίδιες θείες ιδιότητες** και αναφέρεται, εν μέρει, στη **συν-αιωνιότητα** του Υιού με τον Πατέρα (Σύμβολο Νίκαιας: *«γεννηθέντα, οὐ ποιηθέντα, ὁμοούσιον τῷ Πατρί»*).
+- **«Μία ουσία – τρεις υποστάσεις»:** Ο **Μέγας Βασίλειος Καισαρείας** (μαζί με τους άλλους Καππαδόκες, Γρηγόριο Ναζιανζηνό και Γρηγόριο Νύσσης) έκανε γνωστή και σταθεροποίησε τη διάκριση ανάμεσα στη θεία **ουσία** (αυτό που είναι κοινό) και τις τρεις θείες **υποστάσεις** / πρόσωπα (η συγκεκριμένη, διακριτή ύπαρξη του καθενός), η οποία κατοχυρώθηκε στη **Β΄ Οικουμενική Σύνοδο (Κωνσταντινούπολη 381)**.
+
+### Χρήστος Γιανναράς, «Ο Τριαδικός Θεός» (*Το Αλφαβητάρι της Πίστης*, κεφ. 5 — Εβδ. 6)
+- **Αφετηρία:** Ο Θεός της Εκκλησίας είναι ο Θεός της **ιστορικής εμπειρίας** (Βάπτιση, Μεταμόρφωση, Πεντηκοστή), όχι θεωρητικής υπόθεσης.
+- **Ουσία και Υπόσταση:** Το «ουσία» λέγεται για τον Θεό καταχρηστικά (οι Πατέρες λένε «υπερούσιος ουσία»). *Παράδειγμα του ανθρώπου:* όλοι έχουμε κοινή ανθρώπινη ουσία, αλλά κάθε άνθρωπος την πραγματοποιεί μοναδικά ως ξεχωριστή υπόσταση με απόλυτη ετερότητα. Η ουσία δεν υπάρχει ξέχωρα από τα πρόσωπα — **τα πρόσωπα είναι ο «τρόπος υπάρξεως» της ουσίας**.
+- **Τι είναι Πρόσωπο:** Ετυμολογία *προς + ωψ* (έχω όψη προς κάποιον). Πρόσωπο σημαίνει **αυτοσυνειδησία, ετερότητα και σχέση** — δεν είναι απομονωμένο άτομο, υπάρχει μόνο σε σχέση «εγώ–εσύ».
+- **Η «ριζοσπαστική τομή» των Καππαδοκών:** Ταύτισαν την *υπόσταση* με το *πρόσωπο*. Στην αρχαιοελληνική σκέψη (παράδειγμα **χαρτοκόπτη**), η ουσία/έννοια προηγείται της ύπαρξης. Για τον Γιανναρά, στην πατερική οντολογία **το πρόσωπο προηγείται της ουσίας**: ο Θεός δεν είναι «υποχρεωμένος» από την ουσία Του να υπάρχει, αλλά υπάρχει επειδή είναι το Πρόσωπο του **Πατέρα**, που ελεύθερα και αγαπητικά («αχρόνως και αγαπητικώς») υποστασιάζει το Είναι Του γεννώντας τον Υιό και εκπορεύοντας το Πνεύμα.
+- **Ιδιότητες & Αγάπη:** Οι ιδιότητες (άκτιστος, άχρονος, άπειρος) είναι συνέπειες του προσωπικού τρόπου ύπαρξης. *«Ο Θεός αγάπη εστί»* (Α΄ Ιω 4:8, 16) σημαίνει ότι η αγάπη είναι ο **τρόπος** που *είναι* ο Θεός — **αλληλοπεριχώρηση** (η ζωή του ενός προσώπου γίνεται ζωή του άλλου).
+- *(Σχόλιο του Kyle στο slide):* Στον Γιανναρά φαίνεται το άγχος ότι η προτεραιότητα στην ενότητα χάνει την τριαδικότητα (το κλασικό σχήμα «Δύση = ενότητα vs Ανατολή = τριαδικότητα»). Ο Kyle δείχνει μέσα από τον Ωριγένη ότι στην πραγματικότητα **οι ιδιότητες και οι τριαδικές σχέσεις ενημερώνουν αμοιβαία η μία την άλλη**.
+
+---
+
+## 4. Το Σχήμα της Αιώνιας Ζωής: Γέννηση, Εκπόρευση, *Filioque*, Περιχώρηση *(SOS — Slides 5/11!)*
+
+### Πώς Διακρίνονται τα Τρία Πρόσωπα;
+Με διαφορετικά ονόματα, διαφορετικές σχέσεις προέλευσης και συγκεκριμένα **«ρήματα»** που περιγράφουν το **σχήμα της αιώνιας ζωής του Θεού**:
+- Ο **Πατέρας** **γεννά** (τον Υιό) και **πνέει** (το Πνεύμα) — είναι αγέννητος.
+- Ο **Υιός** **γεννάται** (αιώνια από τον Πατέρα).
+- Το **Άγιο Πνεύμα** **εκπορεύεται** (αιώνια).
+
+> **Κλειδί Slide:** *«Το «σχήμα» της ιστορίας της λύτρωσης αντανακλά το αιώνιο «σχήμα» της Τριάδας.»*
+
+### Α. Η Αιώνια Γέννηση του Υιού (*Eternal Generation*)
+- **Πρώτος Εκκλησιαστικός Πατέρας:** Ο **Ωριγένης Αλεξανδρείας** (πριν από τον Άρειο!) στο έργο του ***Περί των Πρώτων Αρχών* (*De Principiis*)**.
+- **Πώς εργάστηκε ο Ωριγένης** *(Slide)*: Συνθέτει βιβλικά χωρία εν όψει της αποκάλυψης του Θεού στο πρόσωπο του Ιησού Χριστού. Επειδή οι απόστολοι ονομάζουν τον Ιησού «σοφία του Θεού» και «Υιό του Θεού», οι χριστιανοί καλούνται να σκεφτούν τι σημαίνει αυτό για τη φύση του Θεού.
+- **Βιβλική βάση** *(Slides & Ανασκόπηση 10 Δεκ.)*:
+  - **Παροιμίες 8:22–25 (LXX):** «Ο Κύριος με δημιούργησε… [ο Κύριος] με γεννάει» (8:25 LXX: *γεννᾷ με*).
+  - **Κολοσσαείς 1:15:** «Πρωτότοκος πάσης κτίσεως» — **όχι** το πρώτο κτίσμα, αλλά η *αρχή* της κτίσης (δηλαδή η θεία Σοφία, **Α΄ Κορ 1:24**, μέσω του οποίου δημιουργήθηκαν τα πάντα).
+  - **Εβραίους 1:3:** «απαύγασμα της δόξης [του Θεού]» — ο Ωριγένης χρησιμοποιεί την εικόνα ότι ο Υιός αντλεί την ύπαρξή Του από τον Θεό **«όπως η λάμψη γεννιέται από το φως»** (άρα ομοειδής και συν-αιώνιος με τον Πατέρα, αφού δεν υπάρχει φως χωρίς λάμψη!).
+  - **Ιωάννης 1:18** (*μονογενής Θεός/Υιός*), **Ψαλμός 2:7** (*«Υἱός μου εἶ σύ, ἐγὼ σήμερον γεγέννηκά σε»*), **Ψαλμός 110** (109:3 LXX).
+  - **Σύμβολο της Νίκαιας (325):** *«γεννηθέντα, οὐ ποιηθέντα»*.
+- **Η αμοιβαία σχέση Ιδιοτήτων & Τριάδας** *(Slides)*:
+  - Αν ο Θεός γεννά τον Υιό «πριν» τη δημιουργία, τον γεννά **αιώνια**.
+  - Αν ο Θεός είναι **αμετάβλητος**, ποτέ δεν υπήρχε χρόνος που ο Πατέρας δεν «γεννούσε» τον Υιό.
+  - Έτσι, η αιωνιότητα και η αμεταβλητότητα διευκρινίζουν ότι η γέννηση είναι αιώνια· και αντίστροφα, η γέννηση δείχνει ότι η αιωνιότητα και η αμεταβλητότητα του Θεού έχουν **συγκεκριμένο τριαδικό «σχήμα»**!
+- **Τι επιτελεί η αιώνια γέννηση ως δογματική πρόταση** *(Ανασκόπηση 10 Δεκ. & Butner, Trinitarian Dogmatics, σσ. 55, 62)*:
+  1. **Διακρίνει τον Υιό από τον Πατέρα** (προέλευση του Υιού από τον Πατέρα).
+  2. **Διακρίνει τον Πατέρα από τον Υιό** (ο Πατέρας είναι αγέννητος γεννήτορας).
+  3. **Διακρίνει τον Υιό από το Πνεύμα** (ο Υιός γεννάται, το Πνεύμα εκπορεύεται).
+  - *Σύνοψη Butner (σ. 55):* Η γέννηση υποδηλώνει **διάκριση, ομοιότητα, ενότητα στη φύση και προέλευση** του Υιού από τον Πατέρα.
+  - *Σύνοψη Butner (σ. 62):* Ο Υιός **δεν έγινε Υιός λόγω της ενσάρκωσης ή της ανάστασης**, αλλά είναι **αιώνια Υιός**, και οι εκπορεύσεις υποδηλώνουν οικειότητα με μοναδικό τρόπο έκφρασης.
+
+### Β. Η Αιώνια Εκπόρευση του Πνεύματος & το *Filioque*
+- **Βιβλική βάση:** **Ιω 15:26** (*«τὸ Πνεῦμα τῆς ἀληθείας, ὃ παρὰ τοῦ Πατρὸς ἐκπορεύεται»*) και **Γαλ 4:4–6** *(Slide)*: *«ο Θεός απέστειλε τον Υιό Του… ο Θεός απέστειλε το Πνεύμα του Υιού Του στις καρδιές μας, και αυτό φωνάζει: «Αββά, Πατέρα μου!»»*.
+- **Τι είναι το *Filioque* («και εκ του Υιού»);**
+  - Το Σύμβολο Νίκαιας–Κωνσταντινούπολης (381) έλεγε: «τὸ ἐκ τοῦ Πατρὸς ἐκπορευόμενον».
+  - Η **Δυτική Εκκλησία** (υπό την επίδραση του Αυγουστίνου, Σύνοδος Τολέδο 589, αργότερα επίσημα στη Ρώμη και αποδεκτό από την Προτεσταντική παράδοση/Barrett) πρόσθεσε τη λέξη ***Filioque*** («και εκ του Υιού»), διδάσκοντας ότι το Πνεύμα εκπορεύεται από τον Πατέρα *και* τον Υιό (ως μία αρχή) — στηριζόμενη σε χωρία όπως Γαλ 4:6 («Πνεύμα του Υιού») και Ιω 16:7 (ο Υιός στέλνει το Πνεύμα) και θέλοντας να προστατεύσει την ισότητα Πατέρα–Υιού.
+  - Η **Ανατολική Ορθόδοξη Εκκλησία** (Μ. Φώτιος, Γιανναράς) απορρίπτει την προσθήκη: (α) κανονικά, ήταν μονομερής αλλαγή Οικουμενικού Συμβόλου· (β) θεολογικά, θολώνει τη **μοναρχία του Πατρός** (μόνο ο Πατέρας είναι αιώνια Πηγή/Αιτία) και συγχέει την **αιώνια εκπόρευση** (μόνο εκ του Πατρός, Ιω 15:26) με τη **χρονική αποστολή** στον κόσμο (κοινό έργο Πατέρα και Υιού).
+  - *Butner (σ. 62, Slide):* Τη σειρά Πατέρας (γεννά & πνέει) → Υιός (γεννιέται) → Πνεύμα (εκπορεύεται) την επιβεβαιώνουμε με σιγουριά, ενώ οι ακριβείς λεπτομέρειες της σχέσης Υιού και Πνεύματος παραμένουν ιστορικά αμφισβητούμενες.
+
+### Γ. Περιχώρηση (*Perichoresis / Coinherence*)
+Η **αμοιβαία ενύπαρξη** των τριών προσώπων της Τριάδας (Ιω 10:38, 14:10, 17:21): ο Πατέρας είναι στον Υιό και ο Υιός στον Πατέρα και στο Πνεύμα, χωρίς σύγχυση και χωρίς διαίρεση. Κατοχυρώνει την ενότητα στην κοινωνία αγάπης.
+
+---
+
+## 5. Αδιαίρετες Ενέργειες (*Opera Trinitatis ad extra sunt indivisa*) & Erickson (Εβδ. 8)
+
+### Το Αξίωμα των Αδιαίρετων Ενεργειών *(SOS — Ανασκόπηση 10 Δεκ. & Slide 19/11)*
+> **Λατινικό αξίωμα:** *Opera Trinitatis ad extra sunt indivisa* — **«Οι εξωτερικές ενέργειες της Τριάδας (προς τη δημιουργία) είναι αδιαίρετες.»**
+
+- **Τι σημαίνει:** Επειδή τα τρία πρόσωπα μοιράζονται **μία θεία ουσία, μία θέληση και μία δύναμη**, κάθε έργο του Θεού προς τη δημιουργία (*ad extra* — δημιουργία, πρόνοια, αποκατάσταση, ενσάρκωση, λύτρωση, ανάσταση, αγιασμός) είναι **μία ενιαία πράξη στην οποία ενεργεί όλος ο Θεός μαζί** (και τα τρία πρόσωπα). Δεν «μοιράζονται δουλειές» (π.χ. μόνο ο Πατέρας δημιουργεί, μόνο ο Υιός σώζει, μόνο το Πνεύμα αγιάζει — αυτό θα ήταν τριθεϊσμός!).
+  - *Παράδειγμα Δημιουργίας:* ο Πατέρας (Γεν 1:1), διά του Λόγου/Υιού (Ιω 1:3, Κολ 1:16), εν Πνεύματι (Γεν 1:2, Ψλ 104:30).
+  - *Παράδειγμα Ανάστασης:* ο Πατέρας (Γαλ 1:1), ο Υιός (Ιω 10:18), το Πνεύμα (Ρωμ 8:11).
+- **Ενότητα + Διάκριση (Δόγμα της Ιδιοποίησης / *Appropriations*):**
+  - Αν και κάθε εξωτερικό έργο είναι αδιαίρετο, η Γραφή **αποδίδει χαρακτηριστικά** (ιδιοποιείται) συγκεκριμένα έργα σε ένα πρόσωπο (π.χ. τη δημιουργία στον Πατέρα, τη λύτρωση στον Υιό, τον αγιασμό στο Πνεύμα), επειδή ταιριάζει με τον τρόπο ύπαρξης/προέλευσής του *ad intra*: **η ενέργεια ξεκινά από τον Πατέρα, πορεύεται διά του Υιού και ολοκληρώνεται εν Πνεύματι** (Καππαδόκες, Erickson σ. 65).
+  - **Σημαντική εξαίρεση:** Μόνο ο **Υιός** σαρκώθηκε (όχι ο Πατέρας ούτε το Πνεύμα), αλλά η *πράξη* της ενσάρκωσης (ο σχεδιασμός, η αποστολή, η επισκίαση) ήταν κοινό έργο όλης της Τριάδας.
+- **«Η φύση αναγνωρίζεται από τις ενέργειες»** *(Slide)*: Επειδή τα τρία πρόσωπα έχουν αδιαίρετες θείες ενέργειες, αναγνωρίζουμε ότι έχουν την ίδια θεία φύση (*ομοούσια*) — και αυτό αποτελεί γέφυρα προς την Ενότητα Γ (γνωρίζουμε τις ιδιότητες του Θεού από τις ενέργειές Του!).
+
+### Millard Erickson, «Η Τρι-Ενότητα του Θεού» (*Christian Theology*, κεφ. 15 — Εβδ. 8)
+- **Βιβλική βάση (3 πυλώνες):**
+  1. *Ενότητα Θεού:* Εξ 20:2–3, *Σεμά* (Δτ 6:4–5), Α΄ Κορ 8:4–6.
+  2. *Θεότητα των τριών:* Πατέρας (Μτ 6), Υιός (Φιλ 2:5–11 *μορφή Θεού* = ουσία, όχι *σχήμα*· Εβρ 1· αυτοσυνειδησία του Ιησού), Άγιο Πνεύμα (Πράξ 5:3–4, Α΄ Κορ 3:16).
+  3. *Τρι-Ενότητα:* Το Α΄ Ιω 5:7 (*Comma Johanneum*) έχει αδύναμη κειμενική βάση και δεν πρέπει να στηρίζεται εκεί το δόγμα. Καλύτερες ενδείξεις: *Ελοχίμ* (ποσοτικός πληθυντικός, Knight), πληθυντικά ρήματα (Γεν 1:26, Ησ 6:8), *εχάδ* (ενότητα σύνθετη/κοινωνίας), τριαδικοί τύποι (Μτ 28:19 — ενικό «όνομα»!, Β΄ Κορ 13:13–14, Μτ 3:16–17), το Τέταρτο Ευαγγέλιο.
+- **Τα 6 ουσιαστικά στοιχεία της Τριάδας (Erickson):**
+  1. *Ενότητα:* ένας Θεός (όχι ένωση 3 ξεχωριστών οντοτήτων).
+  2. *Πλήρης θεότητα κάθε προσώπου* (ποιοτικά ίσοι).
+  3. *Η αντίφαση είναι φαινομενική, όχι πραγματική:* ο Θεός είναι Ένας με διαφορετικό τρόπο (ουσία) από ό,τι είναι Τρεις (υποστάσεις).
+  4. *Αιωνιότητα:* πάντα Τρεις, καμία αλλαγή στη θεία φύση.
+  5. *Προσωρινή λειτουργική υποταγή:* (κατά τον Erickson, για κάποιο διάστημα/ρόλο στην οικονομία — π.χ. ενσάρκωση — χωρίς κατωτερότητα ουσίας· αναλογία επιτροπής ισάξιων). *Προσοχή:* σε αντιδιαστολή με τη σύγχρονη EFS που απορρίπτει ο Barrett (και ο ίδιος ο Erickson στο μεταγενέστερο έργο του).
+  6. *Ασύλληπτο μυστήριο:* υπερβαίνει τη λογική, δεν την αντιφάσκει.
+- **Αναλογίες της Τριάδας:**
+  - *Αποτυγχάνουν:* **Αυγό** και **παντελόνι** → **τριθεϊσμός** (μέρη). **Νερό** (πάγος/υγρό/ατμός) → **τροπισμός/μονταλισμός** (δεν είναι ταυτόχρονα και τα τρία).
+  - *Αυγουστίνος* (*De Trinitate*): ψυχολογικές αναλογίες (αγαπών–αγαπώμενο–αγάπη · μνήμη–νόηση–θέληση).
+  - *Erickson:* συνδυάζει **ατομική ψυχολογία** (ενότητα) + **δίδυμα** (διαπροσωπική διάκριση) — όπως το φως είναι κύμα και σωματίδιο.
+- **Κλασική φράση κλεισίματος (Erickson):** *«Προσπάθησε να το εξηγήσεις, και θα χάσεις το μυαλό σου. Προσπάθησε να το απορρίψεις, και θα χάσεις την ψυχή σου.»*
+</script>
+
+<script type="text/markdown" data-id="idiotites-methodologia"># Ενότητα Γ: Ιδιότητες του Θεού — Αναλογία, Απλότητα & Αγάπη (Εβδομάδες 9–11)
+
+Καλύπτει: Το πρόβλημα της θεολογικής γλώσσας (μονοσημία, αμφισημία, αναλογία — 2 είδη αναλογίας), *Analogia Entis* vs *Analogia Fidei* (αισιόδοξο ή απαισιόδοξο;), 4η Σύνοδος Λατερανού (1215), Δόγμα Θείας Απλότητας & Αποφατισμός/Καταφατισμός, Κοινωνήσιμες vs Μη-κοινωνήσιμες ιδιότητες, (Ψευδο-)Διονύσιος Αρεοπαγίτης, Colin Gunton (*Act and Being*), Michael Allen (*Sanctification*), και τη Θεολογία των Ιδιοτήτων του Karl Barth (*CD* II/1).
+
+---
+
+## 1. Το Θεμελιώδες Ερώτημα: Πώς Μιλάμε Ορθά για τον Θεό;
+
+Από τη διάλεξη και το slide (**«Η αναλογική μας γλώσσα για τον Θεό»**):
+> *«Την ίδια γλώσσα που χρησιμοποιούμε για να μιλάμε για τα γήινα χρησιμοποιούμε να μιλήσουμε για τον Θεό. Πώς είναι δυνατόν οι ίδιες λέξεις που αναφέρονται στα γήινα να αναφέρονται **και** στον Θεό;»*
+
+### Τρεις Δυνατότητες για τη Θεολογική Γλώσσα (Θωμάς Ακινάτης, *ST* I, q. 13, a. 5)
+
+| Είδος Γλώσσας | Τι σημαίνει | Κίνδυνος / Πρόβλημα |
+|---|---|---|
+| **Μονοσήμαντη (*Univocity*)** | Οι λέξεις («αγάπη», «σοφός», «καλός») σημαίνουν **ακριβώς το ίδιο** για τον Θεό και για τον άνθρωπο. | Καταλύει τη διαφορά Δημιουργού–κτίσματος· φέρνει τον Θεό στα ανθρώπινα μέτρα (ειδωλολατρία / ανθρωπομορφισμός). |
+| **Διφορούμενη / Αμφίσημη (*Equivocality*)** | Οι λέξεις σημαίνουν **εντελώς διαφορετικό** πράγμα για τον Θεό απ' ό,τι για τον άνθρωπο (απλή συνωνυμία, π.χ. αγγλ. *row*). | Οδηγεί σε πλήρη **αγνωστικισμό**: δεν μπορούμε να γνωρίζουμε ή να πούμε τίποτα αληθινό για τον Θεό. |
+| **Αναλογική (*Analogy*)** | Υπάρχει **πραγματική ομοιότητα μέσα σε ακόμη μεγαλύτερη διαφορά**. Οι λέξεις μιλούν αληθινά για τον Θεό, αλλά όχι εξαντλητικά ούτε ταυτόσημα. | Το ερώτημα μεταφέρεται: **πού θεμελιώνεται** αυτή η αναλογία; (*Analogia entis* ή *analogia fidei*;) |
+
+### Τα Δύο Είδη Αναλογίας *(Διάλεξη 24 Νοε.)*
+
+1. **Πρώτο είδος — Αναλογία Αναλογικότητας (*α : β :: γ : δ*):**
+   - *Παράδειγμα:* Η Κρήτη (α) είναι για την Ελλάδα (β) ό,τι το Τέξας (γ) για την Αμερική (δ).
+   - *Θεολογικά:* «Όπως ο Σπύρος αγαπά τη Δήμητρα, έτσι ο Θεός αγαπά την Εκκλησία Του.»
+   - *Βιβλικά χωρία:* **Ψλ 103:13** *(Ψλ 102:13 LXX — στις σημειώσεις αναφέρθηκε πρόχειρα «Ψλ 30;»)*: *«Όπως σπλαχνίζεται ο πατέρας τα παιδιά του, έτσι σπλαχνίζεται ο Κύριος εκείνους που τον σέβονται»* · **Μτ 7:7–11** (*«πόσο μάλλον ο Πατέρας σας ο ουράνιος…»*).
+   - *Τι τονίζει:* Η λογική του **«πόσο μάλλον»** τονίζει κυρίως τη **διαφορά** ανάμεσα στον Θεό και τους ανθρώπους.
+2. **Δεύτερο είδος — Αναλογία Συμμετοχής (Απόδοσης σε μία κοινή έννοια):**
+   - *Παράδειγμα της «υγείας» (Αριστοτέλης / Ακινάτης):* Η διατροφή είναι «υγιεινή», ένας άνθρωπος είναι «υγιής», ένα lifestyle είναι «υγιεινό». Η «υγεία» δεν λέγεται ακριβώς το ίδιο σε κάθε περίπτωση, αλλά όλα **συμμετέχουν** με διαφορετικούς τρόπους στην ίδια έννοια.
+   - *Θεολογικά:* Όταν ο Σπύρος αγαπά τη Δήμητρα, **συμμετέχει στην αγάπη που είναι ο Θεός** (Α΄ Ιω 4:7).
+
+---
+
+## 2. Οι Δύο Δρόμοι για τις Ιδιότητες: *Analogia Entis* vs *Analogia Fidei* *(SOS!)*
+
+Το κεντρικό μεθοδολογικό δίπολο του β΄ μισού του μαθήματος (Διαλέξεις 19, 24, 26 Νοε. & Ανασκόπηση 10 Δεκ.):
+
+| Κριτήριο | *Analogia Entis* (Αναλογία του Όντος) | *Analogia Fidei* (Αναλογία της Πίστης) |
+|---|---|---|
+| **Βιβλικός Άξονας** | **Α΄ Ιω. 4:7** (*«πᾶς ὁ ἀγαπῶν ἐκ τοῦ Θεοῦ γεγέννηται καὶ γινώσκει τὸν Θεόν»*) | **Α΄ Ιω. 3:16** (*«ἐν τούτῳ ἐγνώκαμεν τὴν ἀγάπην, ὅτι ἐκεῖνος ὑπὲρ ἡμῶν τὴν ψυχὴν αὐτοῦ ἔθηκεν»*) |
+| **Θεμέλιο** | **Δόγμα της Δημιουργίας:** ως κτίσματα που δημιουργεί και συντηρεί ο Θεός, **συμμετέχουμε** στη ζωή και τις ιδιότητες του Θεού (βιωματική/οντολογική γνώση· το κακό είναι *privatio boni* = στέρηση του αγαθού). | **Ιστορική Αποκάλυψη (εκτός μας):** γνωρίζουμε τον Θεό επειδή μας αποκαλύπτεται στις ιστορικές Του πράξεις στη Γραφή, και κυρίως στο πρόσωπο και τον **Σταυρό του Χριστού**. |
+| **Σημείο Αναφοράς** | Υπερβαίνει συγκεκριμένους τόπους και χρόνους (καθολική σχέση Δημιουργού–κτίσματος). | **Ιστορικό σημείο αναφοράς:** συγκεκριμένα γεγονότα αποκάλυψης — η γλώσσα μας πρέπει να περάσει από τη **«φωτιά» της αποκάλυψης**. |
+| **Προτεραιότητα** | Προτεραιότητα του **«τι»** (ουσία, ενότητα, **θεία απλότητα**, **αποφατισμός**). Ξεκινά από την **ελευθερία/υπερβατικότητα** του Θεού από τη δημιουργία. | Προτεραιότητα του **«ποιος»** (Τριάδα, πρόσωπο, **καταφατισμός**, **αγάπη**). Ξεκινά από την **εγγύτητα/αγάπη** του Θεού στην ιστορία. |
+| **Κύριοι Εκπρόσωποι** | (Ψευδο-)Διονύσιος, Θωμάς Ακινάτης, 4η Σύνοδος Λατερανού (1215), Erich Przywara, Michael Allen («Δρόμος της Απλότητας»). | **Karl Barth**, Hermann Cremer, Colin Gunton («Δρόμος της Αγάπης»). |
+| **Είναι ΑΙΣΙΟΔΟΞΟ;** *(SOS 10 Δεκ.)* | **Ναι**, επειδή πιστεύει ότι είμαστε πλασμένοι κατά τέτοιον τρόπο ώστε να μπορούμε (εν μέρει) να γνωρίζουμε και να μιλάμε για τον Θεό. | **Ναι**, επειδή μας έχει δοθεί ξεκάθαρο, αληθινό σημείο αναφοράς: το ίδιο το πρόσωπο του Ιησού Χριστού. |
+| **Είναι ΑΠΑΙΣΙΟΔΟΞΟ;** *(SOS 10 Δεκ.)* | **Ναι**, επειδή μιλάμε μόνο «μερικώς» — η διαφορά Θεού–κτίσματος είναι τεράστια (Λατερανό 1215) και όσα τελικά μπορούμε να πούμε είναι πολύ λίγα (αποφατισμός). | **Ναι**, επειδή δεν αναγνωρίζει *τίποτα μέσα στον άνθρωπο/φύση* από μόνο του που να δίνει την ικανότητα να γνωρίσει τον Θεό. |
+
+### Δύο Ιστορικά Ορόσημα-SOS *(Ανασκόπηση 10 Δεκ.)*
+1. **4η Σύνοδος του Λατερανού (1215) — *Maior Dissimilitudo*:**
+   - Διατύπωσε τον κλασικό κανόνα του *analogia entis*: **οι ομοιότητες ανάμεσα στον Θεό και τη Δημιουργία πρέπει να κατανοούνται στο πλαίσιο μιας ολοένα και μεγαλύτερης διαφοράς** (*inter creatorem et creaturam non potest tanta similitudo notari, quin inter eos maior sit dissimilitudo notanda*).
+2. **Η πολεμική του Karl Barth:**
+   - Χαρακτήρισε το *analogia entis* **«επινόηση (δόγμα) του Αντιχρίστου»** (*CD* I/1, πρόλογος), γιατί θεώρησε ότι υπονομεύει την κυριαρχία της χάρης και ανοίγει την πόρτα στη φυσική θεολογία (που στη ναζιστική Γερμανία χρησιμοποιήθηκε για να θεοποιήσει το κράτος και τη φυλή — βλ. Barmen 1934).
+
+---
+
+## 3. Θεία Απλότητα, Αποφατισμός & Κατηγορίες Ιδιοτήτων (Εβδ. 9)
+
+### Το Δόγμα της Θείας Απλότητας (*Divine Simplicity*)
+- **Τι σημαίνει:** Ο Θεός είναι η Αιτία των πάντων — η Αιτία που δεν έχει αιτία. Δεν επηρεάζεται από εξωτερικούς παράγοντες. Είναι Ένας, μοναδικός, **κατηγορία από μόνος Του (*sui generis*)**, **αυθύπαρκτος (*a se*)**, **ασύνθετος** — δηλαδή **δεν αποτελείται από «κομμάτια»** (σε αντίθεση με τη δημιουργία που χαρακτηρίζεται από πολυπλοκότητα, εξάρτηση και μέρη).
+- **Τριαδικότητα στο πρίσμα της απλότητας:** Ο Θεός είναι απλός → **τα τρία πρόσωπα της Τριάδας ΔΕΝ είναι τρία κομμάτια/μέρη του Θεού** (κάθε πρόσωπο είναι πλήρως η μία αδιαίρετη θεία ουσία).
+- **Συγγενείς ιδιότητες της Θείας Απλότητας** *(Διάλεξη 24 Νοε.)*:
+  - **Απάθεια (*Impassibility*):** Ο Θεός δεν υφίσταται ακούσιες μεταβολές ή πάθη από εξωτερικές αιτίες.
+    - *Το Χριστολογικό παράδοξο:* στην ορθόδοξη Χριστολογία, ο Χριστός ως Θεάνθρωπος έπαθε και σταυρώθηκε κατά την **ανθρώπινη** φύση Του, ενώ η **θεία** φύση παρέμεινε απαθής (**«ο απαθής πάσχει»**).
+    - *Αντίλογος:* **Jürgen Moltmann**, *The Crucified God* — υποστηρίζει ότι ο Θεός πάσχει στον Σταυρό ως έκφραση αγάπης (δέχεται κριτική από Barrett/κλασικό θεϊσμό).
+  - **Αμεταβλητότητα (*Immutability*):** Ο Θεός δεν αλλάζει στην ουσία, τον χαρακτήρα και τις υποσχέσεις Του.
+  - **Αιωνιότητα (*Eternity*):** Ο Θεός δεν περιορίζεται από τον χρόνο.
+
+### Κατηγορίες Θείων Ιδιοτήτων & Αποφατισμός vs Καταφατισμός *(SOS!)*
+
+| Κατηγορία | Μη-Κοινωνήσιμες (*Incommunicable*) | Κοινωνήσιμες (*Communicable*) |
+|---|---|---|
+| **Τι σημαίνει** | Ιδιότητες στις οποίες **δεν συμμετέχουμε** (ανήκουν μόνο στον Θεό ως Δημιουργό). | Ιδιότητες στις οποίες **συμμετέχουμε** (αναλογικά, ως εικόνα του Θεού). |
+| **Χαρακτήρας** | Μεταφυσικές / οντολογικές διαφορές Δημιουργού–κτίσματος. | Ηθικές / προσωπικές / σχεσιακές. |
+| **Παραδείγματα** | Απλότητα, αυθυπαρξία, απάθεια, αμεταβλητότητα, αιωνιότητα, παντοδυναμία, πανταχού παρουσία. | Αγάπη, χάρη, έλεος, δικαιοσύνη, αγιότητα, σοφία, υπομονή, αλήθεια. |
+| **Θεολογική Οδός** | **Αποφατική Θεολογία (Αποφατισμός):** λέμε τι *δεν* είναι ο Θεός (ασύνθετος, άχρονος, αμετάβλητος, απαθής). Πατέρας του αποφατισμού: **(Ψευδο-)Διονύσιος Αρεοπαγίτης**. | **Καταφατική Θεολογία (Καταφατισμός):** λέμε τι *είναι* ο Θεός με βάση την αποκάλυψή Του (αγάπη, πατέρας, δίκαιος, ελεήμων). |
+
+> **Σημείωση (Syllabus):** «Ο Θεός είναι αγάπη» (προτεραιότητα στο **πρόσωπο** — η αγάπη ορίζεται από το ποιος είναι ο Θεός) **vs** «Η αγάπη είναι Θεός» (προτεραιότητα σε μια γενική **ιδιότητα/αρχή**).
+
+---
+
+## 4. (Ψευδο-)Διονύσιος Αρεοπαγίτης, *Περί Θείων Ονομάτων* (Κεφ. Α΄ — Εβδ. 9)
+
+- **Ιστορικά:** Έργο τέλους 5ου / αρχών 6ου αι. υπό το ψευδώνυμο του Διονυσίου (Πράξ 17:34). Θεωρείται ο **πατέρας της αποφατικής θεολογίας**.
+- **Η κεντρική ένταση:** Ο Θεός είναι «υπερούσια αοριστία», «υπέρνοη ενότητα», «μονάδα και ενάδα χάρη στην απλότητα και ενότητα της υπερφυσικής αμέρειας» — **πάνω από κάθε ονομασία και γνώση** (ανώνυμος). Πώς, λοιπόν, Τον ονομάζουμε;
+- **Η αλυσίδα της απάντησης του Διονυσίου:**
+  1. Ο Θεός δεν είναι «ακοινώνητος»: φανερώνεται με «φωταύγειες» **ανάλογα με τη δύναμη κάθε νου** (μέτρο του δέκτη).
+  2. Είναι η **μία Αιτία όλων των όντων**, γι' αυτό Τον υμνούμε **από όλα τα αιτιατά** (τα αποτελέσματά Του στη δημιουργία).
+  3. Έτσι η θεότητα είναι ταυτόχρονα **ανώνυμη και πολυώνυμη** («όλα τα όντα και κανένα από τα όντα»), με ονόματα που χρησιμοποιούν το πρόθημα **«υπερ-»** (*υπερούσιος, υπεράγαθος*).
+  4. Η πολλαπλότητα των ονομάτων και των συμβόλων της Γραφής («πολλαπλασιάζει… την αδιαμόρφωτη απλότητα σε ποικιλία χωριστών συμβόλων») **δεν διαιρεί τον Θεό** — όλα φανερώνουν «χωρίς αντιφάσεις» τη μία πρόνοια.
+  5. Κανόνας: δεν λέμε τίποτα πέρα από όσα αποκαλύπτονται στις ιερές Γραφές.
+
+---
+
+## 5. Colin Gunton vs Michael Allen: Ο Δρόμος της Αγάπης vs Ο Δρόμος της Απλότητας (Εβδ. 10 & 11/13)
+
+### Α. Colin Gunton, *Act and Being*, κεφ. 1 (Εβδ. 10)
+- **Βασική διάγνωση:** *«Η χριστιανική διδασκαλία για τον Θεό είναι για μεγάλο μέρος της ιστορίας της ένα **υβρίδιο δύο οργανισμών**»* — της **Γραφής (εβραϊκή σκέψη)** και της **ελληνικής φιλοσοφίας (ελληνιστική σκέψη)**.
+- **Η τραγωδία:** Η Παλαιά Διαθήκη αντικαταστάθηκε ουσιαστικά από την ελληνική φιλοσοφία ως βάση για τις θείες ιδιότητες.
+- **Η υπόθεση του Gunton (3 λάθη της παράδοσης):**
+  1. **Λάθος μέθοδος:**
+     - οι 3 φιλοσοφικοί/κοσμολογικοί δρόμοι (που αναφέρει ο Schleiermacher): *via causalitatis* (αιτιότητα), *via negationis* (άρνηση), *via eminentiae* (υπεροχή) — κινούνται από τον κόσμο προς τον Θεό.
+  2. **Λάθος περιεχόμενο:**
+     - αφηρημένες φιλοσοφικές έννοιες αντί των αποκαλυφθέντων ονομάτων και πράξεων.
+     - Π.χ. προτιμά τον όρο του Barth «τελειότητες» / *perfections* αντί του *attributes* που τονίζει τι αποδίδει ο άνθρωπος.
+  3. **Λάθος σειρά:**
+     - εξετάζονται πρώτα οι ιδιότητες ξεχωριστά από την Τριάδα (π.χ. Charles Hodge & Κατηχισμός του Westminster — 250 σελίδες πριν αναφερθεί η Τριάδα!).
+- **Το κλειδί της Έξ. 3:13–14:** Η παράδοση (Διονύσιος, Δαμασκηνός) διάβασε το «Εγώ ειμί ο Ων» ως πλατωνική μεταφυσική του «Είναι». Ο Gunton (με τον Brevard Childs) τονίζει: (α) μπορεί να αποδοθεί στον μέλλοντα (*«Θα είμαι αυτός που θα είμαι»* — γνωρίζεται στις μελλοντικές Του πράξεις), και (β) ερμηνεύεται αμέσως ως **«ο Θεός του Αβραάμ, του Ισαάκ και του Ιακώβ»** (αποκαλυφθέν όνομα στην ιστορία).
+- **Κριτική στον Ψευδο-Διονύσιο:**
+  - *3 συμπτώματα:* (1) απουσία αποκαλυφθέντων ονομάτων, (2) αγνόηση των συγκεκριμένων θείων ενεργειών & Χριστολογίας, (3) φαινομενικός μοδαλισμός (η ενότητα πάνω από την Τριάδα, όχι *μέσα* στην τριαδικότητα).
+  - *4 καταγγελίες:* (1) η αρνητική θεολογία εκτόπισε τη θετική γνώση της οικονομίας, (2) κοσμολογική (άχρονη) αντίληψη ιδιοτήτων, (3) Θεός και κόσμος ως αντίθετοι (δυισμός), (4) πνεύμα = απλώς «μη-υλικό» αντί για σχέση με τον κόσμο.
+
+### Β. Michael Allen, *Sanctification*, κεφ. 2 (Εβδ. 11 / Μάθημα 13 — «Ο Δρόμος της Απλότητας»)
+- **Πρόγραμμα «ανάκτησης» (retrieval):** Υπερασπίζεται τη **μεταφυσική** και την **κλασική παράδοση** (Ακινάτης ως «χρυσό πρότυπο» για την αναλογία), όχι όμως αποκομμένη από τη Γραφή αλλά **πειθαρχημένη από τη βιβλική αυτο-αποκάλυψη**.
+- **Διπλή εστίαση στην αγιότητα:** Κρίνει τόσο την κλασική αναγωγή της αγιότητας μόνο στην ηθική (Θωμάς, Turretin, Schleiermacher) όσο και τη μονομερώς αφηγηματική/αντι-μεταφυσική ανάγνωση (Brueggemann). Υποστηρίζει ότι **οι μεταφυσικές πτυχές (οντολογική ετερότητα/μοναδικότητα) καθορίζουν τις ηθικές** — *«Η ύπαρξη διαμορφώνει τη δράση»*.
+- **Βιβλικά κλειδιά του Allen:**
+  - **Έξ 3:13–15:** Ανεξάρτητα από τον χρόνο του ρήματος, το όνομα είναι αυτοαναφορικό και δείχνει ότι ο Θεός είναι ***sui generis*** (κατηγορία από μόνος Του).
+  - **Το *Shema* (Δτ 6:4):** Με τους Moberly και Bauckham (κατά MacDonald), το *Shema* δεν δηλώνει μόνο διαθηκική «μονογαμία», αλλά **μεταφυσική μοναδικότητα και ενότητα** του Γιαχβέ (Δτ 4:35, 32:39).
+  - **Ενότητα πριν την Τριάδα (απάντηση στον Rahner):** Το να ξεκινάμε από την ενότητα δεν είναι φυσική θεολογία — χαράχθηκε από την ίδια τη Γραφή (Sonderegger). Η υπερβατική μοναδικότητα δεν εμποδίζει την εγγύτητα, αλλά την **καθιστά δυνατή** (Dorner, Webster, Ωσηέ 11:9 «ο Άγιος ανάμεσά σας»).
+
+### Πίνακας Σύγκρισης: Colin Gunton vs Michael Allen
+
+| Θέμα | Πού Συμφωνούν | Πού Διαφέρουν |
+|---|---|---|
+| **Αυθεντία της Γραφής** | Και οι δύο ξεκινούν από τη βιβλική αυτο-αποκάλυψη και το αποκαλυφθέν όνομα (Έξ 3:14 — ταυτόχρονα δοσμένο και μυστηριώδες). | **Στάση απέναντι στη μεταφυσική:** Ο Gunton θεωρεί την επιρροή της ελληνικής φιλοσοφίας «τραγωδία»· ο Allen ανακτά τη μεταφυσική (Ακινάτης, *sui generis*) ως γνήσια βιβλική. |
+| **Ύπαρξη & Δράση** | Και οι δύο ενώνουν ύπαρξη και δράση (ο Allen παραθέτει θετικά τον Gunton!) και καταλήγουν στον Τριαδικό Θεό. | **Δογματική σειρά (Ενότητα vs Τριάδα):** Ο Gunton θεωρεί λάθος να μπαίνουν οι ιδιότητες/ενότητα πριν την Τριάδα· ο Allen υπερασπίζεται την έναρξη από την ενότητα (*Shema*) απαντώντας στον Rahner. |
+| **Κατηχισμός Westminster** | Και οι δύο τον παραθέτουν κριτικά. | Ο Gunton τον κρίνει γιατί παραλείπει την Τριάδα (Hodge)· ο Allen γιατί κρατά την αγιότητα δεμένη κυρίως με την ηθική. |
+
+---
+
+## 6. Οι Θείες Τελειότητες στη Θεολογία του Karl Barth (*CD* II/1 — Εβδ. 10/12) *(SOS!)*
+
+Από τη διάλεξη 26 Νοε., το slide και το ακαδημαϊκό προφίλ του καθηγητή:
+
+### Η Ριζοσπαστική Αντιστροφή του Barth
+- **Η κριτική του στην παράδοση:** Η κλασική παράδοση (*analogia entis*) ξεκινά από την **ελευθερία/διαφορά** του Θεού από τη δημιουργία (απλός, αιώνιος, αμετάβλητος) και ερμηνεύει την αγάπη Του εν όψει της ελευθερίας Του.
+- **Η πρόταση του Barth:** Αντιστρέφει τη σειρά — ξεκινά από την **αγάπη (εγγύτητα)** του Θεού όπως αποκαλύπτεται εν Χριστώ, και ερμηνεύει την **ελευθερία** εν όψει της αγάπης!
+- **Κεντρικός ορισμός του Θεού:** **«Εκείνος που αγαπάει ελεύθερα»** (*The One who loves in freedom*).
+
+### Τα 6 Διαλεκτικά Ζεύγη Τελειοτήτων (*Church Dogmatics* II/1 §§30–31) *(SOS!)*
+Ο Barth περιγράφει **κάθε** ιδιότητα σε ζεύγος με μία άλλη που αναδεικνύει τη συμπληρωματική/διαλεκτική της πτυχή, ώστε καμία ιδιότητα να μην απομονώνεται σε αφηρημένη «αρχή»:
+
+| Ιδιότητες (Τελειότητες) της ΑΓΑΠΗΣ (§30) | Ιδιότητες (Τελειότητες) της ΕΛΕΥΘΕΡΙΑΣ (§31) |
+|---|---|
+| 1. **Χάρη και Αγιότητα** *(Grace & Holiness)* | 1. **Ενότητα και Πανταχού Παρουσία** *(Unity & Omnipresence)* |
+| 2. **Έλεος και Δικαιοσύνη** *(Mercy & Righteousness)* | 2. **Αμεταβλητότητα (Σταθερότητα) και Παντοδυναμία** *(Constancy & Omnipotence)* |
+| 3. **Υπομονή και Σοφία** *(Patience & Wisdom)* | 3. **Αιωνιότητα και Δόξα** *(Eternity & Glory)* |
+
+### Μπαρτιανή Εκδοχή της Θείας Απλότητας & Βασικά Αποσπάσματα
+- Οι ιδιότητες δεν είναι ξέχωρα «κομμάτια» μέσα στον Θεό: **οι πολλές ιδιότητες περιγράφουν τη μία ιστορία του Θεού με τον άνθρωπο** — και περιγράφοντας την ιστορία του Θεού, περιγράφεται ο ίδιος ο Θεός!
+- **Slide (*CD* II.1, 323):**
+  > *«Είναι αδύνατο να γνωρίζεται ο ίδιος ο Θεός χωρίς να γνωρίζεται κάποια ιδιότητά Του, και είναι αδύνατο να γνωρίζεται μια θεία ιδιότητα χωρίς τη γνώση του ίδιου του Θεού – τη γνώση του τριαδικού Θεού που αγαπάει ελεύθερα.»*
+  - *Δεύτερο σημείο του slide:* «Δεν μπορούμε να γνωρίζουμε ποιος είναι ο Θεός χώρια από το τι κάνει αυτός ο Θεός. Και γνωρίζουμε τα έργα του Θεού πραγματικά μόνο αν τα αναγνωρίσουμε ως τα έργα του Θεού.»
+- **Απόσπασμα διαλέξεων (*CD* II.1, 341):**
+  > *«Στην αποκάλυψή Του, ο Θεός μας επιβάλλει δύο υποχρεώσεις: την υπακοή της γνώσης και την ταπεινοφροσύνη της άγνοιας.»*
+- **Απόλυτες vs Σχεσιακές Ιδιότητες *(SOS — Ανασκόπηση 10 Δεκ.)*:**
+  - Συνήθως διακρίνουμε **απόλυτες ιδιότητες** (ισχύουν αιώνια στον Θεό, π.χ. αγάπη) από **σχεσιακές ιδιότητες** (εμφανίζονται μόνο σε σχέση με αμαρτωλά πλάσματα, π.χ. χάρη).
+  - **Ο Barth υποστηρίζει ότι η Χάρη είναι αιώνια/απόλυτη ιδιότητα του Θεού** (βλ. και *CD* II/2: Εκλογή).
+- **Η κύρια κριτική απέναντι στον Barth:** Αν το Ευαγγέλιο της συμφιλίωσης είναι το αποκλειστικό σημείο αναφοράς για το ποιος είναι ο Θεός, και η χάρη ανήκει στο αιώνιο είναι Του, τότε **μήπως ο Θεός δεν μπορεί να είναι αυτός που είναι χωριστά από την ανάγκη συμφιλίωσης** — δηλαδή μήπως καθιστά τη δημιουργία, την έχθρα ή την αμαρτία αναγκαίες για τη θεία ταυτότητα (απειλώντας την ελευθερία/αυθυπαρξία Του);
+</script>
+
+<script type="text/markdown" data-id="eidikes-idiotites"># Ενότητα Δ: Επιμέρους Θείες Ιδιότητες — Χάρη, Αγιότητα, Έλεος, Δικαιοσύνη, Σοφία (Εβδ. 12–13 & Διαλέξεις Δεκ.)
+
+Εδώ συγκεντρώνονται οι πέντε συγκεκριμένες ιδιότητες του Θεού (όλες ανήκουν στα τρία ζεύγη της Αγάπης του Barth: **Χάρη–Αγιότητα**, **Έλεος–Δικαιοσύνη**, **Υπομονή–Σοφία**), όπως αναλύθηκαν στα αναγνώσματα (Cremer, Allen), στα slides (26/11, 3/12, 8/12) και στην τελευταία διάλεξη (15/12).
+
+---
+
+## 1. Η Χάρη του Θεού (Karl Barth)
+
+### Slide — Karl Barth, *KD* II.1, 398–399
+> *«Όταν ο Θεός αγαπά και είναι αυτός που είναι, όταν αγαπά και έτσι αναζητά και δημιουργεί κοινότητα, τότε αυτό είναι το θεϊκό, διαφορετικό από κάθε άλλη αγάπη, πράξη και ύπαρξη, καθώς η αγάπη του είναι χάρη. Η χάρη είναι το Είναι και ο τρόπος του Θεού, που χαρακτηρίζει τη δράση του που αναζητά και δημιουργεί κοινότητα ως καθορισμένη από τη δική του ελεύθερη κλίση, ευμένεια και εύνοια, η οποία δεν εξαρτάται από καμία ικανότητα και κανένα δικαίωμα της αντίθετης πλευράς, αλλά ούτε εμποδίζεται από κάποια αναξιότητα ή αντίσταση αυτής της αντίθετης πλευράς, αλλά είναι ισχυρή ώστε να **υπερνικά** κάθε αναξιότητα και κάθε αντίσταση. Ακριβώς σε αυτή τη διάκριση αναγνωρίζουμε τη θεϊκότητα της αγάπης του Θεού.»*
+
+### Βασικά Σημεία για Εξέταση
+- **Τι είναι η χάρη:** Η ελεύθερη, ανιδιοτελής στροφή του Θεού προς το πλάσμα που αναζητά και δημιουργεί κοινωνία.
+- **Διπλή ανεξαρτησία:** Δεν εξαρτάται από καμία αξία ή δικαίωμα του ανθρώπου, **και** δεν εμποδίζεται από καμία αναξιότητα ή αντίστασή του — τη **νικά**.
+- **Η θείωσή της ως αιώνιας ιδιότητας *(SOS 10 Δεκ.)*:** Για τον Barth η χάρη δεν είναι απλώς δευτερογενής «αντίδραση» στην πτώση (σχεσιακή ιδιότητα), αλλά **αιώνια/απόλυτη ιδιότητα**, το ίδιο «το Είναι και ο τρόπος του Θεού».
+
+---
+
+## 2. Η Αγιότητα του Θεού (Hermann Cremer, Karl Barth, Michael Allen)
+
+### Α. Hermann Cremer, *The Christian Doctrine of the Divine Attributes*, κεφ. 3 (Εβδ. 12 — «Ο Δρόμος της Αγάπης»)
+**Slide:**
+> *«Η αποκάλυψη του Θεού εν Χριστώ είναι η τέλεια αποκάλυψη της αγάπης Του. Είναι αγάπη για εμάς, για τους αμαρτωλούς… Αυτή είναι η ιδιότητα της αγιότητας του Θεού. **Η αγιότητα του Θεού είναι η ενεργός αντίθεσή του στην αμαρτία, μέσα στην ενότητα της κρίσης και της χάρης.**»*
+
+1. **Ορισμός & Επιστημολογία:**
+   - Η αγιότητα δεν προκύπτει από φιλοσοφική ιδέα του Θεού — **γνωρίζεται μόνο εκεί όπου ο Θεός την αποκαλύπτει**.
+   - Ενώνει **κρίση και χάρη** (η κρίση πηγάζει από τη χάρη· οι πιστοί βιώνουν κρίση διά της χάρης).
+   - Η αγιότητα είναι **το αποφασιστικό χαρακτηριστικό** από το οποίο εξαρτάται κάθε περαιτέρω γνώση των ιδιοτήτων του Θεού.
+2. **Σχέση Παλαιάς & Καινής Διαθήκης (Απάντηση σε Diestel & Ritschl):**
+   - *Ένσταση Diestel & Ritschl:* Η αγιότητα κυριαρχεί στην Π.Δ., αλλά σπάνια αποδίδεται στον Θεό στην Κ.Δ., άρα η Κ.Δ. την αντικαθιστά με κάτι άλλο (την αγάπη).
+   - *Απάντηση Cremer:* **Όχι!** Η Π.Δ. είναι η αποκαλυφθείσα θρησκεία στο προχριστιανικό της στάδιο («ο Άγιος του Ισραήλ» — εκλογή, κρίση, απελευθέρωση· σύμβολο η **καιόμενη βάτος** που δεν κατακαίεται, Έξ 3:5· Ησ 10:17, 20). Η αγιότητα δεν ταυτίζεται με τον Νόμο (κατά Quenstedt — ο νόμος είναι απλώς το μέσο διατήρησης της κοινωνίας), ούτε είναι εξελικτική «ανάπτυξη».
+   - **Η Κ.Δ. είναι η ολοκληρωμένη αποκάλυψη της ίδιας αγιότητας:** Στην Κ.Δ. το «άγιο» γίνεται το τυπικό κατηγόρημα του **Αγίου Πνεύματος**, μέσω του οποίου «η εσώτατη οντότητα του Θεού γίνεται παρούσα και ενεργή», ενώ στον Σταυρό του Χριστού ενώνονται τέλεια κρίση και χάρη. *«Η αγιότητα είναι το στοιχείο της Καινής Διαθήκης στην αποκάλυψη της Παλαιάς.»*
+3. **Γιατί έχει σημασία η Βιβλική Χρήση και όχι απλώς η Ετυμολογία:**
+   - Η ετυμολογία της εβραϊκής ρίζας δεν αποκαλύπτει το θεολογικό περιεχόμενο (μάλιστα το αρχαιότερο ίχνος σχετίζεται με υπηρέτες του ναού της Αστάρτης, *qadesh*). Το νόημα του **קָדוֹשׁ (*qadosh*)** πρέπει να συναχθεί από **τη χρήση της λέξης μέσα στη βιβλική ιστορία**:
+     1. Είναι το **αντίθετο του «κοινού»** (*chol*).
+     2. Χρησιμοποιείται **αποκλειστικά με θρησκευτική έννοια** (αντίθεση μεταξύ όσων ανήκουν στον Θεό και όσων είναι ξένα προς Αυτόν).
+     3. Σχετίζεται (χωρίς να ταυτίζεται) με το **λατρευτικά αγνό/ακάθαρτο**, καταλήγοντας να σημαίνει **ενεργό αντίθεση στην αμαρτία**.
+     4. Γεμίζει με περιεχόμενο από τη **διαθηκική ιστορία του Ισραήλ** (ο Γιαχβέ ξεχωρίζει τον Ισραήλ ως άγιο λαό).
+
+### Β. Karl Barth — Το Ζεύγος Χάρη & Αγιότητα *(Slide)*
+> *«Όταν λέμε «χάρη», εννοούμε ότι η αγάπη Του για το πλάσμα Του δεν πικραίνεται ούτε καταστρέφεται από την αντίσταση του πλάσματος. Όταν λέμε «αγιότητα», εννοούμε ότι η αγάπη Του αναιρεί και καταστρέφει αυτή την αντίσταση. Όταν λέμε «χάρη», εννοούμε συγχώρεση των αμαρτιών. Όταν λέμε αγιότητα, εννοούμε κρίση για την αμαρτία. Αλλά πώς θα μπορούσε να υπάρχει το ένα χωρίς το άλλο, η συγχώρεση χωρίς την κρίση ή η κρίση χωρίς τη συγχώρεση, αφού και τα δύο αναφέρονται στην αγάπη του Θεού;»*
+
+### Γ. Σύγκριση Προσεγγίσεων για την Αγιότητα: Allen vs Cremer vs Barth
+
+| Θεολόγος | Πρωταρχικός Ορισμός Αγιότητας | Σχέση Μεταφυσικής – Ηθικής / Λύτρωσης |
+|---|---|---|
+| **Michael Allen** *(Δρόμος Απλότητας)* | **Οντολογική/μεταφυσική ασυγκρισιμότητα & μοναδικότητα** του Θεού (*sui generis*, *Shema*, Ησ 6). | Η μεταφυσική ετερότητα είναι **πρώτη** και θεμελιώνει την εγγύτητα (Ωσ 11:9) και την ηθική αγνότητα/μίμηση (Λευ 11:44). |
+| **Hermann Cremer** *(Δρόμος Αγάπης)* | **Ενεργός αντίθεση στην αμαρτία** μέσα στην ενότητα κρίσης και χάρης (εκλογή Ισραήλ, Σταυρός, Άγιο Πνεύμα). | Γνωρίζεται μόνο μέσα από τη λυτρωτική αποκάλυψη· είναι το κριτήριο για κάθε άλλη ιδιότητα. |
+| **Karl Barth** *(Δρόμος Αγάπης)* | Η **κρίση της θείας αγάπης** που καταστρέφει την αντίσταση της αμαρτίας — αδιαχώριστη από τη **Χάρη** (συγχώρεση). | Το 1ο διαλεκτικό ζεύγος των τελειοτήτων της Αγάπης (*CD* II/1 §30.1). |
+
+---
+
+## 3. Το Έλεος του Θεού (Σύνδεση με Χάρη & Δικαιοσύνη)
+
+- **Ορισμός & Διάκριση από τη Χάρη (Erickson, Grudem):**
+  - **Χάρη (*χάρις*, *ḥen*):** Ο Θεός δίνει στον **ένοχο** αυτό που *δεν* αξίζει (επικεντρώνεται στην ενοχή).
+  - **Έλεος (*ἔλεος*, *ḥesed*, *raḥamim*):** Ο Θεός συμπονά την **ανάγκη, δυστυχία και αδυναμία** (*miseria*) του πλάσματος και δεν του δίνει την τιμωρία που αξίζει.
+  - **Ενότητα:** Είναι δύο όψεις της ίδιας αγάπης του Θεού και εμφανίζονται συχνά μαζί στη Γραφή (**Έξ 34:6–7**, **Εφ 2:4–5**, **Τιτ 3:5–7**, **Εβρ 4:16**).
+- **Στον Barth (*CD* II/1 §30.2):** Το **Έλεος** ζευγαρώνει με τη **Δικαιοσύνη**. Το έλεος είναι η συμπονετική συμμετοχή του Θεού στη δυστυχία του ανθρώπου, η οποία όμως δεν αγνοεί τη δικαιοσύνη — στον **Σταυρό** (Ρωμ 3:26, *«δίκαιον καὶ δικαιοῦντα»*) φανερώνεται η **ελεήμων κρίση και το δίκαιο έλεος** του Θεού (η αγαπημένη φράση του Kyle!).
+
+---
+
+## 4. Η Δικαιοσύνη του Θεού *(Διάλεξη 8 Δεκ. & Slides)*
+
+### Τα 3 Βασικά Ερωτήματα του Kyle για τη Δικαιοσύνη *(Slide)*
+
+1. **Πώς γνωρίζουμε τη δικαιοσύνη του Θεού;** *(Επιστημολογία)*
+   - Μετέχοντας στη δικαιοσύνη Του; (*analogia entis*)
+   - Πιστεύοντας στην εκδήλωσή της στην ιστορία/Γραφή; (*analogia fidei*)
+2. **Ποιο είναι το μέτρο της δικαιοσύνης του Θεού;** *(Κλασικό δίλημμα Ευθύφρονα)*
+   - *Ένας αιώνιος νόμος (έξω από τον Θεό);* → Πρόβλημα: υποτάσσει τον Θεό σε κάτι ανώτερο από Αυτόν.
+   - *Η θέληση του Θεού (μόνη της);* → Πρόβλημα: κίνδυνος αυθαιρεσίας (βολονταρισμός).
+   - ***Ο ίδιος ο Θεός*** (η φύση και ο χαρακτήρας Του, από όπου πηγάζει το θέλημά Του) → Η κλασική βιβλική/χριστιανική απάντηση.
+3. **Πώς σχετίζεται η δικαιοσύνη του Θεού με την αγάπη του Θεού;**
+   - Ως *αντίθεση* στην αγάπη Του; (Λάθος — Μαρκιωνισμός ή διχασμός στον Θεό!)
+   - Ως *έκφραση* της αγάπης Του; (Barth, Bavinck — η δικαιοσύνη υπηρετεί και υλοποιεί τη διαθηκική αγάπη/χάρη.)
+   - Ως *ταυτόσημη* με την αγάπη Του; (Ακραία εκδοχή απλότητας — κίνδυνος να σβηστεί η διάκριση.)
+
+### Σχόλια Θεολόγων για τη Δικαιοσύνη
+- **Φιλοσοφικός ορισμός (Αριστοτέλης / Ρωμαϊκό δίκαιο *suum cuique*):**
+  > *«…η δικαιοσύνη είναι η «αδιάκοπη και μόνιμη επιθυμία να απονέμεται σε κάθε άνθρωπο αυτό που του ανήκει».»* — παρατιθέμενο στο Herman Bavinck, *Reformed Dogmatics*, 2:226.
+  - *Κριτική προοπτική του μαθήματος:* Αυτός είναι ένας *γενικός φιλοσοφικός* ορισμός. Πώς συγκρίνεται με τη βιβλική δικαιοσύνη (*tsedaqah* / *δικαιοσύνη*), που είναι διαθηκική και σωτήρια;
+- **Herman Bavinck (*Reformed Dogmatics*):**
+  - Δίνει μεγάλη προσοχή στη **βιβλική χρήση** του όρου: η Βίβλος περιγράφει τον Θεό ως **Κριτή**, που επιβραβεύει τον δίκαιο και τιμωρεί τον αμαρτωλό.
+  - **Ποιο είναι το κριτήριο;** Το **θέλημα του Θεού** (όχι εξωτερικός αφηρημένος νόμος).
+  - **Κεντρικός ορισμός Bavinck (Σημειώσεις 8 Δεκ.):** *Η δικαιοσύνη του Θεού είναι η ιδιότητα βάσει της οποίας **η χάρη του Θεού διατηρείται και είναι νικηφόρα στον κόσμο**.* (Στη Γραφή, η δικαιοσύνη του Θεού συχνά ταυτίζεται με τη σωτηρία και τη δικαίωση των καταπιεσμένων!)
+- **Karl Barth (*CD* II/1 §30.2):** Το ζεύγος **Έλεος & Δικαιοσύνη**. Η δικαιοσύνη δεν ακυρώνει το έλεος ούτε το έλεος τη δικαιοσύνη· στον **Σταυρό** (Ρωμ 3:25–26) ο Θεός κρίνει πραγματικά την αμαρτία και ταυτόχρονα δικαιώνει τον αμαρτωλό.
+
+---
+
+## 5. Η Σοφία του Θεού *(Διάλεξη 15 Δεκ. — Κεντρική Ειδικότητα του Kyle!)* *(SOS!)*
+
+> **Σημείωση:** Η θεία σοφία στον Barth είναι το διδακτορικό και το βασικό ερευνητικό πεδίο του Kyle, και διδάχθηκε την αμέσως προηγούμενη συνάντηση πριν το διαγώνισμα (15 Δεκ.)!
+
+### Τα 3 Βασικά Ερωτήματα της Διάλεξης (15 Δεκ.)
+1. Πώς γνωρίζουμε τη σοφία του Θεού;
+2. Ποια είναι η σχέση ανάμεσα στη **θεία σοφία** και την **ανθρώπινη σοφία**;
+3. Τι σχέση έχει η **σοφία** με τη **λογική**; *(Σύγκριση εννοιών: Σοφία, Γνώση, Σύνεση.)*
+
+### Βιβλική Βάση για τη Σοφία του Θεού
+- **Σοφιολογικά βιβλία της Π.Δ.:**
+  - **Παροιμίες** — ιδίως **8:22–31** (η Σοφία ως **«αρχιτεχνήτρια»** δίπλα στον Θεό στη δημιουργία).
+  - **Ιώβ** — ιδίως **28:23–28** (μόνο ο Θεός γνωρίζει τον δρόμο της σοφίας· «φόβος Κυρίου είναι η σοφία»).
+  - **Εκκλησιαστής**, (Άσμα Ασμάτων).
+  - *Δευτεροκανονικά:* Σοφία Σολομώντος, Σοφία Σιράχ.
+- **Καινή Διαθήκη:**
+  - **Α΄ Κορινθίους 1:23–24, 30:** Ταύτιση της Σοφίας του Θεού με τον **Σταυρωμένο Χριστό** (*«Χριστὸν Θεοῦ δύναμιν καὶ Θεοῦ σοφίαν»*). Ο Σταυρός «μωραίνει» (ανατρέπει) τη σοφία του κόσμου!
+  - **Ρωμαίους 11:33:** *«Ὢ βάθος πλούτου καὶ σοφίας καὶ γνώσεως Θεοῦ!»* (δοξολογία μπροστά στο μυστήριο της σωτηρίας).
+
+### Τρεις Μεγάλοι Θεολόγοι για τη Σοφία του Θεού *(Διάλεξη 15 Δεκ.)*
+
+| Θεολόγος | Ορισμός & Έμφαση | Κλειδιά που πρέπει να θυμάσαι |
+|---|---|---|
+| **Louis Berkhof** *(Systematic Theology)* | *«Η σοφία του Θεού είναι η νοημοσύνη Του όπως αυτή εκδηλώνεται στην **προσαρμογή των κατάλληλων μέσων προς τους καλύτερους δυνατούς σκοπούς**.»* | Κλασικός σχολαστικός/μεταρρυθμισμένος ορισμός (μέσα → σκοποί). |
+| **Herman Bavinck** *(Reformed Dogmatics)* | Η σοφία **δεν είναι απλώς θεωρητική γνώση**, αλλά **πρακτική γνώση και διορατικότητα** που διατάσσει τα πάντα με τάξη, αρμονία και σκοπιμότητα. | • **Μία και αδιαίρετη σοφία** στη **δημιουργία** (τάξη του σύμπαντος) και στην **αναδημιουργία/λύτρωση εν Χριστώ** (ιστορία Ισραήλ & Εκκλησίας).<br>• Η Σοφία ως **«αρχιτεχνήτρια»** (Παρ 8:30).<br>• Ο Θεός είναι ο **υπέρτατος Καλλιτέχνης** και ο κόσμος είναι το **έργο τέχνης** Του — ένας ζωντανός, ενιαίος οργανισμός που κατευθύνεται στη δόξα Του (όχι τύχη ή χάος). |
+| **Karl Barth** *(CD II/1 §30.3)* | Το ζεύγος **Υπομονή & Σοφία**. Ο Θεός ενεργεί **σύμφωνα με τη φύση Του, όχι αυθαίρετα** — η ενέργειά Του διέπεται από τη σταθερή, σοφή και υπομονετική Του αγάπη εν Χριστώ. | • **Κριτήριο Σοφίας:** Από 4 πιθανά κριτήρια *(παντογνωσία, αμεταβλητότητα, ανεξάρτητη λειτουργικότητα, **αποκάλυψη**)*, ο Barth θέτει ως κριτήριο την **ίδια την αποκάλυψη του Θεού**.<br>• **Ανατροπή ανθρώπινης σοφίας (Α΄ Κορ 1):** Η αποκάλυψη της θείας σοφίας στον Σταυρό **«αναποδογυρίζει»** την ανθρώπινη σοφία, φανερώνοντας ότι στην πράξη πρόκειται για μωρία.<br>• Δεν υπάρχει εύκολη «γέφυρα» (ούτε *analogia entis*) μεταξύ ανθρώπινης και θείας σοφίας: η θεία σοφία κρίνει την ανθρώπινη και λαμβάνεται με πίστη. |
+</script>
+
+<script type="text/markdown" data-id="glossario-theologoi-choria"># Ενότητα Ε: Λεξιλόγιο Όρων, Ευρετήριο Θεολόγων & Βιβλικά Χωρία-Κλειδιά
+
+Ένα γρήγορο ευρετήριο αναφοράς για επανάληψη όρων, προσώπων, συνόδων και αγιογραφικών χωρίων όλης της ύλης του ΘΕΟΛ 201.
+
+---
+
+## 1. Συγκεντρωτικό Λεξιλόγιο Όρων (Ελληνικά & Λατινικά/Αγγλικά)
+
+### Προλεγόμενα & Αποκάλυψη
+- **Γενική Αποκάλυψη:** Αυτο-φανέρωση του Θεού σε όλους, παντού, μέσω φύσης, ιστορίας και συνείδησης (Ψλ 19, Ρωμ 1). Αφήνει τον άνθρωπο αναπολόγητο, δεν επαρκεί για σωτηρία.
+- **Ειδική Αποκάλυψη:** Συγκεκριμένη, λυτρωτική αυτο-φανέρωση του Θεού σε ορισμένα πρόσωπα, τόπους και χρόνους μέσω ιστορικών γεγονότων, θείας ομιλίας και κυρίως της Ενσάρκωσης, διατηρημένη στη Γραφή.
+- **Επιστημολογία / Γνωσιολογία (Θεολογική):** Εξετάζει πώς γνωρίζουμε τον Θεό, ποιες είναι οι πηγές, τα κριτήρια και τα όρια της γνώσης μας.
+- **Λειτουργική θεολογία (*functional theology*):** Οι αυθόρμητες, συχνά ασυνείδητες αντιλήψεις κάθε ανθρώπου για τον Θεό (Keith Johnson).
+- **Προοδευτική αποκάλυψη:** Η μεταγενέστερη αποκάλυψη συμπληρώνει και βαθαίνει την προγενέστερη χωρίς να την αναιρεί ως ψευδή (Erickson, Warfield, Εβρ 1:1–2).
+- **Προτασιακή vs Προσωπική αποκάλυψη:** Αν η αποκάλυψη μεταδίδει αληθινές προτάσεις (πληροφορία) ή μόνο προσωπική συνάντηση (νεο-ορθοδοξία). Ο Erickson υποστηρίζει **και τα δύο**.
+- **Φιντεϊσμός (*fideism*):** Τυφλή πίστη που απορρίπτει τις ερωτήσεις και τον κριτικό στοχασμό (την καταδικάζει ο Migliore).
+- **Φυσική Θεολογία:** Προσπάθεια οικοδόμησης γνώσης του Θεού μόνο από τη φύση και τη λογική, χωρίς Γραφή (υπέρ: Ακινάτης · κατά: Barth · ενδιάμεσος: Καλβίνος/Erickson).
+- ***Fides quaerens intellectum*:** «Πίστη που αναζητά κατανόηση» (Άνσελμος, Αυγουστίνος, Migliore).
+- ***Sensus divinitatis*:** Έμφυτη «αίσθηση της θεότητας» φυτεμένη σε κάθε άνθρωπο (Καλβίνος, *Institutes* I.3–5).
+
+### Τριάδα
+- **Αδιαίρετες Ενέργειες (*Opera Trinitatis ad extra sunt indivisa*):** Κάθε εξωτερικό έργο του Θεού προς τη δημιουργία εκτελείται από όλη την Τριάδα μαζί ως μία αδιαίρετη πράξη.
+- **Αιώνια Γέννηση (*Eternal Generation*):** Ο Πατέρας γεννά αιώνια τον Υιό (όχι εντός χρόνου, όχι ως κτίσμα — Ωριγένης, Νίκαια 325: «γεννηθέντα, οὐ ποιηθέντα»). Διακρίνει Πατέρα–Υιό–Πνεύμα.
+- **Αιώνια Εκπόρευση (*Eternal Procession / Spiration*):** Η αιώνια προέλευση του Αγίου Πνεύματος από τον Πατέρα (Ανατολή, Ιω 15:26) ή από τον Πατέρα *και* τον Υιό (Δύση — *Filioque*).
+- **Αρειανισμός:** Αίρεση του Αρείου (4ος αι.) ότι ο Υιός είναι κτίσμα και δεν υπήρχε αιώνια («ἦν ποτε ὅτε οὐκ ἦν»).
+- **Αυθυπαρξία (*Aseity / a se*):** Ο Θεός έχει τη ζωή εξ εαυτού και δεν εξαρτάται από κανέναν (Πράξ 17:24–25).
+- **Εγγενής Τριάδα (*Immanent Trinity*):** Ο Θεός στον Εαυτό Του, αιώνια (*opera ad intra*). Σηματοδοτεί ότι μας υπερβαίνει και υπάρχει ανεξάρτητα από εμάς.
+- **Ιδιοποίηση (*Appropriations*):** Η απόδοση ενός κοινού εξωτερικού έργου της Τριάδας χαρακτηριστικά (όχι αποκλειστικά) σε ένα πρόσωπο (π.χ. δημιουργία στον Πατέρα, λύτρωση στον Υιό, αγιασμός στο Πνεύμα).
+- **Κανόνας του Rahner (*Rahner's Rule*):** «Η Οικονομική Τριάδα είναι η Εγγενής Τριάδα, και το αντίστροφο.»
+- **Μονταλισμός / Τροπικισμός / Σαβελλιανισμός:** Αίρεση που υπερτονίζει μόνο την ενότητα: ένας Θεός με τρία προσωπεία/μάσκες (Σαβέλλιος). Συγγενής ο *πατριπασιανισμός* (*patripassianism*).
+- **Οικονομική Τριάδα (*Economic Trinity*):** Ο Θεός όπως ενεργεί και αποκαλύπτεται προς τη δημιουργία στην ιστορία της σωτηρίας (*opera ad extra*). Σηματοδοτεί ότι η αποκάλυψη είναι πραγματική.
+- **Ομοούσιος (*Homoousios*):** Ίδια θεία ουσία και ιδιότητες· συν-αιωνιότητα του Υιού με τον Πατέρα (Νίκαια 325).
+- **Ουσία vs Υπόσταση:** Μία κοινή θεία **ουσία** (φύση), τρεις διακριτές **υποστάσεις** (πρόσωπα) — Μέγας Βασίλειος & Καππαδόκες (Κωνσταντινούπολη 381).
+- **Περιχώρηση (*Perichoresis / Coinherence*):** Η αμοιβαία ενύπαρξη και κοινωνία των τριών προσώπων της Τριάδας (Ιω 10:38, 17:21).
+- **Σχέσεις Προέλευσης vs Αποστολές (Barrett):** Οι σχέσεις (*ad intra*: αγέννητος, γεννητός, εκπορευόμενο) είναι αιώνιες & αναγκαίες· οι αποστολές (*ad extra*: σάρκωση, Πεντηκοστή) είναι χρονικές & ελεύθερες και αντανακλούν τις σχέσεις.
+- **Τριθεϊσμός:** Αίρεση που υπερτονίζει μόνο τη διάκριση, καταλήγοντας σε τρεις ξεχωριστούς θεούς.
+- **EFS (*Eternal Functional Subordination*):** Σύγχρονη ευαγγελική άποψη ότι ο Υιός υποτάσσεται αιώνια στον Πατέρα (την απορρίπτει ο Barrett ως «συγχώνευση» και ο μεταγενέστερος Erickson).
+- ***Filioque*:** Λατινική προσθήκη «και εκ του Υιού» στο Σύμβολο της Πίστεως για την εκπόρευση του Αγίου Πνεύματος (Σύνοδος Τολέδο 589· σημείο διαίρεσης Δύσης–Ανατολής).
+- ***Opera ad intra* / *Opera ad extra*:** Εσωτερικές ενέργειες του Θεού (σχέσεις Τριάδας) vs εξωτερικές ενέργειες προς τη δημιουργία (αδιαίρετες).
+
+### Ιδιότητες του Θεού & Θεολογική Γλώσσα
+- **Αμφισημία / Διφορούμενη γλώσσα (*Equivocality*):** Οι λέξεις έχουν εντελώς διαφορετικό νόημα για τον Θεό και τον άνθρωπο → αγνωστικισμός.
+- **Απάθεια (*Impassibility*):** Ο Θεός δεν υπόκειται σε ακούσιες μεταβολές/πάθη από έξω. Χριστολογικό παράδοξο: *«ο απαθής πάσχει»*.
+- **Απλότητα Θεία (*Divine Simplicity*):** Ο Θεός δεν αποτελείται από μέρη/κομμάτια, είναι ασύνθετος, *sui generis*, αυθύπαρκτος. Τα τρία πρόσωπα δεν είναι τρία μέρη.
+- **Απόλυτες vs Σχεσιακές Ιδιότητες:** Ιδιότητες που έχει ο Θεός αιώνια (π.χ. αγάπη) vs ιδιότητες που εκδηλώνονται σε σχέση με τη δημιουργία/αμαρτία (π.χ. χάρη). Ο **Barth** θεωρεί τη Χάρη αιώνια/απόλυτη.
+- **Αποφατισμός (Αποφατική Θεολογία):** Μιλά για τον Θεό αρνητικά (τι *δεν* είναι: άχρονος, ασύνθετος, αμετάβλητος) — Διονύσιος Αρεοπαγίτης, μη-κοινωνήσιμες ιδιότητες.
+- **Καταφατισμός (Καταφατική Θεολογία):** Μιλά για τον Θεό θετικά (τι *είναι*: αγάπη, δίκαιος, σοφός) — κοινωνήσιμες ιδιότητες, αποκάλυψη.
+- **Κοινωνήσιμες (*Communicable*) vs Μη-κοινωνήσιμες (*Incommunicable*) ιδιότητες:** Ιδιότητες στις οποίες συμμετέχει ο άνθρωπος (ηθικές: αγάπη, σοφία, δικαιοσύνη) vs ιδιότητες αποκλειστικές του Θεού (μεταφυσικές: απλότητα, αιωνιότητα, αμεταβλητότητα, απάθεια).
+- **Μονοσημία (*Univocity*):** Οι λέξεις έχουν ακριβώς το ίδιο νόημα για Θεό και άνθρωπο → ειδωλολατρία/εξίσωση.
+- ***Analogia entis* (Αναλογία του όντος):** Γνώση του Θεού κατ' αναλογίαν μέσω συμμετοχής των κτισμάτων στο Είναι Του (Α΄ Ιω 4:7, δόγμα δημιουργίας, Ακινάτης, Λατερανό 1215).
+- ***Analogia fidei* (Αναλογία της πίστης):** Γνώση του Θεού μόνο μέσω της πίστης στην ιστορική Του αποκάλυψη εν Χριστώ και στη Γραφή (Α΄ Ιω 3:16, Karl Barth).
+- ***Maior dissimilitudo*:** «Ολοένα και μεγαλύτερη διαφορά» (4η Σύνοδος Λατερανού 1215) — κάθε ομοιότητα Θεού–κτίσματος συνοδεύεται από ακόμη μεγαλύτερη διαφορά.
+- ***Privatio boni*:** Το κακό ως «στέρηση του αγαθού» (Αυγουστίνος/κλασικό δόγμα δημιουργίας συνδεδεμένο με το *analogia entis*).
+- ***Sui generis*:** «Μοναδικός στο είδος του» — ο Θεός είναι κατηγορία από μόνος Του.
+- ***Suum cuique*:** «Σε καθέναν ό,τι του ανήκει» — ο αριστοτελικός/ρωμαϊκός φιλοσοφικός ορισμός της δικαιοσύνης (Bavinck *RD* 2:226).
+- ***Via causalitatis / negationis / eminentiae*:** Οι τρεις κλασικοί φιλοσοφικοί δρόμοι γνώσης των ιδιοτήτων (αιτιότητα, άρνηση, υπεροχή — τους επικρίνει ο Gunton).
+
+---
+
+## 2. Ευρετήριο Θεολόγων, Φιλοσόφων & Ιστορικών Συνόδων
+
+### Ιστορικές Σύνοδοι & Ορόσημα
+| Έτος | Γεγονός | Τι Κατοχύρωσε / Σημασία |
+|---|---|---|
+| **325** | **Α΄ Οικουμενική Σύνοδος (Νίκαια)** | Καταδίκη Αρείου · καθιέρωση όρου **«ομοούσιος»** · «γεννηθέντα, οὐ ποιηθέντα» (αιώνια γέννηση & συν-αιωνιότητα Υιού). |
+| **381** | **Β΄ Οικουμενική Σύνοδος (Κωνσταντινούπολη)** | Πλήρης θεότητα Αγίου Πνεύματος («τὸ ἐκ τοῦ Πατρὸς ἐκπορευόμενον») · ορθόδοξη φόρμουλα Καππαδοκών: **μία ουσία, τρεις υποστάσεις**. |
+| **589** | **Σύνοδος του Τολέδο** | Πρώτη επίσημη εισαγωγή του ***Filioque*** στη Δύση (κατά των Βησιγότθων Αρειανών). |
+| **1215** | **4η Σύνοδος του Λατερανού** *(SOS!)* | Διατύπωση της ***maior dissimilitudo***: κάθε ομοιότητα Δημιουργού–κτίσματος εντάσσεται σε μια **ολοένα και μεγαλύτερη διαφορά**. |
+| **1934** | **Διακήρυξη του Barmen** *(SOS!)* | Συντάχθηκε από τον **Karl Barth** (Ομολογιακή Εκκλησία) κατά των Ναζί και των *Deutsche Christen*: μόνο ο Ιησούς Χριστός είναι ο ένας Λόγος του Θεού (όχι φύση, φυλή, κράτος). |
+
+### Πρόσωπα-Κλειδιά (Αλφαβητικά)
+- **Αθανάσιος (Μέγας):** Υπερασπιστής του «ομοούσιος» κατά του Αρείου· «αν ο Υιός δεν είναι Θεός, δεν σώζει».
+- **Ακινάτης (Θωμάς):** 5 αποδείξεις (φυσική θεολογία), θεολογία «βασίλισσα επιστημών», κλασική **θεία απλότητα** (*ST* I, q. 3), **αναλογική γλώσσα** (*ST* I, q. 13: ούτε μονοσημία ούτε αμφισημία· παράδειγμα υγείας), *sui generis*.
+- **Allen, Michael:** *Sanctification* κεφ. 2 — «Ο Δρόμος της Απλότητας». Ανάκτηση μεταφυσικής ως βιβλικής (*Shema*, Έξ 3:14), μεταφυσική αγιότητα θεμελιώνει την ηθική, ενότητα πριν την Τριάδα (απάντηση σε Rahner).
+- **Άνσελμος Καντέρμπουρυ:** *Fides quaerens intellectum* («πίστη που αναζητά κατανόηση») & **οντολογικό επιχείρημα** (*Proslogion*).
+- **Άρειος:** Αρειανισμός — ο Υιός κτίσμα, όχι ομοούσιος (καταδίκη Νίκαια 325).
+- **Αυγουστίνος:** *De Trinitate* (ψυχολογικές αναλογίες Τριάδας, *Filioque*, «όπως γέννησε έτσι έστειλε»), *privatio boni*, «πίστευσε για να κατανοήσεις».
+- **Barrett, Matthew:** *Simply Trinity* κεφ. 4 — υπερασπίζεται την **οντολογική προτεραιότητα της εγγενούς Τριάδας**, κρίνει την ισχυρή εκδοχή Rahner (Moltmann, EFS), διακρίνει **σχέσεις προέλευσης** (αναγκαίες) από **αποστολές** (ελεύθερες).
+- **Barth, Karl:** *Church Dogmatics* II/1 & II/2 — κεντρικός συνομιλητής του μαθήματος. Απόρριψη φυσικής θεολογίας & *analogia entis* («επινόηση Αντιχρίστου»), Διακήρυξη Barmen (1934), ***analogia fidei***, αποκάλυψη = πράξη χάρης. Θεός = **«Εκείνος που αγαπάει ελεύθερα»**, 6 διαλεκτικά ζεύγη τελειοτήτων, η Χάρη αιώνια/απόλυτη ιδιότητα, η Σοφία στον Σταυρό ανατρέπει την ανθρώπινη σοφία.
+- **Βασίλειος (Μέγας) Καισαρείας:** Καππαδόκης Πατέρας — καθιέρωσε τη διάκριση **μία ουσία – τρεις υποστάσεις**, αδιαίρετες ενέργειες, «Πνεύμα → Υιός-Εικόνα → Πατέρας».
+- **Bavinck, Herman:** *Reformed Dogmatics* — Δικαιοσύνη (βιβλική χρήση, Θεός Κριτής, κριτήριο το θέλημά Του, διατηρεί και καθιστά νικηφόρα τη χάρη)· Σοφία (μία και αδιαίρετη σε δημιουργία & λύτρωση, πρακτική γνώση, Θεός = υπέρτατος Καλλιτέχνης, κόσμος = έργο τέχνης).
+- **Berkhof, Louis:** Σοφία = νοημοσύνη στην προσαρμογή των κατάλληλων μέσων προς τους καλύτερους δυνατούς σκοπούς.
+- **Butner, D. Glenn:** *Trinitarian Dogmatics* (παρατίθεται στα slides του Kyle!) — ανάλυση αιώνιας γέννησης (Ωριγένης, Εβρ 1:3) & τάξης εκπορεύσεων.
+- **Γιανναράς, Χρήστος:** *Το Αλφαβητάρι της Πίστης* κεφ. 5 — Ορθόδοξη προσωποκεντρική ανάγνωση Καππαδοκών: ουσία/υπόσταση (παράδειγμα ανθρώπου), πρόσωπο = σχέση, ριζοσπαστική τομή (χαρτοκόπτης: το πρόσωπο προηγείται της ουσίας).
+- **Cremer, Hermann:** *Divine Attributes* κεφ. 3 — «Ο Δρόμος της Αγάπης». Αγιότητα = ενεργός αντίθεση στην αμαρτία μέσα στην ενότητα κρίσης & χάρης · συνέχεια Π.Δ.–Κ.Δ. (Άγιο Πνεύμα) · σημασία βιβλικής χρήσης (*qadosh* vs *chol*) και όχι ετυμολογίας.
+- **Διονύσιος Αρεοπαγίτης (Ψευδο-):** *Περί Θείων Ονομάτων* — πατέρας αποφατισμού, υπερούσια απλότητα, ανώνυμη & πολυώνυμη θεότητα, ονόματα από τα αιτιατά, μέτρο του δέκτη («ανάλογα»).
+- **Erickson, Millard:** *Christian Theology* — βασικό εγχειρίδιο: ορισμός θεολογίας (5 στοιχεία), γενική αποκάλυψη (θέση Καλβίνου), ειδική αποκάλυψη (προσωπική **και** προτασιακή), Τριάδα (6 στοιχεία, αποτυχία φυσικών αναλογιών).
+- **Gunton, Colin:** *Act and Being* κεφ. 1 — η θεολογία των ιδιοτήτων ως «υβρίδιο δύο οργανισμών» (Γραφή vs ελληνική φιλοσοφία), 3 λάθη (μέθοδος, περιεχόμενο, σειρά), κριτική στον Διονύσιο & στον Hodge, Έξ 3:14 ως ιστορικό όνομα.
+- **Johnson, Keith:** *Θεολογία ως Μαθητεία* κεφ. 1 — λειτουργική θεολογία, ρήγμα εκκλησίας–πανεπιστημίου (κριτική Schleiermacher), αφετηρία η ομολογία «Κύριος Ιησούς» (Ρωμ 10:9).
+- **Καλβίνος, Ιωάννης:** *Institutes* I.5–6 — ο Θεός αποκαλύπτεται στη φύση, τη Γραφή και τη λογική (**όλα τα παραπάνω**), *sensus divinitatis*, «κάτοπτρο» της κτίσης, «ματογυάλια» της Αγίας Γραφής.
+- **Migliore, Daniel:** *Faith Seeking Understanding* κεφ. 1 — πίστη που αναζητά κατανόηση (όχι φιντεϊσμός), κριτήρια αλήθειας και συνάφειας.
+- **Moltmann, Jürgen:** *The Crucified God* — υποστηρίζει ότι ο Θεός/η Τριάδα πάσχει στον Σταυρό (κατά της απάθειας· δέχεται κριτική από Barrett).
+- **Rahner, Karl:** Ο «Κανόνας του Rahner» (Οικονομική Τριάδα = Εγγενής Τριάδα και το αντίστροφο).
+- **Σαβέλλιος:** Τροπικισμός / μονταλισμός (τρία προσωπεία ενός Θεού).
+- **Schleiermacher, Friedrich:** Θρησκεία = αίσθημα απόλυτης εξάρτησης· αποτυχημένη κατεύθυνση συμφιλίωσης ακαδημίας–εκκλησίας (Johnson)· τρεις δρόμοι ιδιοτήτων (Gunton).
+- **Spence, Alan J.:** *Christology: A Guide for the Perplexed* — η Χριστολογία ως θεμέλιο της θεολογικής επιστημολογίας της Τριάδας.
+- **Warfield, B. B.:** Ειδική αποκάλυψη ως επανορθωτική· εικόνα του «σκοτεινού επιπλωμένου δωματίου» για την αποκάλυψη της Τριάδας.
+- **Ωριγένης Αλεξανδρείας:** *Περί των Πρώτων Αρχών* — **πρώτος εκκλησιαστικός πατέρας** που ανέπτυξε την **αιώνια γέννηση** (Παρ 8:25, Εβρ 1:3 «λάμψη από το φως»)· συνδέει ιδιότητες & τριαδικές σχέσεις.
+
+---
+
+## 3. Πίνακας Βιβλικών Χωρίων-Κλειδιών ανά Ενότητα
+
+| Χωρίο | Πού & Γιατί Χρησιμοποιείται στο Μάθημα |
+|---|---|
+| **Α΄ Ιω. 4:8** | **Κεντρικό σύνθημα ΘΕΟΛ 201:** «ὁ Θεὸς ἀγάπη ἐστίν» (πρόσωπο vs ιδιότητα). |
+| **Α΄ Ιω. 4:7** | Βιβλική άγκυρα του ***analogia entis*** (συμμετοχή στην αγάπη του Θεού). |
+| **Α΄ Ιω. 3:16** | Βιβλική άγκυρα του ***analogia fidei*** (γνωρίζουμε την αγάπη στον Σταυρό του Χριστού). |
+| **Ρωμ. 10:9** | Ομολογία «Κύριος Ιησούς» — αφετηρία θεολογίας ως μαθητείας (Johnson). |
+| **Ψλ. 19:1–3** | Γενική αποκάλυψη στη φύση — διαφωνία Barth (εναντιωματικό εδ. 3) vs Erickson. |
+| **Ρωμ. 1:18–21** | Γενική αποκάλυψη: αόρατες ιδιότητες φανερές, οι άνθρωποι «αναπολόγητοι». |
+| **Έξ. 3:13–15** | Το αποκαλυφθέν Όνομα (*Εγώ ειμί ο Ων* / *Θα είμαι* + Θεός Αβραάμ, Ισαάκ, Ιακώβ) — Γιανναράς, Gunton, Allen. Καιόμενη βάτος (Cremer). |
+| **Δτ. 6:4 (*Σεμά*)** | Μονοθεϊσμός & ενότητα Θεού (*εχάδ*) — Erickson, Barrett, Allen (Moberly/Bauckham). |
+| **Εβρ. 1:1–3** | Προοδευτική αποκάλυψη διά του Υιού· Υιός = «απαύγασμα της δόξης» (Ωριγένης: λάμψη από το φως). |
+| **Ιω. 1:1–18** | Αιώνια θεότητα & διάκριση Λόγου («πρὸς τὸν Θεόν» & «Θεὸς ἦν») πριν τη σάρκωση (Barrett)· «μονογενής» (1:18 — αιώνια γέννηση). |
+| **Παρ. 8:22–31 (LXX)** | Αιώνια γέννηση («με γεννάει» 8:25, Ωριγένης) & Σοφία ως «αρχιτεχνήτρια» (Bavinck). |
+| **Κολ. 1:15–17** | «Πρωτότοκος πάσης κτίσεως» = αρχή της κτίσης, όχι πρώτο κτίσμα (Slide αιώνιας γέννησης)· «εν αυτώ τα πάντα συνέστηκεν» (Gunton). |
+| **Ψλ. 2:7 & Ψλ. 110 (109 LXX)** | Βιβλική βάση αιώνιας γέννησης & δύο Κύριοι (Slide 10 Δεκ., Barrett). |
+| **Ιω. 15:26** | Αιώνια εκπόρευση του Πνεύματος «παρὰ τοῦ Πατρός» (Γιανναράς, *Filioque*). |
+| **Γαλ. 4:4–6** | Εκπόρευση & αποστολή Υιού και «Πνεύματος του Υιού» («Αββά, Πατέρα!») — Slide 5/11. |
+| **Μτ. 28:19 & Μτ. 3:16–17** | Βαπτισματικός τριαδικός τύπος (ενικό «όνομα») & Βάπτιση Ιησού (αναίρεση μονταλισμού). |
+| **Φιλ. 2:5–11** | *Μορφή Θεού* vs *μορφή δούλου* (θεότητα Υιού στον Erickson· διάκριση εγγενούς/οικονομικού στον Barrett). |
+| **Εφ. 2:18** | Τριαδική προσευχή/πρόσβαση: εν Πνεύματι, διά του Υιού, προς τον Πατέρα (Barrett). |
+| **Ψλ. 103:13 & Μτ. 7:7–11** | Αναλογία αναλογικότητας («όπως ο πατέρας…», «πόσο μάλλον»). |
+| **Ησ. 6 & Ωσ. 11:9 & Λευ. 11:44** | Μεταφυσική αγιότητα, εγγύτητα («ο Άγιος ανάμεσά σας») και ηθική μίμηση (Allen). |
+| **Έξ. 34:6–7 & Ρωμ. 3:26** | Έλεος, χάρη & δικαιοσύνη μαζί· Σταυρός: «δίκαιον καὶ δικαιοῦντα» (Barth, Kyle). |
+| **Ιώβ 28:23–28** | Η Σοφία ανήκει στον Θεό — «φόβος Κυρίου είναι η σοφία». |
+| **Α΄ Κορ. 1:23–24, 30 & Ρωμ. 11:33** | Ο Σταυρωμένος Χριστός = Σοφία Θεού που ανατρέπει την ανθρώπινη σοφία (Barth, Kyle). |
+</script>
+
+<script type="text/markdown" data-id="epanaliptiko-kai-erotiseis"># Ενότητα ΣΤ: Επαναληπτικό Φύλλο (SOS Cheat Sheet) & Τράπεζα Ερωτήσεων Εξέτασης
+
+Σχεδιασμένο ειδικά με βάση τη **Διάλεξη Ανασκόπησης της 10ης Δεκεμβρίου**, τα **Slides Ανακεφαλαίωσης (5 & 19 Νοε.)**, τη **Διάλεξη για τη Σοφία (15 Δεκ.)** και το θεολογικό στυλ του Kyle McCracken.
+
+---
+
+## Μέρος 1: Το SOS Checklist (Απαντήσεις-Αστραπή από την Ανασκόπηση 10 Δεκ.)
+
+Αν έχεις ελάχιστο χρόνο, βεβαιώσου ότι ξέρεις **απ' έξω** τα παρακάτω 18 σημεία:
+
+1. **Οι 4 πηγές της θεολογίας:**
+   - Αγία Γραφή
+   - Παράδοση
+   - Λογική
+   - Εμπειρία
+2. **Τα 10 δόγματα:**
+   1. Αποκάλυψη
+   2. Δημιουργία/Άνθρωπος
+   3. Τριάδα
+   4. Θεός/Ιδιότητες
+   5. Χριστός
+   6. Πνεύμα
+   7. Αμαρτιολογία
+   8. Σωτηριολογία
+   9. Εκκλησία
+   10. Εσχατολογία
+3. **Καλβίνος — πού αποκαλύπτεται ο Θεός;**
+   - Στη φύση, στην Αγία Γραφή, στην ανθρώπινη λογική → **Όλα τα παραπάνω!**
+   - Αλλά η αμαρτία τυφλώνει τη λογική, οπότε χρειαζόμαστε τα «ματογυάλια» της Γραφής.
+4. **Karl Barth & Ναζί (1934):**
+   - Κατέκρινε τους Ναζί και τους *Deutsche Christen* με τη **Διακήρυξη του Barmen (1934)** επειδή χρησιμοποιούσαν τη «φυσική θεολογία» (φυλή, κράτος, ιστορικά γεγονότα) ως δεύτερη πηγή αποκάλυψης.
+   - Για τον Barth, **μόνο ο Ιησούς Χριστός** είναι ο Λόγος του Θεού και η αποκάλυψη είναι εξίσου πράξη χάρης όσο και η σωτηρία.
+5. **Θεολογική Επιστημολογία:**
+   - Τα ερωτήματα που αφορούν *πώς* γνωρίζουμε τον Θεό (πηγές, μέθοδος, όρια).
+   - Μπαίνει στο κέντρο από τον μοντερνισμό.
+6. **Ομοούσιος (Νίκαια 325):**
+   - Ίδια θεία ουσία & ιδιότητες — κατοχυρώνει τη **συν-αιωνιότητα** του Υιού με τον Πατέρα ενάντια στον **Άρειο** («γεννηθέντα, οὐ ποιηθέντα»).
+7. **Μέγας Βασίλειος (Καισαρείας):**
+   - Καθιέρωσε τη διάκριση **μία ουσία – τρεις υποστάσεις**.
+8. **Τα 2 άκρα στην Τριάδα:**
+   - Μόνο ενότητα → **Μονταλισμός/τροπικισμός/Σαβελλιανισμός** (το πρόσωπο γίνεται προσωπείο).
+   - Μόνο διάκριση → **Τριθεϊσμός**.
+   - Η ορθοδοξία κρατά **ενότητα + διάκριση μαζί**.
+9. **Κανόνας του Rahner («Η Οικονομική Τριάδα είναι η Εγγενής και το αντίστροφο») — 3 λόγοι σημασίας:**
+   1. Αποφεύγει μια αφηρημένη περιγραφή της Τριάδας.
+   2. Δίνει προτεραιότητα στην αποκάλυψη του Θεού (η αποκάλυψη είναι πραγματική).
+   3. Οριοθετεί τη σκέψη μας για την Τριάδα.
+   - *(Όριο από Barrett:* απορρίπτει την ισχυρή ταύτιση «και το αντίστροφο» για να προστατεύσει την αυθυπαρξία και την υπέρβαση της Εγγενούς Τριάδας.)
+10. **Αιώνια Γέννηση:**
+    - Πρώτος πατέρας: **Ωριγένης Αλεξανδρείας** (*Περί Αρχών*).
+    - Βιβλική βάση: **Παρ 8:25 (LXX), Ιω 1:18, Κολ 1:15, Εβρ 1:3, Ψλ 2:7, Ψλ 110**.
+    - Ως δογματική πρόταση διακρίνει: (α) Υιό από Πατέρα, (β) Πατέρα από Υιό, (γ) Υιό από Πνεύμα.
+11. **Ρήματα αιώνιας ζωής της Τριάδας & *Filioque*:**
+    - Ο Πατέρας **γεννά και πνέει**, ο Υιός **γεννάται**, το Πνεύμα **εκπορεύεται**.
+    - ***Filioque*** = «και εκ του Υιού» (Δύση: από Πατέρα *και* Υιό · Ανατολή: μόνο εκ του Πατρός, Ιω 15:26).
+12. **Αδιαίρετες Ενέργειες (*Opera Trinitatis ad extra sunt indivisa*):**
+    - Προς τη δημιουργία (*ad extra*) ενεργεί **όλος ο Θεός μαζί** (και τα τρία πρόσωπα) — δεν χωρίζονται δουλειές.
+    - Η φύση αναγνωρίζεται από τις ενέργειες.
+13. **4η Σύνοδος του Λατερανού (1215):**
+    - Οι ομοιότητες μεταξύ Θεού και Δημιουργίας πρέπει να κατανοούνται στο πλαίσιο μιας **ολοένα και μεγαλύτερης διαφοράς** (*maior dissimilitudo*).
+14. ***Analogia Entis* (Α΄ Ιω 4:7) vs *Analogia Fidei* (Α΄ Ιω 3:16):**
+    - *Analogia entis* (συμμετοχή/δημιουργία): **αισιόδοξο** γιατί είμαστε πλασμένοι να μιλάμε για τον Θεό · **απαισιόδοξο** γιατί η διαφορά είναι τεράστια και λέμε πολύ λίγα (αποφατισμός). Ο Barth το είπε «δόγμα του Αντιχρίστου».
+    - *Analogia fidei* (αποκάλυψη εν Χριστώ): **απαισιόδοξο** γιατί δεν υπάρχει τίποτα μέσα μας από μόνο του · **αισιόδοξο** γιατί μας δόθηκε αληθινό σημείο αναφοράς (Χριστός).
+15. **Κοινωνήσιμες vs Μη-κοινωνήσιμες ιδιότητες & Αποφατισμός vs Καταφατισμός:**
+    - Μη-κοινωνήσιμες (μεταφυσικές: απλότητα, απάθεια, αμεταβλητότητα, αιωνιότητα) → **αποφατισμός** (Διονύσιος Αρεοπαγίτης).
+    - Κοινωνήσιμες (ηθικές: αγάπη, χάρη, έλεος, δικαιοσύνη, σοφία) → **καταφατισμός**.
+16. **Karl Barth — «Εκείνος που αγαπάει ελεύθερα»:**
+    - *Ιδιότητες Αγάπης:* Χάρη–Αγιότητα, Έλεος–Δικαιοσύνη, Υπομονή–Σοφία.
+    - *Ιδιότητες Ελευθερίας:* Ενότητα–Πανταχού Παρουσία, Αμεταβλητότητα–Παντοδυναμία, Αιωνιότητα–Δόξα.
+    - **Η Χάρη είναι αιώνια/απόλυτη ιδιότητα του Θεού** στον Barth.
+17. **Αγιότητα (Cremer vs Allen) & Δικαιοσύνη (Bavinck vs Αριστοτέλης):**
+    - *Cremer:* ενεργός αντίθεση στην αμαρτία μέσα στην ενότητα κρίσης & χάρης · βιβλική **χρήση** (*qadosh* vs *chol*), όχι ετυμολογία. *Allen:* πρώτα μεταφυσική ασυγκρισιμότητα (*Shema*, *sui generis*), μετά ηθική.
+    - *Δικαιοσύνη:* Αριστοτέλης (*suum cuique* — στον καθένα ό,τι του ανήκει) vs **Bavinck** (βιβλική χρήση: Θεός Κριτής με μέτρο το θέλημά Του· ιδιότητα μέσω της οποίας η χάρη διατηρείται και νικά στον κόσμο).
+18. **Σοφία του Θεού (15 Δεκ.):**
+    - *Bavinck:* πρακτική γνώση, μία και αδιαίρετη σε δημιουργία & λύτρωση, Θεός = υπέρτατος Καλλιτέχνης, Σοφία = «αρχιτεχνήτρια» (Παρ 8:30).
+    - *Berkhof:* νοημοσύνη στην προσαρμογή των κατάλληλων μέσων προς τους καλύτερους δυνατούς σκοπούς.
+    - *Barth:* ζεύγος **Υπομονή–Σοφία**, κριτήριο η **αποκάλυψη**, ο Σταυρός (Α΄ Κορ 1:23–24, 30) «αναποδογυρίζει» την ανθρώπινη σοφία σε μωρία.
+
+---
+
+## Μέρος 2: Ερωτήσεις Πολλαπλής Επιλογής & Σωστό/Λάθος (20 Ερωτήσεις)
+
+*(Η σωστή απάντηση κάθε ερώτησης είναι σημειωμένη με ✓.)*
+
+1. Ποιες είναι οι τέσσερις κλασικές πηγές της χριστιανικής θεολογίας;
+   - Α) Γραφή, Παράδοση, Φύση, Επιστήμη
+   - Β) Γραφή, Παράδοση, Λογική, Εμπειρία
+   - Γ) Γραφή, Εκκλησία, Συνείδηση, Ιστορία
+   - Δ) Αποκάλυψη, Τριάδα, Δημιουργία, Λύτρωση
+
+   <div class="answer" data-letter="Β"></div>
+
+2. Σύμφωνα με τον Ιωάννη Καλβίνο (*Θεσμοί*, Α΄.5–6), πού αποκαλύπτεται ο Θεός;
+   - Α) Μόνο στη φύση
+   - Β) Μόνο στην Αγία Γραφή
+   - Γ) Μόνο στην ανθρώπινη λογική
+   - Δ) Όλα τα παραπάνω
+
+   <div class="answer" data-letter="Δ"><em>(επισημάνθηκε ρητά στην ανασκόπηση 10 Δεκ.!)</em></div>
+
+3. Ποιο ήταν το κύριο πρόβλημα του Schleiermacher σύμφωνα με τον Keith Johnson (*Θεολογία ως Μαθητεία*);
+   - Α) Απέρριψε εντελώς τη θρησκευτική εμπειρία
+   - Β) Άφησε τα κριτήρια του πανεπιστημίου να καθορίζουν τη θεολογία, αντί την πίστη της εκκλησίας
+   - Γ) Ήταν φιντεϊστής που αρνήθηκε τη λογική
+   - Δ) Υποστήριξε την αιώνια λειτουργική υποταγή του Υιού
+
+   <div class="answer" data-letter="Β"></div>
+
+4. Ποιο από τα τέσσερα επιχειρήματα για την ύπαρξη του Θεού είναι το μόνο *a priori* (καθαρά λογικό, μη εμπειρικό) σύμφωνα με τον Erickson;
+   - Α) Κοσμολογικό
+   - Β) Τελεολογικό
+   - Γ) Ανθρωπολογικό
+   - Δ) Οντολογικό
+
+   <div class="answer" data-letter="Δ"></div>
+
+5. Ποια είναι η θέση του Millard Erickson στο ερώτημα αν η ειδική αποκάλυψη είναι προσωπική ή προτασιακή;
+   - Α) Μόνο προτασιακή
+   - Β) Μόνο προσωπική (Εγώ–Εσύ)
+   - Γ) Και προσωπική και προτασιακή
+   - Δ) Ούτε το ένα ούτε το άλλο — είναι καθαρά ιστορικό γεγονός
+
+   <div class="answer" data-letter="Γ"></div>
+
+6. Ποιος εκκλησιαστικός πατέρας καθιέρωσε τη διάκριση «μία ουσία – τρεις υποστάσεις»;
+   - Α) Ωριγένης Αλεξανδρείας
+   - Β) Μέγας Βασίλειος Καισαρείας
+   - Γ) Σαβέλλιος
+   - Δ) Διονύσιος Αρεοπαγίτης
+
+   <div class="answer" data-letter="Β"></div>
+
+7. Ποιος εκκλησιαστικός πατέρας ανέπτυξε πρώτος το δόγμα της αιώνιας γέννησης του Υιού στο έργο *Περί των Πρώτων Αρχών*;
+   - Α) Μέγας Αθανάσιος
+   - Β) Ιωάννης Δαμασκηνός
+   - Γ) Ωριγένης Αλεξανδρείας
+   - Δ) Αυγουστίνος Ιππώνος
+
+   <div class="answer" data-letter="Γ"></div>
+
+8. Αν στη διδασκαλία για την Τριάδα τονίσουμε *μόνο* την ενότητα και χάσουμε την πραγματική διάκριση των προσώπων, σε ποια αίρεση πέφτουμε;
+   - Α) Τριθεϊσμός
+   - Β) Αρειανισμός
+   - Γ) Μονταλισμός / Τροπικισμός (Σαβελλιανισμός)
+   - Δ) Δυναμικός μοναρχιανισμός
+
+   <div class="answer" data-letter="Γ"></div>
+
+9. Τι σημαίνει το λατινικό αξίωμα *opera Trinitatis ad extra sunt indivisa*;
+   - Α) Οι εσωτερικές σχέσεις της Τριάδας δεν διακρίνονται μεταξύ τους
+   - Β) Ο Πατέρας δημιουργεί, ο Υιός σώζει και το Πνεύμα αγιάζει ξεχωριστά
+   - Γ) Όλες οι εξωτερικές ενέργειες του Θεού προς τη δημιουργία εκτελούνται αδιαίρετα από όλη την Τριάδα μαζί
+   - Δ) Η Οικονομική Τριάδα είναι ανώτερη από την Εγγενή
+
+   <div class="answer" data-letter="Γ"></div>
+
+10. Γιατί ο Matthew Barrett (*Simply Trinity*, κεφ. 4) απορρίπτει την ισχυρή εκδοχή του Κανόνα του Rahner («και το αντίστροφο»);
+    - Α) Επειδή πιστεύει ότι η οικονομία δεν αποκαλύπτει τίποτα αληθινό για τον Θεό
+    - Β) Επειδή οδηγεί σε συγχώνευση Θεού και ιστορίας, προβολή ανθρώπινων περιορισμών (π.χ. Moltmann, EFS) και απειλεί τη θεία αυθυπαρξία
+    - Γ) Επειδή απορρίπτει την αιώνια γέννηση
+    - Δ) Επειδή υποστηρίζει τον Σαβελλιανισμό
+
+    <div class="answer" data-letter="Β"></div>
+
+11. Τι όρισε η 4η Σύνοδος του Λατερανού (1215) σχετικά με τη γνώση του Θεού;
+    - Α) Ότι η θεολογική γλώσσα είναι καθαρά μονοσήμαντη
+    - Β) Ότι το *Filioque* πρέπει να αφαιρεθεί από το Σύμβολο
+    - Γ) Ότι κάθε ομοιότητα μεταξύ Δημιουργού και κτίσματος πρέπει να κατανοείται στο πλαίσιο μιας ολοένα και μεγαλύτερης διαφοράς (*maior dissimilitudo*)
+    - Δ) Ότι η φυσική θεολογία είναι επινόηση του Αντιχρίστου
+
+    <div class="answer" data-letter="Γ"></div>
+
+12. Με ποια αγιογραφικά χωρία συνδέει το syllabus τους δύο δρόμους γνώσης των ιδιοτήτων (*analogia entis* και *analogia fidei*);
+    - Α) Γεν 1:1 και Ιω 1:1
+    - Β) Α΄ Ιω 4:7 (*analogia entis*) και Α΄ Ιω 3:16 (*analogia fidei*)
+    - Γ) Ψλ 19:1 και Εξ 3:14
+    - Δ) Ρωμ 3:26 και Α΄ Κορ 1:24
+
+    <div class="answer" data-letter="Β"></div>
+
+13. Ποιος θεολόγος χαρακτήρισε τη χριστιανική διδασκαλία για τις ιδιότητες «υβρίδιο δύο οργανισμών» (Γραφής και ελληνικής φιλοσοφίας);
+    - Α) Michael Allen
+    - Β) Hermann Cremer
+    - Γ) Colin Gunton
+    - Δ) Millard Erickson
+
+    <div class="answer" data-letter="Γ"></div>
+
+14. Πώς διατάσσει ο Karl Barth τα τρία ζεύγη των τελειοτήτων της **αγάπης** (*CD* II/1 §30);
+    - Α) Αγάπη–Ελευθερία, Απλότητα–Ενότητα, Αιωνιότητα–Δόξα
+    - Β) Χάρη–Αγιότητα, Έλεος–Δικαιοσύνη, Υπομονή–Σοφία
+    - Γ) Ενότητα–Πανταχού Παρουσία, Αμεταβλητότητα–Παντοδυναμία, Αιωνιότητα–Δόξα
+    - Δ) Δικαιοσύνη–Αλήθεια, Αγιότητα–Αγάπη, Χάρη–Ειρήνη
+
+    <div class="answer" data-letter="Β"></div>
+
+15. Για τον Hermann Cremer (*Divine Attributes*, κεφ. 3), πώς εκφράζεται κυρίως η αγιότητα του Θεού στην Καινή Διαθήκη (απαντώντας στους Diestel & Ritschl);
+    - Α) Εξαφανίζεται και αντικαθίσταται από την αγάπη
+    - Β) Μένει περιορισμένη μόνο στον Νόμο της Π.Δ.
+    - Γ) Εκφράζεται στον Σταυρό και κυρίως μέσω του **Αγίου Πνεύματος**, του οποίου «άγιο» είναι το τυπικό κατηγόρημα
+    - Δ) Μέσω της φιλοσοφικής ιδέας της απλότητας
+
+    <div class="answer" data-letter="Γ"></div>
+
+16. Ποιο είναι το κριτήριο της θείας σοφίας σύμφωνα με τον Karl Barth (διάλεξη 15 Δεκ.);
+    - Α) Η παντογνωσία
+    - Β) Η αμεταβλητότητα
+    - Γ) Η ανεξάρτητη λειτουργικότητα
+    - Δ) Η ίδια η αποκάλυψη του Θεού (ιδίως στον Σταυρό, Α΄ Κορ 1)
+
+    <div class="answer" data-letter="Δ"></div>
+
+17. *(Σωστό / Λάθος)* Για τον Karl Barth, η Χάρη του Θεού είναι απλώς μια σχεσιακή ιδιότητα που προέκυψε μετά την πτώση του ανθρώπου.
+
+    <div class="answer"><strong>Λάθος</strong> <em>(Ο Barth τη θεωρεί αιώνια/απόλυτη ιδιότητα του Θεού!)</em></div>
+
+18. *(Σωστό / Λάθος)* Σύμφωνα με το δόγμα της θείας απλότητας, τα τρία πρόσωπα της Τριάδας είναι τα τρία «κομμάτια» που συνθέτουν τον Θεό.
+
+    <div class="answer"><strong>Λάθος</strong> <em>(Ο Θεός είναι απλός/ασύνθετος — τα τρία πρόσωπα ΔΕΝ είναι τρία κομμάτια.)</em></div>
+
+19. *(Σωστό / Λάθος)* Ο Michael Allen (*Sanctification*, κεφ. 2) υποστηρίζει ότι η ηθική αγιότητα είναι πρωταρχική και η μεταφυσική ετερότητα του Θεού είναι δευτερεύουσα.
+
+    <div class="answer"><strong>Λάθος</strong> <em>(Το αντίστροφο: η μεταφυσική μοναδικότητα/ασυγκρισιμότητα είναι πρωταρχική και θεμελιώνει την ηθική αγιότητα!)</em></div>
+
+20. *(Σωστό / Λάθος)* Για τον Herman Bavinck, η σοφία του Θεού είναι μόνο θεωρητική γνώση και διαφέρει ριζικά μεταξύ δημιουργίας και λύτρωσης.
+
+    <div class="answer"><strong>Λάθος</strong> <em>(Είναι πρακτική γνώση/διορατικότητα, και είναι μία και αδιαίρετη σε δημιουργία και λύτρωση!)</em></div>
+
+
+---
+
+## Μέρος 3: Ερωτήσεις Σύντομης Απάντησης (15 Ερωτήσεις με Υποδειγματικές Απαντήσεις)
+
+1. **Τι σημαίνει «λειτουργική θεολογία» (Keith Johnson) και γιατί χρειαζόμαστε την επίσημη θεολογία;**
+   > Λειτουργική θεολογία είναι οι αυθόρμητες, συχνά ασυνείδητες προϋποθέσεις που έχει κάθε χριστιανός για τον Θεό. Επειδή αυτές μπορεί να είναι λανθασμένες ή επηρεασμένες από την κουλτούρα, χρειαζόμαστε την επίσημη θεολογία για να τις ελέγχει και να τις διορθώνει με βάση τη Γραφή και τη ζωντανή πίστη της Εκκλησίας.
+
+2. **Τι σημαίνει *fides quaerens intellectum* και σε τι διαφέρει από τον φιντεϊσμό (Migliore);**
+   > Σημαίνει «πίστη που αναζητά κατανόηση» (Άνσελμος): η θεολογία ξεκινά από τη ζωντανή πίστη της Εκκλησίας, όχι από «ουδέτερη» βάση, αλλά αυτή η πίστη είναι ενεργητικά ερευνητική. Αντίθετα, ο φιντεϊσμός απαιτεί τυφλή πίστη χωρίς ερωτήσεις, κινδυνεύοντας να εκφυλιστεί σε ιδεολογία ή δεισιδαιμονία.
+
+3. **Γιατί απέρριψε ο Karl Barth τη φυσική θεολογία και γιατί αντιτάχθηκε στους Ναζί;**
+   > Ο Barth είδε Γερμανούς θεολόγους (1914 και αργότερα τους *Deutsche Christen* επί Ναζισμού) να χρησιμοποιούν τη «φυσική αποκάλυψη» (φυλή, έθνος, κράτος) ως πηγή θείας αυθεντίας. Με τη Διακήρυξη του Barmen (1934) τόνισε ότι μόνο ο Ιησούς Χριστός στη Γραφή είναι ο Λόγος του Θεού και ότι η αποκάλυψη είναι αποκλειστικά πράξη χάρης.
+
+4. **Εξηγήστε τη μεταφορά των «ματογυαλιών» του Ιωάννη Καλβίνου.**
+   > Η κτίση είναι ένα ανοιχτό βιβλίο (γενική αποκάλυψη) που φανερώνει τη δόξα του Θεού, αλλά η αμαρτία έχει θαμπώσει την όραση του ανθρώπινου νου. Όπως ένας ηλικιωμένος χρειάζεται γυαλιά για να διαβάσει καθαρά, έτσι χρειαζόμαστε τα «ματογυάλια» της Αγίας Γραφής (ειδική αποκάλυψη) για να γνωρίσουμε αληθινά τον Δημιουργό.
+
+5. **Τι «σηματοδοτεί» η Εγγενής Τριάδα και τι η Οικονομική Τριάδα;**
+   > Η **Εγγενής** Τριάδα σηματοδοτεί ότι ο Θεός υπερβαίνει τη δική μας κατανόηση και υπάρχει ανεξάρτητα από εμάς (αυθυπαρξία). Η **Οικονομική** Τριάδα σηματοδοτεί ότι η αποκάλυψη του Θεού στην ιστορία της σωτηρίας είναι πραγματική και μας φανερώνει τον αληθινό Θεό.
+
+6. **Ποιοι είναι οι τρεις λόγοι σημασίας του Κανόνα του Rahner;**
+   > (1) Αποφεύγει μια αφηρημένη περιγραφή της Τριάδας αποκομμένη από τη σωτηρία· (2) δίνει προτεραιότητα στην αποκάλυψη του Θεού· (3) οριοθετεί τη θεολογική μας σκέψη μέσα στα πλαίσια της ιστορίας της λύτρωσης.
+
+7. **Ποια η διαφορά «σχέσεων προέλευσης» και «αποστολών» κατά τον Matthew Barrett;**
+   > Οι **σχέσεις προέλευσης** (*ad intra*: αγέννητος Πατέρας, γεννητός Υιός, εκπορευόμενο Πνεύμα) είναι αιώνιες και **αναγκαίες** για το είναι του Θεού. Οι **αποστολές** (*ad extra*: σάρκωση Υιού, αποστολή Πνεύματος) είναι χρονικές και **ελεύθερες** πράξεις χάρης που *αποκαλύπτουν* (αλλά δεν καθορίζουν) τις αιώνιες σχέσεις.
+
+8. **Πώς εξηγεί ο Χρήστος Γιανναράς τη «ριζοσπαστική τομή» των Καππαδοκών (παράδειγμα χαρτοκόπτη);**
+   > Στην ελληνική φιλοσοφία η ουσία/έννοια προηγείται της ύπαρξης (όπως η ιδέα του χαρτοκόπτη προηγείται της κατασκευής του). Οι Καππαδόκες, ταυτίζοντας την υπόσταση με το πρόσωπο, έδειξαν ότι στον Θεό **το πρόσωπο προηγείται της ουσίας**: ο Θεός υπάρχει ελεύθερα επειδή είναι ο Πατέρας που αγαπά, γεννώντας τον Υιό και εκπορεύοντας το Πνεύμα.
+
+9. **Τι επιτελεί δογματικά η «αιώνια γέννηση» του Υιού και πώς συνδέεται με τις θείες ιδιότητες;**
+   > Διακρίνει (1) τον Υιό από τον Πατέρα, (2) τον Πατέρα από τον Υιό, και (3) τον Υιό από το Πνεύμα, ενώ διασφαλίζει την ομοουσιότητα («λάμψη από το φως», Εβρ 1:3, Ωριγένης). Οι ιδιότητες της αιωνιότητας και αμεταβλητότητας δείχνουν ότι η γέννηση είναι αιώνια, και η γέννηση δίνει τριαδικό «σχήμα» στις ιδιότητες.
+
+10. **Τι είναι το *Filioque* και γιατί διαφωνούν Δύση και Ανατολή;**
+    > *Filioque* («και εκ του Υιού») είναι η δυτική προσθήκη στο Σύμβολο Νίκαιας–Κωνσταντινούπολης ότι το Άγιο Πνεύμα εκπορεύεται από τον Πατέρα *και τον Υιό*. Η Δύση επικαλείται την ισότητα Πατέρα–Υιού και χωρία όπως το Γαλ 4:6 («Πνεύμα του Υιού»)· η Ανατολή το απορρίπτει για να προστατεύσει τη μοναρχία του Πατρός (Ιω 15:26), διακρίνοντας την αιώνια εκπόρευση από τη χρονική αποστολή.
+
+11. **Εξηγήστε τη διαφορά μονοσημίας (*univocity*), αμφισημίας (*equivocality*) και αναλογίας.**
+    > **Μονοσημία:** οι λέξεις σημαίνουν ακριβώς το ίδιο για Θεό και άνθρωπο (ειδωλολατρική εξίσωση). **Αμφισημία:** σημαίνουν εντελώς διαφορετικό πράγμα (αγνωστικισμός). **Αναλογία:** εκφράζουν αληθινή ομοιότητα μέσα σε ακόμη μεγαλύτερη διαφορά (Λατερανό 1215), επιτρέποντας αληθινή αλλά μη εξαντλητική γνώση του Θεού.
+
+12. **Με ποιον τρόπο είναι ταυτόχρονα αισιόδοξο και απαισιόδοξο το *analogia entis* και το *analogia fidei*;**
+    > Το *analogia entis* είναι **αισιόδοξο** γιατί θεωρεί ότι είμαστε πλασμένοι να γνωρίζουμε/μιλάμε για τον Θεό, αλλά **απαισιόδοξο** γιατί η διαφορά είναι τεράστια και λέμε πολύ λίγα (αποφατισμός). Το *analogia fidei* είναι **απαισιόδοξο** γιατί δεν αναγνωρίζει φυσική ικανότητα μέσα μας, αλλά **αισιόδοξο** γιατί ο Θεός μάς έδωσε αληθινό σημείο αναφοράς στον Χριστό.
+
+13. **Τι σημαίνει «Θεία Απλότητα» και πώς εξηγεί ο (Ψευδο-)Διονύσιος τα πολλά ονόματα του Θεού;**
+    > Θεία απλότητα σημαίνει ότι ο Θεός είναι ασύνθετος, *sui generis*, αυθύπαρκτος και δεν αποτελείται από μέρη. Ο Διονύσιος εξηγεί ότι αν και η θεότητα είναι «ανώνυμη» (πάνω από κάθε έννοια), είναι η μία Αιτία όλων, οπότε ονομάζεται «πολυώνυμα» από τα αιτιατά/σύμβολα της Γραφής χωρίς η πολλαπλότητα της γλώσσας μας να διαιρεί τη μία απλή θεία πρόνοια.
+
+14. **Γιατί, κατά τον Hermann Cremer, η κατανόηση της αγιότητας απαιτεί μελέτη της βιβλικής χρήσης και όχι της ετυμολογίας;**
+    > Η ετυμολογία της εβραϊκής ρίζας δεν φανερώνει το θεολογικό νόημα που της έδωσε ο Ισραήλ (μάλιστα το αρχαιότερο ίχνος αφορά παγανιστική λατρεία της Αστάρτης). Μόνο η βιβλική χρήση δείχνει ότι το *qadosh* είναι το αντίθετο του κοινού (*chol*), έχει αποκλειστικά θρησκευτική έννοια και μέσα στη διαθηκική ιστορία του Ισραήλ σημαίνει ενεργό αντίθεση του Θεού στην αμαρτία.
+
+15. **Συγκρίνετε συνοπτικά τον Bavinck, τον Berkhof και τον Barth για τη Σοφία του Θεού.**
+    > Ο **Berkhof** την ορίζει ως τη θεία νοημοσύνη που προσαρμόζει τα κατάλληλα μέσα στους καλύτερους σκοπούς. Ο **Bavinck** τη βλέπει ως πρακτική γνώση και «αρχιτεχνήτρια» (Παρ 8:30) — μία και αδιαίρετη σε δημιουργία (Θεός = Καλλιτέχνης) και λύτρωση. Ο **Barth** τη συνδέει με την **Υπομονή**, θέτει ως κριτήριό της την **αποκάλυψη** και τονίζει ότι η σοφία του Σταυρού (Α΄ Κορ 1) «αναποδογυρίζει» την ανθρώπινη σοφία σε μωρία.
+
+---
+
+## Μέρος 4: Θέματα Ανάπτυξης (8 Πιθανές Μεγάλες Ερωτήσεις & Οδηγός Δόμησης)
+
+> **Συμβουλή για το γράψιμο στον Kyle:** (1) Ξεκίνα δηλώνοντας καθαρά τη θέση/δομή σου. (2) Παρουσίασε **δίκαια** κάθε πλευρά πριν κρίνεις. (3) Στήριξε κάθε επιχείρημα σε **βιβλικά χωρία** και **συγκεκριμένους θεολόγους**. (4) Σύνδεσε το θέμα με το κεντρικό νήμα του μαθήματος («Ο Θεός είναι αγάπη», Τριάδα ↔ Ιδιότητες).
+
+### Θέμα 1: Συγκρίνετε τις προσεγγίσεις για τη Γενική Αποκάλυψη και τη Φυσική Θεολογία (Θωμάς Ακινάτης, Ιωάννης Καλβίνος/Erickson, Karl Barth).
+- **Δομή απάντησης:**
+  1. Ορισμός γενικής αποκάλυψης (3 μέσα: φύση, ιστορία, συνείδηση — Ψλ 19, Ρωμ 1) και φυσικής θεολογίας (4 επιχειρήματα).
+  2. **Ακινάτης:**
+     - Ναι και στα δύο (η λογική φτάνει στην Πρώτη Αιτία/Σχεδιαστή).
+     - Κριτικές (φιλοσοφικές: Hume/Kant/Darwin · θεολογικές: δεν φτάνει στον Τριαδικό Θεό).
+  3. **Barth:**
+     - Κατηγορηματικό «Όχι» — ιστορικό πλαίσιο (1914, Ναζισμός, Διακήρυξη Barmen 1934), αποκάλυψη μόνο εν Χριστώ ως πράξη χάρης, εναντιωματική ανάγνωση Ψλ 19:3.
+  4. **Καλβίνος (*Institutes* I.5–6) & Erickson:**
+     - Ναι στη γενική αποκάλυψη (*sensus divinitatis*, φύση + λογική + Γραφή), Όχι σε αυτόνομη φυσική θεολογία — η αμαρτία σκοτίζει τον νου, χρειάζονται τα «ματογυάλια» της Γραφής· η γενική αποκάλυψη αφήνει «αναπολόγητους» (Ρωμ 1:20).
+  5. Σύντομη προσωπική αξιολόγηση.
+
+### Θέμα 2: Εξηγήστε τον Κανόνα του Rahner, τη διάκριση Εγγενούς και Οικονομικής Τριάδας, και την κριτική του Matthew Barrett.
+- **Δομή απάντησης:**
+  1. Επιστημολογική αφετηρία: πώς γνωρίζουμε την Τριάδα (μέσω της οικονομίας/Χριστού — Spence, Warfield).
+  2. Πίνακας «σηματοδότησης»: τι διαφυλάσσει η Εγγενής (υπέρβαση, αυθυπαρξία) και τι η Οικονομική (πραγματική αποκάλυψη).
+  3. Κανόνας του Rahner + τα **3 θετικά του σημεία** (αποφεύγει αφαίρεση, προτεραιότητα στην αποκάλυψη, οριοθετεί τη σκέψη).
+  4. Κριτική **Barrett** (ασθενής vs ισχυρή εκδοχή): κίνδυνος συγχώνευσης (Moltmann, EFS), απώλεια αυθυπαρξίας (John Gill), πρόταση **Σχέσεων προέλευσης** (αναγκαίες, *ad intra*) vs **Αποστολών** (ελεύθερες, *ad extra*), βιβλικό παράδειγμα **Ιω 1:1–18**.
+
+### Θέμα 3: Πώς διαφυλάσσει η ορθόδοξη τριαδολογία ταυτόχρονα την ενότητα και τη διάκριση των προσώπων; (Αιρέσεις, Νίκαια/Βασίλειος, Αιώνια Γέννηση/Εκπόρευση, Αδιαίρετες Ενέργειες)
+- **Δομή απάντησης:**
+  1. Τα δύο άκρα: Μονταλισμός/Σαβελλιανισμός (μόνο ενότητα) vs Τριθεϊσμός (μόνο διάκριση) + Αρειανισμός.
+  2. Λεξιλόγιο ενότητας & διάκρισης: «ομοούσιος» (Νίκαια 325), «μία ουσία – τρεις υποστάσεις» (Μ. Βασίλειος, Γιανναράς), περιχώρηση.
+  3. Το σχήμα της αιώνιας ζωής: 3 ρήματα (γεννά/πνέει, γεννάται, εκπορεύεται), αιώνια γέννηση (Ωριγένης, Παρ 8:25, Εβρ 1:3, 3 διακρίσεις), εκπόρευση & *Filioque* (Ιω 15:26, Γαλ 4:4–6).
+  4. Αδιαίρετες ενέργειες (*opera ad extra sunt indivisa*) + ιδιοποίηση (*appropriations*): πώς όλος ο Θεός ενεργεί μαζί («από τον Πατέρα, διά του Υιού, εν Πνεύματι»).
+
+### Θέμα 4: Συγκρίνετε τους δύο δρόμους γνώσης των θείων ιδιοτήτων — *Analogia Entis* και *Analogia Fidei* — εξετάζοντας τα πλεονεκτήματα και τους κινδύνους του καθενός.
+- **Δομή απάντησης:**
+  1. Το πρόβλημα της θεολογικής γλώσσας: μονοσημία vs αμφισημία vs αναλογία (2 είδη αναλογίας: αναλογικότητας Μτ 7:11 & συμμετοχής/υγείας).
+  2. ***Analogia Entis* (Α΄ Ιω 4:7):**
+     - δόγμα δημιουργίας, συμμετοχή, 4η Σύνοδος Λατερανού 1215 (*maior dissimilitudo*), θεία απλότητα, αποφατισμός (Διονύσιος, Ακινάτης, Allen).
+     - Γιατί είναι και αισιόδοξο και απαισιόδοξο.
+  3. ***Analogia Fidei* (Α΄ Ιω 3:16):**
+     - ιστορική αποκάλυψη εν Χριστώ, «φωτιά» της αποκάλυψης, Barth (κριτική στο *analogia entis* ως «δόγμα Αντιχρίστου», Barmen).
+     - Γιατί είναι και απαισιόδοξο και αισιόδοξο.
+  4. Κριτική αξιολόγηση των δύο δρόμων (πώς προστατεύουν το μυστήριο του Θεού και πού κινδυνεύουν).
+
+### Θέμα 5: Βάλτε σε διάλογο τον Colin Gunton (*Act and Being*) και τον Michael Allen (*Sanctification*) σχετικά με τη θεία απλότητα, τη μεταφυσική και τη δογματική σειρά.
+- **Δομή απάντησης:**
+  1. Το κεντρικό ερώτημα: προτεραιότητα του «τι» (απλότητα/ενότητα) vs προτεραιότητα του «ποιος» (Τριάδα/αγάπη).
+  2. **Πού συμφωνούν:**
+     - πειθαρχία από τη Γραφή, ενότητα ύπαρξης και δράσης, Έξ 3:14 (δοσμένο και αρνητικό όνομα), Τριαδικός Θεός ως τελικός ορίζοντας.
+  3. **Πού διαφέρουν:**
+     - *Μεταφυσική:* Gunton («υβρίδιο δύο οργανισμών», ελληνική φιλοσοφία ως «τραγωδία», κριτική Διονυσίου) vs Allen (ανάκτηση κλασικής μεταφυσικής & Ακινάτη ως βιβλικής, *Shema*, *sui generis*).
+     - *Δογματική σειρά:* Gunton (Τριάδα πρώτα — κριτική Hodge/Westminster) vs Allen (ενότητα πρώτα — απάντηση στον Rahner, η ετερότητα καθιστά δυνατή την εγγύτητα, Ωσ 11:9).
+  4. Σύνθεση: σύνδεση με τη διαπίστωση του Kyle (Ωριγένης) ότι Τριάδα και ιδιότητες ενημερώνουν αμοιβαία η μία την άλλη.
+
+### Θέμα 6: Παρουσιάστε τη θεολογία των θείων τελειοτήτων του Karl Barth (*CD* II/1) και αξιολογήστε τη δύναμη και την κύρια κριτική της.
+- **Δομή απάντησης:**
+  1. Η αντιστροφή της παράδοσης: από την ελευθερία/απλότητα → στην **αγάπη/εγγύτητα** πρώτα («Εκείνος που αγαπάει ελεύθερα»).
+  2. Τα **6 διαλεκτικά ζεύγη** (Αγάπη: Χάρη–Αγιότητα, Έλεος–Δικαιοσύνη, Υπομονή–Σοφία · Ελευθερία: Ενότητα–Πανταχού Παρουσία, Αμεταβλητότητα–Παντοδυναμία, Αιωνιότητα–Δόξα).
+  3. Η Μπαρτιανή απλότητα («πολλές ιδιότητες = μία ιστορία του Θεού», *CD* II/1, 323) & η **Χάρη ως αιώνια/απόλυτη ιδιότητα**.
+  4. **Δύναμη:**
+     - βαθιά βιβλική, χριστοκεντρική, εμποδίζει τις ιδιότητες να γίνουν απρόσωπες αρχές ή να αντιπαρατίθενται (συγχώρεση + κρίση μαζί).
+  5. **Κριτική:**
+     - μήπως η ταύτιση του Θεού με το έργο της συμφιλίωσης/χάρης απειλεί την ελευθερία Του (καθιστώντας αναγκαία τη δημιουργία ή την έχθρα της αμαρτίας);
+
+### Θέμα 7: Αναλύστε την ιδιότητα της Αγιότητας ή της Δικαιοσύνης του Θεού μέσα από τα κείμενα και τις διαλέξεις του μαθήματος.
+- **Αν πέσει Αγιότητα:**
+  - Σύγκριση **Cremer** (ενεργός αντίθεση στην αμαρτία μέσα σε κρίση & χάρη· συνέχεια Π.Δ.–Κ.Δ. μέσω Αγίου Πνεύματος· βιβλική χρήση *qadosh* vs *chol* αντί ετυμολογίας), **Barth** (ζεύγος Χάρη–Αγιότητα) και **Allen** (μεταφυσική ασυγκρισιμότητα → εγγύτητα Ωσ 11:9 → ηθική αγιότητα Ησ 6, Λευ 11:44).
+- **Αν πέσει Δικαιοσύνη:**
+  - Τα 3 ερωτήματα του Kyle: (α) Επιστημολογία (*entis* vs *fidei*), (β) Μέτρο (αιώνιος νόμος / θέληση / ο ίδιος ο Θεός), (γ) Σχέση με αγάπη (αντίθεση / έκφραση / ταύτιση).
+  - Φιλοσοφικός ορισμός Αριστοτέλη (*suum cuique*, Bavinck *RD* 2:226) vs **Bavinck** (βιβλική χρήση: Θεός Κριτής, κριτήριο το θέλημά Του, διατηρεί και καθιστά νικηφόρα τη χάρη) vs **Barth** (Έλεος–Δικαιοσύνη στον Σταυρό, Ρωμ 3:26 «δίκαιον καὶ δικαιοῦντα»).
+
+### Θέμα 8: Αναλύστε τη Σοφία του Θεού (Παλαιά & Καινή Διαθήκη, Bavinck, Berkhof, Barth) και τη σχέση θείας και ανθρώπινης σοφίας. *(Υψηλή πιθανότητα — τελευταία διάλεξη 15 Δεκ. & ειδικότητα Kyle!)*
+- **Δομή απάντησης:**
+  1. Τα 3 βασικά ερωτήματα: πώς τη γνωρίζουμε, σχέση θείας–ανθρώπινης σοφίας, σοφία vs λογική/γνώση.
+  2. Βιβλική μαρτυρία: Παρ 8:22–31 («αρχιτεχνήτρια»), Ιώβ 28:23–28, Εκκλησιαστής → **Α΄ Κορ 1:23–24, 30** (ο Σταυρωμένος Χριστός = Σοφία Θεού), **Ρωμ 11:33**.
+  3. Θεολογικές προσεγγίσεις:
+     - **Berkhof:** νοημοσύνη στην προσαρμογή των κατάλληλων μέσων προς τους καλύτερους σκοπούς.
+     - **Bavinck:** πρακτική γνώση/διορατικότητα, μία και αδιαίρετη σε δημιουργία & λύτρωση (Θεός = υπέρτατος Καλλιτέχνης, κόσμος = έργο τέχνης προς τη δόξα Του).
+     - **Barth:** ζεύγος **Υπομονή–Σοφία** (ο Θεός ενεργεί σύμφωνα με τη φύση Του, όχι αυθαίρετα)· **κριτήριο η αποκάλυψη** (όχι παντογνωσία/αμεταβλητότητα/ανεξάρτητη λειτουργικότητα)· η θεία σοφία στον Σταυρό **ανατρέπει** την ανθρώπινη σοφία σε μωρία (Α΄ Κορ 1) και λαμβάνεται με πίστη, όχι ως φυσική γέφυρα.
+  4. Σύνδεση με την ενότητα των ιδιοτήτων (ο σοφός Θεός είναι ο άγιος, δίκαιος, υπομονετικός και αγαπών Τριαδικός Θεός).
+</script>
+<!--/content-->
+
+<script>
+// Apply saved theme as early as possible (before paint) to avoid a flash.
+(function(){
+  try {
+    const saved = localStorage.getItem('theology-exam-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script>/**
+ * marked v15.0.6 - a markdown parser
+ * Copyright (c) 2011-2025, Christopher Jeffrey. (MIT Licensed)
+ * https://github.com/markedjs/marked
+ */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).marked={})}(this,(function(e){"use strict";function t(){return{async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null}}function n(t){e.defaults=t}e.defaults={async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null};const s={exec:()=>null};function r(e,t=""){let n="string"==typeof e?e:e.source;const s={replace:(e,t)=>{let r="string"==typeof t?t:t.source;return r=r.replace(i.caret,"$1"),n=n.replace(e,r),s},getRegex:()=>new RegExp(n,t)};return s}const i={codeRemoveIndent:/^(?: {1,4}| {0,3}\t)/gm,outputLinkReplace:/\\([\[\]])/g,indentCodeCompensation:/^(\s+)(?:```)/,beginningSpace:/^\s+/,endingHash:/#$/,startingSpaceChar:/^ /,endingSpaceChar:/ $/,nonSpaceChar:/[^ ]/,newLineCharGlobal:/\n/g,tabCharGlobal:/\t/g,multipleSpaceGlobal:/\s+/g,blankLine:/^[ \t]*$/,doubleBlankLine:/\n[ \t]*\n[ \t]*$/,blockquoteStart:/^ {0,3}>/,blockquoteSetextReplace:/\n {0,3}((?:=+|-+) *)(?=\n|$)/g,blockquoteSetextReplace2:/^ {0,3}>[ \t]?/gm,listReplaceTabs:/^\t+/,listReplaceNesting:/^ {1,4}(?=( {4})*[^ ])/g,listIsTask:/^\[[ xX]\] /,listReplaceTask:/^\[[ xX]\] +/,anyLine:/\n.*\n/,hrefBrackets:/^<(.*)>$/,tableDelimiter:/[:|]/,tableAlignChars:/^\||\| *$/g,tableRowBlankLine:/\n[ \t]*$/,tableAlignRight:/^ *-+: *$/,tableAlignCenter:/^ *:-+: *$/,tableAlignLeft:/^ *:-+ *$/,startATag:/^<a /i,endATag:/^<\/a>/i,startPreScriptTag:/^<(pre|code|kbd|script)(\s|>)/i,endPreScriptTag:/^<\/(pre|code|kbd|script)(\s|>)/i,startAngleBracket:/^</,endAngleBracket:/>$/,pedanticHrefTitle:/^([^'"]*[^\s])\s+(['"])(.*)\2/,unicodeAlphaNumeric:/[\p{L}\p{N}]/u,escapeTest:/[&<>"']/,escapeReplace:/[&<>"']/g,escapeTestNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,escapeReplaceNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g,unescapeTest:/&(#(?:\d+)|(?:#x[0-9A-Fa-f]+)|(?:\w+));?/gi,caret:/(^|[^\[])\^/g,percentDecode:/%25/g,findPipe:/\|/g,splitPipe:/ \|/,slashPipe:/\\\|/g,carriageReturn:/\r\n|\r/g,spaceLine:/^ +$/gm,notSpaceStart:/^\S*/,endingNewline:/\n$/,listItemRegex:e=>new RegExp(`^( {0,3}${e})((?:[\t ][^\\n]*)?(?:\\n|$))`),nextBulletRegex:e=>new RegExp(`^ {0,${Math.min(3,e-1)}}(?:[*+-]|\\d{1,9}[.)])((?:[ \t][^\\n]*)?(?:\\n|$))`),hrRegex:e=>new RegExp(`^ {0,${Math.min(3,e-1)}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`),fencesBeginRegex:e=>new RegExp(`^ {0,${Math.min(3,e-1)}}(?:\`\`\`|~~~)`),headingBeginRegex:e=>new RegExp(`^ {0,${Math.min(3,e-1)}}#`),htmlBeginRegex:e=>new RegExp(`^ {0,${Math.min(3,e-1)}}<(?:[a-z].*>|!--)`,"i")},l=/^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/,o=/(?:[*+-]|\d{1,9}[.)])/,a=r(/^(?!bull |blockCode|fences|blockquote|heading|html)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html))+?)\n {0,3}(=+|-+) *(?:\n+|$)/).replace(/bull/g,o).replace(/blockCode/g,/(?: {4}| {0,3}\t)/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).getRegex(),c=/^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/,h=/(?!\s*\])(?:\\.|[^\[\]\\])+/,p=r(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label",h).replace("title",/(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex(),u=r(/^( {0,3}bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g,o).getRegex(),g="address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul",k=/<!--(?:-?>|[\s\S]*?(?:-->|$))/,d=r("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ \t]*)+\\n|$))","i").replace("comment",k).replace("tag",g).replace("attribute",/ +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex(),f=r(c).replace("hr",l).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("|table","").replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",g).getRegex(),x={blockquote:r(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph",f).getRegex(),code:/^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/,def:p,fences:/^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/,heading:/^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/,hr:l,html:d,lheading:a,list:u,newline:/^(?:[ \t]*(?:\n|$))+/,paragraph:f,table:s,text:/^[^\n]+/},b=r("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr",l).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("blockquote"," {0,3}>").replace("code","(?: {4}| {0,3}\t)[^\\n]").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",g).getRegex(),w={...x,table:b,paragraph:r(c).replace("hr",l).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("table",b).replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",g).getRegex()},m={...x,html:r("^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:\"[^\"]*\"|'[^']*'|\\s[^'\"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))").replace("comment",k).replace(/tag/g,"(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),def:/^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,heading:/^(#{1,6})(.*)(?:\n+|$)/,fences:s,lheading:/^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,paragraph:r(c).replace("hr",l).replace("heading"," *#{1,6} *[^\n]").replace("lheading",a).replace("|table","").replace("blockquote"," {0,3}>").replace("|fences","").replace("|list","").replace("|html","").replace("|tag","").getRegex()},y=/^( {2,}|\\)\n(?!\s*$)/,$=/[\p{P}\p{S}]/u,R=/[\s\p{P}\p{S}]/u,S=/[^\s\p{P}\p{S}]/u,T=r(/^((?![*_])punctSpace)/,"u").replace(/punctSpace/g,R).getRegex(),z=/(?!~)[\p{P}\p{S}]/u,A=/^(?:\*+(?:((?!\*)punct)|[^\s*]))|^_+(?:((?!_)punct)|([^\s_]))/,_=r(A,"u").replace(/punct/g,$).getRegex(),P=r(A,"u").replace(/punct/g,z).getRegex(),I="^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)",L=r(I,"gu").replace(/notPunctSpace/g,S).replace(/punctSpace/g,R).replace(/punct/g,$).getRegex(),B=r(I,"gu").replace(/notPunctSpace/g,/(?:[^\s\p{P}\p{S}]|~)/u).replace(/punctSpace/g,/(?!~)[\s\p{P}\p{S}]/u).replace(/punct/g,z).getRegex(),C=r("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)","gu").replace(/notPunctSpace/g,S).replace(/punctSpace/g,R).replace(/punct/g,$).getRegex(),E=r(/\\(punct)/,"gu").replace(/punct/g,$).getRegex(),q=r(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme",/[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email",/[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(),Z=r(k).replace("(?:--\x3e|$)","--\x3e").getRegex(),v=r("^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment",Z).replace("attribute",/\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(),D=/(?:\[(?:\\.|[^\[\]\\])*\]|\\.|`[^`]*`|[^\[\]\\`])*?/,M=r(/^!?\[(label)\]\(\s*(href)(?:\s+(title))?\s*\)/).replace("label",D).replace("href",/<(?:\\.|[^\n<>\\])+>|[^\s\x00-\x1f]*/).replace("title",/"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex(),O=r(/^!?\[(label)\]\[(ref)\]/).replace("label",D).replace("ref",h).getRegex(),Q=r(/^!?\[(ref)\](?:\[\])?/).replace("ref",h).getRegex(),j={_backpedal:s,anyPunctuation:E,autolink:q,blockSkip:/\[[^[\]]*?\]\((?:\\.|[^\\\(\)]|\((?:\\.|[^\\\(\)])*\))*\)|`[^`]*?`|<[^<>]*?>/g,br:y,code:/^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/,del:s,emStrongLDelim:_,emStrongRDelimAst:L,emStrongRDelimUnd:C,escape:/^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/,link:M,nolink:Q,punctuation:T,reflink:O,reflinkSearch:r("reflink|nolink(?!\\()","g").replace("reflink",O).replace("nolink",Q).getRegex(),tag:v,text:/^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/,url:s},N={...j,link:r(/^!?\[(label)\]\((.*?)\)/).replace("label",D).getRegex(),reflink:r(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label",D).getRegex()},G={...j,emStrongRDelimAst:B,emStrongLDelim:P,url:r(/^((?:ftp|https?):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/,"i").replace("email",/[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),_backpedal:/(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,del:/^(~~?)(?=[^\s~])((?:\\.|[^\\])*?(?:\\.|[^\s~\\]))\1(?=[^~]|$)/,text:/^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|https?:\/\/|ftp:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/},H={...G,br:r(y).replace("{2,}","*").getRegex(),text:r(G.text).replace("\\b_","\\b_| {2,}\\n").replace(/\{2,\}/g,"*").getRegex()},X={normal:x,gfm:w,pedantic:m},F={normal:j,gfm:G,breaks:H,pedantic:N},U={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},J=e=>U[e];function K(e,t){if(t){if(i.escapeTest.test(e))return e.replace(i.escapeReplace,J)}else if(i.escapeTestNoEncode.test(e))return e.replace(i.escapeReplaceNoEncode,J);return e}function V(e){try{e=encodeURI(e).replace(i.percentDecode,"%")}catch{return null}return e}function W(e,t){const n=e.replace(i.findPipe,((e,t,n)=>{let s=!1,r=t;for(;--r>=0&&"\\"===n[r];)s=!s;return s?"|":" |"})).split(i.splitPipe);let s=0;if(n[0].trim()||n.shift(),n.length>0&&!n.at(-1)?.trim()&&n.pop(),t)if(n.length>t)n.splice(t);else for(;n.length<t;)n.push("");for(;s<n.length;s++)n[s]=n[s].trim().replace(i.slashPipe,"|");return n}function Y(e,t,n){const s=e.length;if(0===s)return"";let r=0;for(;r<s;){if(e.charAt(s-r-1)!==t)break;r++}return e.slice(0,s-r)}function ee(e,t,n,s,r){const i=t.href,l=t.title||null,o=e[1].replace(r.other.outputLinkReplace,"$1");if("!"!==e[0].charAt(0)){s.state.inLink=!0;const e={type:"link",raw:n,href:i,title:l,text:o,tokens:s.inlineTokens(o)};return s.state.inLink=!1,e}return{type:"image",raw:n,href:i,title:l,text:o}}class te{options;rules;lexer;constructor(t){this.options=t||e.defaults}space(e){const t=this.rules.block.newline.exec(e);if(t&&t[0].length>0)return{type:"space",raw:t[0]}}code(e){const t=this.rules.block.code.exec(e);if(t){const e=t[0].replace(this.rules.other.codeRemoveIndent,"");return{type:"code",raw:t[0],codeBlockStyle:"indented",text:this.options.pedantic?e:Y(e,"\n")}}}fences(e){const t=this.rules.block.fences.exec(e);if(t){const e=t[0],n=function(e,t,n){const s=e.match(n.other.indentCodeCompensation);if(null===s)return t;const r=s[1];return t.split("\n").map((e=>{const t=e.match(n.other.beginningSpace);if(null===t)return e;const[s]=t;return s.length>=r.length?e.slice(r.length):e})).join("\n")}(e,t[3]||"",this.rules);return{type:"code",raw:e,lang:t[2]?t[2].trim().replace(this.rules.inline.anyPunctuation,"$1"):t[2],text:n}}}heading(e){const t=this.rules.block.heading.exec(e);if(t){let e=t[2].trim();if(this.rules.other.endingHash.test(e)){const t=Y(e,"#");this.options.pedantic?e=t.trim():t&&!this.rules.other.endingSpaceChar.test(t)||(e=t.trim())}return{type:"heading",raw:t[0],depth:t[1].length,text:e,tokens:this.lexer.inline(e)}}}hr(e){const t=this.rules.block.hr.exec(e);if(t)return{type:"hr",raw:Y(t[0],"\n")}}blockquote(e){const t=this.rules.block.blockquote.exec(e);if(t){let e=Y(t[0],"\n").split("\n"),n="",s="";const r=[];for(;e.length>0;){let t=!1;const i=[];let l;for(l=0;l<e.length;l++)if(this.rules.other.blockquoteStart.test(e[l]))i.push(e[l]),t=!0;else{if(t)break;i.push(e[l])}e=e.slice(l);const o=i.join("\n"),a=o.replace(this.rules.other.blockquoteSetextReplace,"\n    $1").replace(this.rules.other.blockquoteSetextReplace2,"");n=n?`${n}\n${o}`:o,s=s?`${s}\n${a}`:a;const c=this.lexer.state.top;if(this.lexer.state.top=!0,this.lexer.blockTokens(a,r,!0),this.lexer.state.top=c,0===e.length)break;const h=r.at(-1);if("code"===h?.type)break;if("blockquote"===h?.type){const t=h,i=t.raw+"\n"+e.join("\n"),l=this.blockquote(i);r[r.length-1]=l,n=n.substring(0,n.length-t.raw.length)+l.raw,s=s.substring(0,s.length-t.text.length)+l.text;break}if("list"!==h?.type);else{const t=h,i=t.raw+"\n"+e.join("\n"),l=this.list(i);r[r.length-1]=l,n=n.substring(0,n.length-h.raw.length)+l.raw,s=s.substring(0,s.length-t.raw.length)+l.raw,e=i.substring(r.at(-1).raw.length).split("\n")}}return{type:"blockquote",raw:n,tokens:r,text:s}}}list(e){let t=this.rules.block.list.exec(e);if(t){let n=t[1].trim();const s=n.length>1,r={type:"list",raw:"",ordered:s,start:s?+n.slice(0,-1):"",loose:!1,items:[]};n=s?`\\d{1,9}\\${n.slice(-1)}`:`\\${n}`,this.options.pedantic&&(n=s?n:"[*+-]");const i=this.rules.other.listItemRegex(n);let l=!1;for(;e;){let n=!1,s="",o="";if(!(t=i.exec(e)))break;if(this.rules.block.hr.test(e))break;s=t[0],e=e.substring(s.length);let a=t[2].split("\n",1)[0].replace(this.rules.other.listReplaceTabs,(e=>" ".repeat(3*e.length))),c=e.split("\n",1)[0],h=!a.trim(),p=0;if(this.options.pedantic?(p=2,o=a.trimStart()):h?p=t[1].length+1:(p=t[2].search(this.rules.other.nonSpaceChar),p=p>4?1:p,o=a.slice(p),p+=t[1].length),h&&this.rules.other.blankLine.test(c)&&(s+=c+"\n",e=e.substring(c.length+1),n=!0),!n){const t=this.rules.other.nextBulletRegex(p),n=this.rules.other.hrRegex(p),r=this.rules.other.fencesBeginRegex(p),i=this.rules.other.headingBeginRegex(p),l=this.rules.other.htmlBeginRegex(p);for(;e;){const u=e.split("\n",1)[0];let g;if(c=u,this.options.pedantic?(c=c.replace(this.rules.other.listReplaceNesting,"  "),g=c):g=c.replace(this.rules.other.tabCharGlobal,"    "),r.test(c))break;if(i.test(c))break;if(l.test(c))break;if(t.test(c))break;if(n.test(c))break;if(g.search(this.rules.other.nonSpaceChar)>=p||!c.trim())o+="\n"+g.slice(p);else{if(h)break;if(a.replace(this.rules.other.tabCharGlobal,"    ").search(this.rules.other.nonSpaceChar)>=4)break;if(r.test(a))break;if(i.test(a))break;if(n.test(a))break;o+="\n"+c}h||c.trim()||(h=!0),s+=u+"\n",e=e.substring(u.length+1),a=g.slice(p)}}r.loose||(l?r.loose=!0:this.rules.other.doubleBlankLine.test(s)&&(l=!0));let u,g=null;this.options.gfm&&(g=this.rules.other.listIsTask.exec(o),g&&(u="[ ] "!==g[0],o=o.replace(this.rules.other.listReplaceTask,""))),r.items.push({type:"list_item",raw:s,task:!!g,checked:u,loose:!1,text:o,tokens:[]}),r.raw+=s}const o=r.items.at(-1);if(!o)return;o.raw=o.raw.trimEnd(),o.text=o.text.trimEnd(),r.raw=r.raw.trimEnd();for(let e=0;e<r.items.length;e++)if(this.lexer.state.top=!1,r.items[e].tokens=this.lexer.blockTokens(r.items[e].text,[]),!r.loose){const t=r.items[e].tokens.filter((e=>"space"===e.type)),n=t.length>0&&t.some((e=>this.rules.other.anyLine.test(e.raw)));r.loose=n}if(r.loose)for(let e=0;e<r.items.length;e++)r.items[e].loose=!0;return r}}html(e){const t=this.rules.block.html.exec(e);if(t){return{type:"html",block:!0,raw:t[0],pre:"pre"===t[1]||"script"===t[1]||"style"===t[1],text:t[0]}}}def(e){const t=this.rules.block.def.exec(e);if(t){const e=t[1].toLowerCase().replace(this.rules.other.multipleSpaceGlobal," "),n=t[2]?t[2].replace(this.rules.other.hrefBrackets,"$1").replace(this.rules.inline.anyPunctuation,"$1"):"",s=t[3]?t[3].substring(1,t[3].length-1).replace(this.rules.inline.anyPunctuation,"$1"):t[3];return{type:"def",tag:e,raw:t[0],href:n,title:s}}}table(e){const t=this.rules.block.table.exec(e);if(!t)return;if(!this.rules.other.tableDelimiter.test(t[2]))return;const n=W(t[1]),s=t[2].replace(this.rules.other.tableAlignChars,"").split("|"),r=t[3]?.trim()?t[3].replace(this.rules.other.tableRowBlankLine,"").split("\n"):[],i={type:"table",raw:t[0],header:[],align:[],rows:[]};if(n.length===s.length){for(const e of s)this.rules.other.tableAlignRight.test(e)?i.align.push("right"):this.rules.other.tableAlignCenter.test(e)?i.align.push("center"):this.rules.other.tableAlignLeft.test(e)?i.align.push("left"):i.align.push(null);for(let e=0;e<n.length;e++)i.header.push({text:n[e],tokens:this.lexer.inline(n[e]),header:!0,align:i.align[e]});for(const e of r)i.rows.push(W(e,i.header.length).map(((e,t)=>({text:e,tokens:this.lexer.inline(e),header:!1,align:i.align[t]}))));return i}}lheading(e){const t=this.rules.block.lheading.exec(e);if(t)return{type:"heading",raw:t[0],depth:"="===t[2].charAt(0)?1:2,text:t[1],tokens:this.lexer.inline(t[1])}}paragraph(e){const t=this.rules.block.paragraph.exec(e);if(t){const e="\n"===t[1].charAt(t[1].length-1)?t[1].slice(0,-1):t[1];return{type:"paragraph",raw:t[0],text:e,tokens:this.lexer.inline(e)}}}text(e){const t=this.rules.block.text.exec(e);if(t)return{type:"text",raw:t[0],text:t[0],tokens:this.lexer.inline(t[0])}}escape(e){const t=this.rules.inline.escape.exec(e);if(t)return{type:"escape",raw:t[0],text:t[1]}}tag(e){const t=this.rules.inline.tag.exec(e);if(t)return!this.lexer.state.inLink&&this.rules.other.startATag.test(t[0])?this.lexer.state.inLink=!0:this.lexer.state.inLink&&this.rules.other.endATag.test(t[0])&&(this.lexer.state.inLink=!1),!this.lexer.state.inRawBlock&&this.rules.other.startPreScriptTag.test(t[0])?this.lexer.state.inRawBlock=!0:this.lexer.state.inRawBlock&&this.rules.other.endPreScriptTag.test(t[0])&&(this.lexer.state.inRawBlock=!1),{type:"html",raw:t[0],inLink:this.lexer.state.inLink,inRawBlock:this.lexer.state.inRawBlock,block:!1,text:t[0]}}link(e){const t=this.rules.inline.link.exec(e);if(t){const e=t[2].trim();if(!this.options.pedantic&&this.rules.other.startAngleBracket.test(e)){if(!this.rules.other.endAngleBracket.test(e))return;const t=Y(e.slice(0,-1),"\\");if((e.length-t.length)%2==0)return}else{const e=function(e,t){if(-1===e.indexOf(t[1]))return-1;let n=0;for(let s=0;s<e.length;s++)if("\\"===e[s])s++;else if(e[s]===t[0])n++;else if(e[s]===t[1]&&(n--,n<0))return s;return-1}(t[2],"()");if(e>-1){const n=(0===t[0].indexOf("!")?5:4)+t[1].length+e;t[2]=t[2].substring(0,e),t[0]=t[0].substring(0,n).trim(),t[3]=""}}let n=t[2],s="";if(this.options.pedantic){const e=this.rules.other.pedanticHrefTitle.exec(n);e&&(n=e[1],s=e[3])}else s=t[3]?t[3].slice(1,-1):"";return n=n.trim(),this.rules.other.startAngleBracket.test(n)&&(n=this.options.pedantic&&!this.rules.other.endAngleBracket.test(e)?n.slice(1):n.slice(1,-1)),ee(t,{href:n?n.replace(this.rules.inline.anyPunctuation,"$1"):n,title:s?s.replace(this.rules.inline.anyPunctuation,"$1"):s},t[0],this.lexer,this.rules)}}reflink(e,t){let n;if((n=this.rules.inline.reflink.exec(e))||(n=this.rules.inline.nolink.exec(e))){const e=t[(n[2]||n[1]).replace(this.rules.other.multipleSpaceGlobal," ").toLowerCase()];if(!e){const e=n[0].charAt(0);return{type:"text",raw:e,text:e}}return ee(n,e,n[0],this.lexer,this.rules)}}emStrong(e,t,n=""){let s=this.rules.inline.emStrongLDelim.exec(e);if(!s)return;if(s[3]&&n.match(this.rules.other.unicodeAlphaNumeric))return;if(!(s[1]||s[2]||"")||!n||this.rules.inline.punctuation.exec(n)){const n=[...s[0]].length-1;let r,i,l=n,o=0;const a="*"===s[0][0]?this.rules.inline.emStrongRDelimAst:this.rules.inline.emStrongRDelimUnd;for(a.lastIndex=0,t=t.slice(-1*e.length+n);null!=(s=a.exec(t));){if(r=s[1]||s[2]||s[3]||s[4]||s[5]||s[6],!r)continue;if(i=[...r].length,s[3]||s[4]){l+=i;continue}if((s[5]||s[6])&&n%3&&!((n+i)%3)){o+=i;continue}if(l-=i,l>0)continue;i=Math.min(i,i+l+o);const t=[...s[0]][0].length,a=e.slice(0,n+s.index+t+i);if(Math.min(n,i)%2){const e=a.slice(1,-1);return{type:"em",raw:a,text:e,tokens:this.lexer.inlineTokens(e)}}const c=a.slice(2,-2);return{type:"strong",raw:a,text:c,tokens:this.lexer.inlineTokens(c)}}}}codespan(e){const t=this.rules.inline.code.exec(e);if(t){let e=t[2].replace(this.rules.other.newLineCharGlobal," ");const n=this.rules.other.nonSpaceChar.test(e),s=this.rules.other.startingSpaceChar.test(e)&&this.rules.other.endingSpaceChar.test(e);return n&&s&&(e=e.substring(1,e.length-1)),{type:"codespan",raw:t[0],text:e}}}br(e){const t=this.rules.inline.br.exec(e);if(t)return{type:"br",raw:t[0]}}del(e){const t=this.rules.inline.del.exec(e);if(t)return{type:"del",raw:t[0],text:t[2],tokens:this.lexer.inlineTokens(t[2])}}autolink(e){const t=this.rules.inline.autolink.exec(e);if(t){let e,n;return"@"===t[2]?(e=t[1],n="mailto:"+e):(e=t[1],n=e),{type:"link",raw:t[0],text:e,href:n,tokens:[{type:"text",raw:e,text:e}]}}}url(e){let t;if(t=this.rules.inline.url.exec(e)){let e,n;if("@"===t[2])e=t[0],n="mailto:"+e;else{let s;do{s=t[0],t[0]=this.rules.inline._backpedal.exec(t[0])?.[0]??""}while(s!==t[0]);e=t[0],n="www."===t[1]?"http://"+t[0]:t[0]}return{type:"link",raw:t[0],text:e,href:n,tokens:[{type:"text",raw:e,text:e}]}}}inlineText(e){const t=this.rules.inline.text.exec(e);if(t){const e=this.lexer.state.inRawBlock;return{type:"text",raw:t[0],text:t[0],escaped:e}}}}class ne{tokens;options;state;tokenizer;inlineQueue;constructor(t){this.tokens=[],this.tokens.links=Object.create(null),this.options=t||e.defaults,this.options.tokenizer=this.options.tokenizer||new te,this.tokenizer=this.options.tokenizer,this.tokenizer.options=this.options,this.tokenizer.lexer=this,this.inlineQueue=[],this.state={inLink:!1,inRawBlock:!1,top:!0};const n={other:i,block:X.normal,inline:F.normal};this.options.pedantic?(n.block=X.pedantic,n.inline=F.pedantic):this.options.gfm&&(n.block=X.gfm,this.options.breaks?n.inline=F.breaks:n.inline=F.gfm),this.tokenizer.rules=n}static get rules(){return{block:X,inline:F}}static lex(e,t){return new ne(t).lex(e)}static lexInline(e,t){return new ne(t).inlineTokens(e)}lex(e){e=e.replace(i.carriageReturn,"\n"),this.blockTokens(e,this.tokens);for(let e=0;e<this.inlineQueue.length;e++){const t=this.inlineQueue[e];this.inlineTokens(t.src,t.tokens)}return this.inlineQueue=[],this.tokens}blockTokens(e,t=[],n=!1){for(this.options.pedantic&&(e=e.replace(i.tabCharGlobal,"    ").replace(i.spaceLine,""));e;){let s;if(this.options.extensions?.block?.some((n=>!!(s=n.call({lexer:this},e,t))&&(e=e.substring(s.raw.length),t.push(s),!0))))continue;if(s=this.tokenizer.space(e)){e=e.substring(s.raw.length);const n=t.at(-1);1===s.raw.length&&void 0!==n?n.raw+="\n":t.push(s);continue}if(s=this.tokenizer.code(e)){e=e.substring(s.raw.length);const n=t.at(-1);"paragraph"===n?.type||"text"===n?.type?(n.raw+="\n"+s.raw,n.text+="\n"+s.text,this.inlineQueue.at(-1).src=n.text):t.push(s);continue}if(s=this.tokenizer.fences(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.heading(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.hr(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.blockquote(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.list(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.html(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.def(e)){e=e.substring(s.raw.length);const n=t.at(-1);"paragraph"===n?.type||"text"===n?.type?(n.raw+="\n"+s.raw,n.text+="\n"+s.raw,this.inlineQueue.at(-1).src=n.text):this.tokens.links[s.tag]||(this.tokens.links[s.tag]={href:s.href,title:s.title});continue}if(s=this.tokenizer.table(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.lheading(e)){e=e.substring(s.raw.length),t.push(s);continue}let r=e;if(this.options.extensions?.startBlock){let t=1/0;const n=e.slice(1);let s;this.options.extensions.startBlock.forEach((e=>{s=e.call({lexer:this},n),"number"==typeof s&&s>=0&&(t=Math.min(t,s))})),t<1/0&&t>=0&&(r=e.substring(0,t+1))}if(this.state.top&&(s=this.tokenizer.paragraph(r))){const i=t.at(-1);n&&"paragraph"===i?.type?(i.raw+="\n"+s.raw,i.text+="\n"+s.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=i.text):t.push(s),n=r.length!==e.length,e=e.substring(s.raw.length)}else if(s=this.tokenizer.text(e)){e=e.substring(s.raw.length);const n=t.at(-1);"text"===n?.type?(n.raw+="\n"+s.raw,n.text+="\n"+s.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=n.text):t.push(s)}else if(e){const t="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(t);break}throw new Error(t)}}return this.state.top=!0,t}inline(e,t=[]){return this.inlineQueue.push({src:e,tokens:t}),t}inlineTokens(e,t=[]){let n=e,s=null;if(this.tokens.links){const e=Object.keys(this.tokens.links);if(e.length>0)for(;null!=(s=this.tokenizer.rules.inline.reflinkSearch.exec(n));)e.includes(s[0].slice(s[0].lastIndexOf("[")+1,-1))&&(n=n.slice(0,s.index)+"["+"a".repeat(s[0].length-2)+"]"+n.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex))}for(;null!=(s=this.tokenizer.rules.inline.blockSkip.exec(n));)n=n.slice(0,s.index)+"["+"a".repeat(s[0].length-2)+"]"+n.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);for(;null!=(s=this.tokenizer.rules.inline.anyPunctuation.exec(n));)n=n.slice(0,s.index)+"++"+n.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);let r=!1,i="";for(;e;){let s;if(r||(i=""),r=!1,this.options.extensions?.inline?.some((n=>!!(s=n.call({lexer:this},e,t))&&(e=e.substring(s.raw.length),t.push(s),!0))))continue;if(s=this.tokenizer.escape(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.tag(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.link(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.reflink(e,this.tokens.links)){e=e.substring(s.raw.length);const n=t.at(-1);"text"===s.type&&"text"===n?.type?(n.raw+=s.raw,n.text+=s.text):t.push(s);continue}if(s=this.tokenizer.emStrong(e,n,i)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.codespan(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.br(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.del(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.autolink(e)){e=e.substring(s.raw.length),t.push(s);continue}if(!this.state.inLink&&(s=this.tokenizer.url(e))){e=e.substring(s.raw.length),t.push(s);continue}let l=e;if(this.options.extensions?.startInline){let t=1/0;const n=e.slice(1);let s;this.options.extensions.startInline.forEach((e=>{s=e.call({lexer:this},n),"number"==typeof s&&s>=0&&(t=Math.min(t,s))})),t<1/0&&t>=0&&(l=e.substring(0,t+1))}if(s=this.tokenizer.inlineText(l)){e=e.substring(s.raw.length),"_"!==s.raw.slice(-1)&&(i=s.raw.slice(-1)),r=!0;const n=t.at(-1);"text"===n?.type?(n.raw+=s.raw,n.text+=s.text):t.push(s)}else if(e){const t="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(t);break}throw new Error(t)}}return t}}class se{options;parser;constructor(t){this.options=t||e.defaults}space(e){return""}code({text:e,lang:t,escaped:n}){const s=(t||"").match(i.notSpaceStart)?.[0],r=e.replace(i.endingNewline,"")+"\n";return s?'<pre><code class="language-'+K(s)+'">'+(n?r:K(r,!0))+"</code></pre>\n":"<pre><code>"+(n?r:K(r,!0))+"</code></pre>\n"}blockquote({tokens:e}){return`<blockquote>\n${this.parser.parse(e)}</blockquote>\n`}html({text:e}){return e}heading({tokens:e,depth:t}){return`<h${t}>${this.parser.parseInline(e)}</h${t}>\n`}hr(e){return"<hr>\n"}list(e){const t=e.ordered,n=e.start;let s="";for(let t=0;t<e.items.length;t++){const n=e.items[t];s+=this.listitem(n)}const r=t?"ol":"ul";return"<"+r+(t&&1!==n?' start="'+n+'"':"")+">\n"+s+"</"+r+">\n"}listitem(e){let t="";if(e.task){const n=this.checkbox({checked:!!e.checked});e.loose?"paragraph"===e.tokens[0]?.type?(e.tokens[0].text=n+" "+e.tokens[0].text,e.tokens[0].tokens&&e.tokens[0].tokens.length>0&&"text"===e.tokens[0].tokens[0].type&&(e.tokens[0].tokens[0].text=n+" "+K(e.tokens[0].tokens[0].text),e.tokens[0].tokens[0].escaped=!0)):e.tokens.unshift({type:"text",raw:n+" ",text:n+" ",escaped:!0}):t+=n+" "}return t+=this.parser.parse(e.tokens,!!e.loose),`<li>${t}</li>\n`}checkbox({checked:e}){return"<input "+(e?'checked="" ':"")+'disabled="" type="checkbox">'}paragraph({tokens:e}){return`<p>${this.parser.parseInline(e)}</p>\n`}table(e){let t="",n="";for(let t=0;t<e.header.length;t++)n+=this.tablecell(e.header[t]);t+=this.tablerow({text:n});let s="";for(let t=0;t<e.rows.length;t++){const r=e.rows[t];n="";for(let e=0;e<r.length;e++)n+=this.tablecell(r[e]);s+=this.tablerow({text:n})}return s&&(s=`<tbody>${s}</tbody>`),"<table>\n<thead>\n"+t+"</thead>\n"+s+"</table>\n"}tablerow({text:e}){return`<tr>\n${e}</tr>\n`}tablecell(e){const t=this.parser.parseInline(e.tokens),n=e.header?"th":"td";return(e.align?`<${n} align="${e.align}">`:`<${n}>`)+t+`</${n}>\n`}strong({tokens:e}){return`<strong>${this.parser.parseInline(e)}</strong>`}em({tokens:e}){return`<em>${this.parser.parseInline(e)}</em>`}codespan({text:e}){return`<code>${K(e,!0)}</code>`}br(e){return"<br>"}del({tokens:e}){return`<del>${this.parser.parseInline(e)}</del>`}link({href:e,title:t,tokens:n}){const s=this.parser.parseInline(n),r=V(e);if(null===r)return s;let i='<a href="'+(e=r)+'"';return t&&(i+=' title="'+K(t)+'"'),i+=">"+s+"</a>",i}image({href:e,title:t,text:n}){const s=V(e);if(null===s)return K(n);let r=`<img src="${e=s}" alt="${n}"`;return t&&(r+=` title="${K(t)}"`),r+=">",r}text(e){return"tokens"in e&&e.tokens?this.parser.parseInline(e.tokens):"escaped"in e&&e.escaped?e.text:K(e.text)}}class re{strong({text:e}){return e}em({text:e}){return e}codespan({text:e}){return e}del({text:e}){return e}html({text:e}){return e}text({text:e}){return e}link({text:e}){return""+e}image({text:e}){return""+e}br(){return""}}class ie{options;renderer;textRenderer;constructor(t){this.options=t||e.defaults,this.options.renderer=this.options.renderer||new se,this.renderer=this.options.renderer,this.renderer.options=this.options,this.renderer.parser=this,this.textRenderer=new re}static parse(e,t){return new ie(t).parse(e)}static parseInline(e,t){return new ie(t).parseInline(e)}parse(e,t=!0){let n="";for(let s=0;s<e.length;s++){const r=e[s];if(this.options.extensions?.renderers?.[r.type]){const e=r,t=this.options.extensions.renderers[e.type].call({parser:this},e);if(!1!==t||!["space","hr","heading","code","table","blockquote","list","html","paragraph","text"].includes(e.type)){n+=t||"";continue}}const i=r;switch(i.type){case"space":n+=this.renderer.space(i);continue;case"hr":n+=this.renderer.hr(i);continue;case"heading":n+=this.renderer.heading(i);continue;case"code":n+=this.renderer.code(i);continue;case"table":n+=this.renderer.table(i);continue;case"blockquote":n+=this.renderer.blockquote(i);continue;case"list":n+=this.renderer.list(i);continue;case"html":n+=this.renderer.html(i);continue;case"paragraph":n+=this.renderer.paragraph(i);continue;case"text":{let r=i,l=this.renderer.text(r);for(;s+1<e.length&&"text"===e[s+1].type;)r=e[++s],l+="\n"+this.renderer.text(r);n+=t?this.renderer.paragraph({type:"paragraph",raw:l,text:l,tokens:[{type:"text",raw:l,text:l,escaped:!0}]}):l;continue}default:{const e='Token with "'+i.type+'" type was not found.';if(this.options.silent)return console.error(e),"";throw new Error(e)}}}return n}parseInline(e,t=this.renderer){let n="";for(let s=0;s<e.length;s++){const r=e[s];if(this.options.extensions?.renderers?.[r.type]){const e=this.options.extensions.renderers[r.type].call({parser:this},r);if(!1!==e||!["escape","html","link","image","strong","em","codespan","br","del","text"].includes(r.type)){n+=e||"";continue}}const i=r;switch(i.type){case"escape":case"text":n+=t.text(i);break;case"html":n+=t.html(i);break;case"link":n+=t.link(i);break;case"image":n+=t.image(i);break;case"strong":n+=t.strong(i);break;case"em":n+=t.em(i);break;case"codespan":n+=t.codespan(i);break;case"br":n+=t.br(i);break;case"del":n+=t.del(i);break;default:{const e='Token with "'+i.type+'" type was not found.';if(this.options.silent)return console.error(e),"";throw new Error(e)}}}return n}}class le{options;block;constructor(t){this.options=t||e.defaults}static passThroughHooks=new Set(["preprocess","postprocess","processAllTokens"]);preprocess(e){return e}postprocess(e){return e}processAllTokens(e){return e}provideLexer(){return this.block?ne.lex:ne.lexInline}provideParser(){return this.block?ie.parse:ie.parseInline}}class oe{defaults={async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null};options=this.setOptions;parse=this.parseMarkdown(!0);parseInline=this.parseMarkdown(!1);Parser=ie;Renderer=se;TextRenderer=re;Lexer=ne;Tokenizer=te;Hooks=le;constructor(...e){this.use(...e)}walkTokens(e,t){let n=[];for(const s of e)switch(n=n.concat(t.call(this,s)),s.type){case"table":{const e=s;for(const s of e.header)n=n.concat(this.walkTokens(s.tokens,t));for(const s of e.rows)for(const e of s)n=n.concat(this.walkTokens(e.tokens,t));break}case"list":{const e=s;n=n.concat(this.walkTokens(e.items,t));break}default:{const e=s;this.defaults.extensions?.childTokens?.[e.type]?this.defaults.extensions.childTokens[e.type].forEach((s=>{const r=e[s].flat(1/0);n=n.concat(this.walkTokens(r,t))})):e.tokens&&(n=n.concat(this.walkTokens(e.tokens,t)))}}return n}use(...e){const t=this.defaults.extensions||{renderers:{},childTokens:{}};return e.forEach((e=>{const n={...e};if(n.async=this.defaults.async||n.async||!1,e.extensions&&(e.extensions.forEach((e=>{if(!e.name)throw new Error("extension name required");if("renderer"in e){const n=t.renderers[e.name];t.renderers[e.name]=n?function(...t){let s=e.renderer.apply(this,t);return!1===s&&(s=n.apply(this,t)),s}:e.renderer}if("tokenizer"in e){if(!e.level||"block"!==e.level&&"inline"!==e.level)throw new Error("extension level must be 'block' or 'inline'");const n=t[e.level];n?n.unshift(e.tokenizer):t[e.level]=[e.tokenizer],e.start&&("block"===e.level?t.startBlock?t.startBlock.push(e.start):t.startBlock=[e.start]:"inline"===e.level&&(t.startInline?t.startInline.push(e.start):t.startInline=[e.start]))}"childTokens"in e&&e.childTokens&&(t.childTokens[e.name]=e.childTokens)})),n.extensions=t),e.renderer){const t=this.defaults.renderer||new se(this.defaults);for(const n in e.renderer){if(!(n in t))throw new Error(`renderer '${n}' does not exist`);if(["options","parser"].includes(n))continue;const s=n,r=e.renderer[s],i=t[s];t[s]=(...e)=>{let n=r.apply(t,e);return!1===n&&(n=i.apply(t,e)),n||""}}n.renderer=t}if(e.tokenizer){const t=this.defaults.tokenizer||new te(this.defaults);for(const n in e.tokenizer){if(!(n in t))throw new Error(`tokenizer '${n}' does not exist`);if(["options","rules","lexer"].includes(n))continue;const s=n,r=e.tokenizer[s],i=t[s];t[s]=(...e)=>{let n=r.apply(t,e);return!1===n&&(n=i.apply(t,e)),n}}n.tokenizer=t}if(e.hooks){const t=this.defaults.hooks||new le;for(const n in e.hooks){if(!(n in t))throw new Error(`hook '${n}' does not exist`);if(["options","block"].includes(n))continue;const s=n,r=e.hooks[s],i=t[s];le.passThroughHooks.has(n)?t[s]=e=>{if(this.defaults.async)return Promise.resolve(r.call(t,e)).then((e=>i.call(t,e)));const n=r.call(t,e);return i.call(t,n)}:t[s]=(...e)=>{let n=r.apply(t,e);return!1===n&&(n=i.apply(t,e)),n}}n.hooks=t}if(e.walkTokens){const t=this.defaults.walkTokens,s=e.walkTokens;n.walkTokens=function(e){let n=[];return n.push(s.call(this,e)),t&&(n=n.concat(t.call(this,e))),n}}this.defaults={...this.defaults,...n}})),this}setOptions(e){return this.defaults={...this.defaults,...e},this}lexer(e,t){return ne.lex(e,t??this.defaults)}parser(e,t){return ie.parse(e,t??this.defaults)}parseMarkdown(e){return(t,n)=>{const s={...n},r={...this.defaults,...s},i=this.onError(!!r.silent,!!r.async);if(!0===this.defaults.async&&!1===s.async)return i(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));if(null==t)return i(new Error("marked(): input parameter is undefined or null"));if("string"!=typeof t)return i(new Error("marked(): input parameter is of type "+Object.prototype.toString.call(t)+", string expected"));r.hooks&&(r.hooks.options=r,r.hooks.block=e);const l=r.hooks?r.hooks.provideLexer():e?ne.lex:ne.lexInline,o=r.hooks?r.hooks.provideParser():e?ie.parse:ie.parseInline;if(r.async)return Promise.resolve(r.hooks?r.hooks.preprocess(t):t).then((e=>l(e,r))).then((e=>r.hooks?r.hooks.processAllTokens(e):e)).then((e=>r.walkTokens?Promise.all(this.walkTokens(e,r.walkTokens)).then((()=>e)):e)).then((e=>o(e,r))).then((e=>r.hooks?r.hooks.postprocess(e):e)).catch(i);try{r.hooks&&(t=r.hooks.preprocess(t));let e=l(t,r);r.hooks&&(e=r.hooks.processAllTokens(e)),r.walkTokens&&this.walkTokens(e,r.walkTokens);let n=o(e,r);return r.hooks&&(n=r.hooks.postprocess(n)),n}catch(e){return i(e)}}}onError(e,t){return n=>{if(n.message+="\nPlease report this to https://github.com/markedjs/marked.",e){const e="<p>An error occurred:</p><pre>"+K(n.message+"",!0)+"</pre>";return t?Promise.resolve(e):e}if(t)return Promise.reject(n);throw n}}}const ae=new oe;function ce(e,t){return ae.parse(e,t)}ce.options=ce.setOptions=function(e){return ae.setOptions(e),ce.defaults=ae.defaults,n(ce.defaults),ce},ce.getDefaults=t,ce.defaults=e.defaults,ce.use=function(...e){return ae.use(...e),ce.defaults=ae.defaults,n(ce.defaults),ce},ce.walkTokens=function(e,t){return ae.walkTokens(e,t)},ce.parseInline=ae.parseInline,ce.Parser=ie,ce.parser=ie.parse,ce.Renderer=se,ce.TextRenderer=re,ce.Lexer=ne,ce.lexer=ne.lex,ce.Tokenizer=te,ce.Hooks=le,ce.parse=ce;const he=ce.options,pe=ce.setOptions,ue=ce.use,ge=ce.walkTokens,ke=ce.parseInline,de=ce,fe=ie.parse,xe=ne.lex;e.Hooks=le,e.Lexer=ne,e.Marked=oe,e.Parser=ie,e.Renderer=se,e.TextRenderer=re,e.Tokenizer=te,e.getDefaults=t,e.lexer=xe,e.marked=ce,e.options=he,e.parse=de,e.parseInline=ke,e.parser=fe,e.setOptions=pe,e.use=ue,e.walkTokens=ge}));
+</script>
+
+<script>
+(function(){
+  const items = Array.from(document.querySelectorAll('script[type="text/markdown"]')).map(s => ({
+    id: s.dataset.id,
+    md: s.textContent
+  }));
+  const navItems = Array.from(document.querySelectorAll('.nav-item'));
+  const article = document.getElementById('article');
+  const pagination = document.getElementById('pagination');
+  // Mobile bar + sheet
+  const barPrev = document.getElementById('bar-prev');
+  const barNext = document.getElementById('bar-next');
+  const barSection = document.getElementById('bar-section');
+  const barTheme = document.getElementById('bar-theme');
+  const barSectionTitle = barSection.querySelector('.section-title');
+  const barSectionSubtitle = barSection.querySelector('.section-subtitle');
+  const sheet = document.getElementById('sheet');
+  const sheetBackdrop = document.getElementById('sheet-backdrop');
+  const sheetItems = document.getElementById('sheet-items');
+
+  // Chevron icons for the bar.
+  const chevronLeft  = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+  const chevronRight = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+  barPrev.innerHTML = chevronLeft;
+  barNext.innerHTML = chevronRight;
+
+  // Build a map for fast lookup.
+  const docMap = new Map(items.map(d => [d.id, d.md]));
+  const navTitleMap = new Map(navItems.map(n => [n.dataset.id, {
+    title: n.querySelector('.nav-title').textContent,
+    subtitle: n.querySelector('.nav-subtitle').textContent
+  }]));
+
+  // Configure marked.
+  marked.setOptions({ gfm: true, breaks: false });
+
+  function renderId(id) {
+    if (!docMap.has(id)) id = items[0].id;
+    const md = docMap.get(id);
+    article.innerHTML = marked.parse(md);
+    if (window.enhanceArticle) enhanceArticle(article);
+    // Active state.
+    navItems.forEach(n => n.classList.toggle('active', n.dataset.id === id));
+    Array.from(sheetItems.children).forEach(el => el.classList.toggle('active', el.dataset.id === id));
+    // Desktop pagination (hidden on mobile by CSS but still rendered).
+    const idx = items.findIndex(d => d.id === id);
+    const prev = idx > 0 ? items[idx - 1] : null;
+    const next = idx < items.length - 1 ? items[idx + 1] : null;
+    pagination.innerHTML = '' +
+      (prev
+        ? '<a href="#' + prev.id + '"><span class="label">← Προηγούμενο</span><span class="title">' + navTitleMap.get(prev.id).title + ' · ' + navTitleMap.get(prev.id).subtitle + '</span></a>'
+        : '<a class="placeholder"></a>') +
+      (next
+        ? '<a class="next" href="#' + next.id + '"><span class="label">Επόμενο →</span><span class="title">' + navTitleMap.get(next.id).title + ' · ' + navTitleMap.get(next.id).subtitle + '</span></a>'
+        : '<a class="placeholder"></a>');
+    // Mobile bar: current section title + prev/next state.
+    const meta = navTitleMap.get(id);
+    barSectionTitle.textContent = meta.title;
+    barSectionSubtitle.textContent = meta.subtitle;
+    barPrev.disabled = !prev;
+    barNext.disabled = !next;
+    barPrev.dataset.target = prev ? prev.id : '';
+    barNext.dataset.target = next ? next.id : '';
+    // Scroll to top, close sheet.
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    closeSheet();
+  }
+
+  // Build sheet items once.
+  sheetItems.innerHTML = items.map(d => {
+    const meta = navTitleMap.get(d.id);
+    return '<a class="sheet-item" data-id="' + d.id + '" href="#' + d.id + '">' +
+      '<span class="sheet-title">' + meta.title + '</span>' +
+      '<span class="sheet-subtitle">' + meta.subtitle + '</span>' +
+      '</a>';
+  }).join('');
+
+  function openSheet() {
+    sheet.classList.add('open');
+    sheetBackdrop.classList.add('open');
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    sheetBackdrop.classList.remove('open');
+  }
+  barSection.addEventListener('click', openSheet);
+  sheetBackdrop.addEventListener('click', closeSheet);
+
+  // Mobile bar prev/next: just navigate (hashchange triggers renderId).
+  barPrev.addEventListener('click', () => {
+    if (barPrev.dataset.target) location.hash = barPrev.dataset.target;
+  });
+  barNext.addEventListener('click', () => {
+    if (barNext.dataset.target) location.hash = barNext.dataset.target;
+  });
+
+  function onHashChange() {
+    const id = location.hash.replace(/^#/, '') || items[0].id;
+    renderId(id);
+  }
+  window.addEventListener('hashchange', onHashChange);
+  onHashChange();
+
+  // Search filter.
+  const searchInput = document.getElementById('search-input');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    navItems.forEach(n => {
+      n.classList.remove('search-hit', 'search-miss');
+      if (!q) return;
+      const id = n.dataset.id;
+      const md = (docMap.get(id) || '').toLowerCase();
+      const title = navTitleMap.get(id).title.toLowerCase();
+      const subtitle = navTitleMap.get(id).subtitle.toLowerCase();
+      const match = title.includes(q) || subtitle.includes(q) || md.includes(q);
+      n.classList.add(match ? 'search-hit' : 'search-miss');
+    });
+  });
+
+  // Keyboard nav: arrow left/right between days.
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const id = location.hash.replace(/^#/, '') || items[0].id;
+    const idx = items.findIndex(d => d.id === id);
+    if (e.key === 'ArrowLeft' && idx > 0) {
+      location.hash = items[idx - 1].id;
+    } else if (e.key === 'ArrowRight' && idx < items.length - 1) {
+      location.hash = items[idx + 1].id;
+    } else if (e.key === '/' || e.key === 's') {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  // Theme toggle: cycle auto -> light -> dark -> auto.
+  // Lucide icons (https://lucide.dev), embedded so the page works offline.
+  const themeIcons = {
+    auto:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>',
+    light: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+    dark:  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  };
+  const themeToggle = document.getElementById('theme-toggle');
+  function currentTheme() {
+    const t = document.documentElement.getAttribute('data-theme');
+    return t === 'light' || t === 'dark' ? t : 'auto';
+  }
+  function applyTheme(t) {
+    if (t === 'auto') {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.removeItem('theology-exam-theme'); } catch (e) {}
+    } else {
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('theology-exam-theme', t); } catch (e) {}
+    }
+    updateThemeLabel();
+  }
+  function updateThemeLabel() {
+    const t = currentTheme();
+    const titles = {
+      auto:  'Theme: auto (follows OS). Click for light.',
+      light: 'Theme: light. Click for dark.',
+      dark:  'Theme: dark. Click for auto.',
+    };
+    for (const btn of [themeToggle, barTheme]) {
+      btn.innerHTML = themeIcons[t];
+      btn.title = titles[t];
+    }
+  }
+  function cycleTheme() {
+    const order = ['auto', 'light', 'dark'];
+    const next = order[(order.indexOf(currentTheme()) + 1) % order.length];
+    applyTheme(next);
+  }
+  themeToggle.addEventListener('click', cycleTheme);
+  barTheme.addEventListener('click', cycleTheme);
+  updateThemeLabel();
+})();
+</script>
+</body>
+</html>

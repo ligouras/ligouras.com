@@ -9,7 +9,7 @@ Personal site and CV for [ligouras.com](https://ligouras.com), built with Astro 
 - **Build-time GitHub activity:** `src/lib/github-contributions.ts` fetches the 365-day contribution heatmap (without listing repos)
 - **CV PDF generation:** `scripts/generate-cv.mjs` prints `/cv/` to `dist/ligouras-cv.pdf` via headless Chrome/Chromium
 - **Unlisted static subpaths:** `hashimoto/`, `job/`, `grbc/`, `theology/` (redirect), and `CNAME` are copied into `dist/` by `scripts/copy-static.mjs`
-- **Greek Bible College (`/grbc/`):** hub page `src/pages/grbc/index.astro`, driven by `src/data/grbc.ts` (works, semesters, first-year certificate progress); shared styles/fonts for the hub and papers in `grbc/assets/` and `grbc/fonts/`. The theology paper `grbc/theology/index.html` (and its PDF) is generated locally from the paper's Typst sources with `npm run theology` (needs `typst`; set `THEO_SRC` to override the source path) and committed, since CI has no access to the source
+- **Greek Bible College (`/grbc/`):** hub page `src/pages/grbc/index.astro`, driven by `src/data/grbc.ts` (works, semesters, first-year certificate progress); shared styles/fonts for the hub and papers in `grbc/assets/` and `grbc/fonts/`. The theology paper `grbc/theology/index.html` (and its PDF) is generated locally from the paper's Typst sources with `npm run theology` (needs `typst`; set `THEO_SRC` to override the source path) and committed, since CI has no access to the source. The ΘΕΟΛ 201 final-exam study guide `grbc/theology-exam/index.html` (unlinked) is built the same way from the Markdown notes with `npm run theology-exam` (set `EXAM_SRC` to override the source path)
 
 ## Local development
 
