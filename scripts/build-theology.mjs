@@ -226,7 +226,10 @@ const page = `<!DOCTYPE html>
       <span>${esc(meta.date)}</span>
       <span>${minutes} λεπτά ανάγνωσης</span>
     </p>
-    ${pdfLink}
+    <p class="actions">
+      ${pdfLink}
+      <a class="pdf" href="poster/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>Αφίσα</a>
+    </p>
   </header>
 
   <nav class="toc" id="toc" aria-label="Περιεχόμενα">

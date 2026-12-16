@@ -21,6 +21,7 @@ export interface Work {
   summary: string;
   date: string;
   readingTime?: string;
+  poster?: string;        // one-page visual summary
 }
 
 /** What to show; set to false to hide a section. */
@@ -38,6 +39,7 @@ export const works: Work[] = [
       "Ανάλυση της ιδιότητας του θείου ελέους: πώς συνυπάρχει με τη δικαιοσύνη του Θεού και πώς σχετίζεται με τη χάρη, μέσα από την Έξ 34:6–7 και την Καινή Διαθήκη.",
     date: "Δεκέμβριος 2026",
     readingTime: "19 λεπτά ανάγνωσης",
+    poster: "/grbc/theology/poster/",
   },
 ];
 

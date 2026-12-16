@@ -1,0 +1,232 @@
+---
+// Unlisted one-page visual summary of the ΘΕΟΛ 201 paper (/grbc/theology/poster/); noindex.
+// Hand-written from the paper; page numbers checked against grbc/theology/index.html.
+// Styles: /grbc/assets/paper.css (Poster section).
+const thesis = [
+  {
+    n: "1", tone: "j",
+    claim: "Το έλεος δεν ακυρώνει τη δικαιοσύνη, και η δικαιοσύνη δεν εμποδίζει το έλεος.",
+    where: "Εξετάζεται στα II.Α.1 (Έξ 34:6–7) και II.Β.2 (Ρωμ 3:23–26).",
+    verdict: "Στηρίζεται", partial: false,
+  },
+  {
+    n: "2", tone: "m",
+    claim: "Το έλεος και η χάρη είναι συγγενείς εκφράσεις της ίδιας αγάπης.",
+    where: "Εφ 2:4: «διὰ τὴν πολλὴν ἀγάπην». Θεολογικό συμπέρασμα, όχι ρητή δήλωση του κειμένου (III.Β).",
+    verdict: "Υιοθετείται", partial: false,
+  },
+  {
+    n: "3", tone: "small",
+    claim: "Η χάρη βλέπει τον άνθρωπο ως ένοχο, το έλεος ως ανήμπορο.",
+    where: "Ερμηνευτική πρόταση της εργασίας. Ναι στο Τιτ 3:5–7· όχι στα Εφ 2:4–5 και Εβρ 4:16.",
+    verdict: "Μερική στήριξη", partial: true,
+  },
+];
+
+const path = [
+  { label: "II.Α · Παλαιά Διαθήκη", title: "Το όνομα που αποκαλύπτεται", text: "Έξ 34:6–7 και οι λέξεις <i>ḥesed</i>, <i>raḥamim</i>, <i>ḥen</i>." },
+  { label: "II.Β · Καινή Διαθήκη", title: "Το έλεος στον σταυρό", text: "Εφ 2:4–5, Τιτ 3:5–7, Εβρ 4:16 και Ρωμ 3:23–26." },
+  { label: "III.Α · Φύση", title: "Ανάγκη και ελευθερία", text: "Στρέφεται στην ανάγκη, πηγάζει από ελεύθερη θέληση, ανήκει αιώνια στον Θεό." },
+  { label: "III.Β · Σχέση", title: "Έλεος και χάρη", text: "Μία πηγή, δύο τρόποι να συναντά η αγάπη τον άνθρωπο." },
+  { label: "IV · Επίλογος", title: "Συμπεράσματα και όρια", text: "Λεξικά αντί για πρωτότυπο· μία μόνο ορθόδοξη φωνή.", end: true },
+];
+
+const words = [
+  {
+    word: "ḥesed",
+    heb: "\u05D7\u05B6\u05E1\u05B6\u05D3",
+    text: "«Καλοσύνη» που, προς τον ενδεή, γίνεται έλεος. Πιστότητα μέσα στη διαθήκη.",
+    refs: "Ο΄: συνήθως ἔλεος, ενίοτε δικαιοσύνη · BDB 338–39, Bultmann 479",
+  },
+  {
+    word: "raḥamim",
+    heb: "\u05E8\u05B7\u05D7\u05B2\u05DE\u05B4\u05D9\u05DD",
+    text: "Από το <i>reḥem</i>, «μήτρα»: η στοργή γονέων και αδελφών. «Αγάπη» μάλλον παρά «οίκτος».",
+    refs: "Έξ 34:6 <i>raḥum</i> → οἰκτίρμων · BDB 933, Bultmann 480",
+  },
+  {
+    word: "ḥen",
+    heb: "\u05D7\u05B5\u05DF",
+    text: "«Εύνοια, χάρη»: «βρίσκω χάρη στα μάτια» κάποιου. Το <i>ḥannun</i> λέγεται μόνο για τον Θεό.",
+    refs: "Έξ 34:6 <i>ḥannun</i> → ἐλεήμων · BDB 336–37",
+  },
+];
+
+const scholars = [
+  { name: "Grudem", distinction: "ναι", source: "αγαθότητα" },
+  { name: "Erickson", distinction: "ναι, η βάση της εργασίας", source: "αγάπη" },
+  { name: "Tozer", distinction: "άλλο κριτήριο (δυστυχία, χρέος)", source: "αγαθότητα" },
+  { name: "Packer", distinction: "όχι, το έλεος μέσα στη χάρη", source: "αγάπη" },
+  { name: "Barth", distinction: "όχι, η χάρη η ίδια είναι έλεος", source: "τελειότητες της αγάπης" },
+];
+---
+
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Το Έλεος του Θεού · Αφίσα · Σπύρος Λιγούρας</title>
+    <meta name="description" content="Το Έλεος του Θεού σε μία σελίδα: η θέση, η πορεία, οι λέξεις και οι μελετητές." />
+    <meta name="author" content="Σπύρος Λιγούρας" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/grbc/fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/grbc/assets/paper.css" />
+    <script is:inline>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body class="poster-page">
+    <header class="bar">
+      <button class="btn" id="theme-btn" aria-label="Φωτεινό ή σκοτεινό θέμα">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
+      </button>
+    </header>
+
+    <main class="poster">
+      <header class="cover">
+        <a class="crumb" href="/grbc/theology/">Ολόκληρη η εργασία</a>
+        <p class="kicker">ΘΕΟΛ 201 · Εισαγωγή στη Θεολογία Ι · Γραπτή εργασία</p>
+        <h1>Το Έλεος του Θεού</h1>
+        <p class="lede">Δύο ερωτήματα: πώς συνυπάρχουν το έλεος και η δικαιοσύνη του Θεού, και πώς σχετίζεται το έλεος με τη χάρη.</p>
+      </header>
+
+      <section class="card" aria-label="Το εδάφιο-κλειδί">
+        <p class="label">Το εδάφιο-κλειδί · Έξ 34:6–7 (Ο΄)</p>
+        <p class="verse">
+          <span class="m">«κύριος ὁ θεὸς οἰκτίρμων καὶ ἐλεήμων μακρόθυμος καὶ πολυέλεος καὶ ἀληθινὸς … ἀφαιρῶν ἀνομίας καὶ ἀδικίας καὶ ἁμαρτίας</span>{" "}
+          <span class="j">καὶ οὐ καθαριεῖ τὸν ἔνοχον»</span>
+        </p>
+        <p class="keys">
+          <span class="m"><span>έλεος: συγχωρεί</span></span>
+          <span class="j"><span>δικαιοσύνη: δεν αθωώνει τον ένοχο</span></span>
+        </p>
+      </section>
+
+      <section aria-labelledby="thesis-h">
+        <h2 id="thesis-h">Η θέση σε τρία σκέλη</h2>
+        <div class="cols three">
+          {thesis.map((t) => (
+            <div class="card thesis">
+              <p class={`n ${t.tone}`} aria-hidden="true">{t.n}</p>
+              <p class="claim">{t.claim}</p>
+              <p class="small">{t.where}</p>
+              <p class={t.partial ? "pill partial" : "pill"}>{t.partial ? "◐" : "●"} {t.verdict}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="path-h">
+        <h2 id="path-h">Η πορεία της εργασίας</h2>
+        <ol class="path">
+          {path.map((s) => (
+            <li class={s.end ? "card ink" : "card"}>
+              <p class="label">{s.label}</p>
+              <h3>{s.title}</h3>
+              <p set:html={s.text} />
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="cols two-up pair-cards" aria-label="Έλεος και δικαιοσύνη· έλεος και χάρη">
+        <div class="card">
+          <h2>Έλεος <span class="mute">και</span> <span class="j">δικαιοσύνη</span></h2>
+          <div class="cite">
+            <p class="label">Έξ 34:7</p>
+            <p>Συγχωρεί, αλλά <span class="j">«οὐ καθαριεῖ τὸν ἔνοχον»</span>. Το κείμενο τα λέει μαζί, χωρίς να εξηγεί πώς.</p>
+          </div>
+          <p class="arrow" aria-hidden="true">↓</p>
+          <div class="cite">
+            <p class="label">Ρωμ 3:25–26</p>
+            <p>Η <i>ἀνοχή</i> θυμίζει τη μακροθυμία· ο σταυρός δείχνει τον Θεό <span class="j">«δίκαιον καὶ δικαιοῦντα»</span>.</p>
+          </div>
+          <div class="voices">
+            <p><b>Barth:</b> καμία δικαιοσύνη του Θεού που να μην είναι έλεος, κανένα έλεος που να μην είναι δικαιοσύνη (CD II/1, 380).</p>
+            <p><b>Letham:</b> το έλεος γεννά την εξιλέωση, όχι το αντίστροφο (551).</p>
+            <p><b>Packer:</b> ο σταυρός φανέρωσε τη δικαιοσύνη ως βάση του δικαιωτικού ελέους (209).</p>
+            <p><b>Γιανναράς:</b> απορρίπτει μια δικαιοσύνη που δεσμεύει τον Θεό ως εξωτερικός κανόνας (127, 170).</p>
+          </div>
+          <p class="take">Η δικαιοσύνη δεν είναι όριο απέναντι στο έλεος· στον Barth είναι η ίδια έλεος του Θεού.</p>
+        </div>
+
+        <div class="card">
+          <h2>Μία αγάπη, δύο εκφράσεις</h2>
+          <div class="love">
+            <h3>Αγάπη</h3>
+            <p class="small">«διὰ τὴν πολλὴν ἀγάπην» (Εφ 2:4) · «ὁ θεὸς ἀγάπη ἐστίν» (Α΄ Ιω 4:8)</p>
+          </div>
+          <p class="fork" aria-hidden="true"><span>↙</span><span>↘</span></p>
+          <div class="two">
+            <div class="card mercy-card">
+              <h3>Έλεος</h3>
+              <p>Βλέπει τον άνθρωπο ως <b>ανήμπορο</b>: δυστυχία, ανάγκη.</p>
+              <p class="small">Grudem 200 · Erickson 322</p>
+            </div>
+            <div class="card ink">
+              <h3>Χάρη</h3>
+              <p>Βλέπει τον άνθρωπο ως <b>ένοχο</b>: αναξιότητα, τιμωρία.</p>
+              <p class="small">Grudem 200 · Erickson 322</p>
+            </div>
+          </div>
+          <div class="voices"><p>Η διάκριση είναι ερμηνευτικό εργαλείο, όχι απόλυτη. Ο Tozer γράφει ότι στον Θεό έλεος και χάρη είναι ένα, και φαίνονται δύο μόνο όταν φτάνουν σε εμάς (100).</p></div>
+          <p class="take">Η ίδια αγάπη συναντά τον άνθρωπο και στην ενοχή και στην αδυναμία του.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="words-h">
+        <h2 id="words-h">Τρεις εβραϊκές λέξεις</h2>
+        <div class="cols three">
+          {words.map((w) => (
+            <div class="card">
+              <p class="lemma">
+                <span class="heb" lang="he" dir="rtl">{w.heb}</span>
+                <span class="word">{w.word}</span>
+              </p>
+              <p set:html={w.text} />
+              <p class="small" set:html={w.refs} />
+            </div>
+          ))}
+        </div>
+        <p class="after">Οι λέξεις δεν χωρίζονται αυστηρά: στην Έξ 34:6 οι Ο΄ αποδίδουν τη λέξη της χάρης (<bdi class="heb" lang="he">{"\u05D7\u05B7\u05E0\u05BC\u05D5\u05BC\u05DF"}</bdi>, <i>ḥannun</i>) με λέξη του ελέους.</p>
+      </section>
+
+      <section aria-labelledby="scholars-h">
+        <h2 id="scholars-h">Οι μελετητές</h2>
+        <div class="scholars">
+          {scholars.map((s) => (
+            <div class="card">
+              <h3>{s.name}</h3>
+              <dl>
+                <dt>Διάκριση</dt><dd>{s.distinction}</dd>
+                <dt>Πηγή</dt><dd>{s.source}</dd>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="card ink verdict" aria-label="Συμπέρασμα">
+        <p class="label">Συμπέρασμα · Εβρ 4:16</p>
+        <blockquote>«ἵνα λάβωμεν ἔλεος καὶ χάριν εὕρωμεν εἰς εὔκαιρον βοήθειαν»</blockquote>
+        <p class="claim">Το έλεος και η χάρη διακρίνονται, χωρίς να απομακρύνονται το ένα από το άλλο: είναι εκφράσεις της αγάπης του ίδιου Θεού.</p>
+      </section>
+    </main>
+
+    <script is:inline>
+      document.getElementById("theme-btn").addEventListener("click", function () {
+        var root = document.documentElement;
+        var cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var next = cur === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theo-theme", next); } catch (e) {}
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+          m.content = next === "dark" ? "#171513" : "#f8f5ef";
+          m.removeAttribute("media");
+        });
+      });
+    </script>
+  </body>
+</html>

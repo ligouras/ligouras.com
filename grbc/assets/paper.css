@@ -1,6 +1,10 @@
 /* /theology/: mobile-first reading page for a long Greek text with notes.
    Noto Serif (SIL Open Font License 1.1), self-hosted; subsets load per unicode-range. */
 
+/* Hebrew lemmas on the poster only; loads only where Hebrew script appears */
+@font-face { font-family: "Noto Serif Hebrew"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(../fonts/noto-serif-hebrew-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: "Noto Serif"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url(../fonts/noto-serif-greek-ext-wght-normal.woff2) format("woff2-variations");
   unicode-range: U+1F00-1FFF; }
@@ -37,6 +41,9 @@
   --rule: #e5ddd0;
   --accent: #962d36;
   --accent-soft: rgba(150, 45, 54, 0.08);
+  --mercy: #2c5282;                       /* poster: mercy beside the rubric red of justice */
+  --mercy-bg: #2c5282; --on-mercy: #fffdf8;
+  --ink: #24201b; --on-ink: #f8f5ef;     /* poster: emphasised cards */
   --mark: rgba(150, 45, 54, 0.12);
   --select: rgba(150, 45, 54, 0.16);
   --shadow: 0 -8px 32px rgba(36, 32, 27, 0.12);
@@ -56,6 +63,9 @@
   --rule: #332e28;
   --accent: #e4928b;
   --accent-soft: rgba(228, 146, 139, 0.1);
+  --mercy: #93b4dc;
+  --mercy-bg: #22344f; --on-mercy: #e6dfd3;
+  --ink: #36302a; --on-ink: #ede6da;
   --mark: rgba(228, 146, 139, 0.16);
   --select: rgba(228, 146, 139, 0.24);
   --shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
@@ -70,6 +80,9 @@
     --rule: #332e28;
     --accent: #e4928b;
     --accent-soft: rgba(228, 146, 139, 0.1);
+    --mercy: #93b4dc;
+    --mercy-bg: #22344f; --on-mercy: #e6dfd3;
+    --ink: #36302a; --on-ink: #ede6da;
     --mark: rgba(228, 146, 139, 0.16);
     --select: rgba(228, 146, 139, 0.24);
     --shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
@@ -491,11 +504,131 @@ sup { line-height: 0; }
 .work-link { color: var(--accent); font: 600 0.78rem/1.4 var(--sans); text-decoration: none; white-space: nowrap; }
 .work-link:hover { text-decoration: underline; }
 .hub .foot p + p { margin-top: 0.5rem; }
+.entry-extra {
+  position: relative; z-index: 1;   /* above the card-wide link */
+  display: inline-block; margin-top: 0.6rem;
+  color: var(--accent); font: 600 0.78rem/1.4 var(--sans); text-decoration: none;
+}
+.entry-extra:hover { text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; }
+.actions .pdf { margin-top: 0; }
+
+/* ---------- Poster (/grbc/theology/poster/): the paper on one page ---------- */
+.poster-page .bar { justify-content: flex-end; }
+.poster { padding-bottom: 4rem; }
+.poster > * { max-width: 72rem; margin-inline: auto; }
+.poster .cover { max-width: 72rem; padding-bottom: 1.5rem; border-bottom: 0; }
+.poster .lede { max-width: 40rem; margin-top: 1rem; color: var(--text); font-size: 1.1rem; }
+.poster section { margin-top: 2.5rem; }
+.poster .cover + section { margin-top: 0.5rem; }
+.poster h2 { margin: 0 0 1rem; font-weight: 600; font-size: 1.45rem; line-height: 1.25; text-wrap: balance; }
+.poster h3 { margin: 0; font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+.poster p { margin: 0; }
+.label {
+  margin: 0; color: var(--muted);
+  font: 600 0.68rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.small { color: var(--muted); font: 0.8rem/1.5 var(--sans); }
+.m { color: var(--mercy); }
+.j { color: var(--accent); }
+.mute { color: var(--muted); }
+.card {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  padding: 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px;
+}
+.ink { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.ink .label, .ink .small { color: color-mix(in srgb, var(--on-ink) 72%, var(--ink)); }
+.cols { display: grid; gap: 1rem; }
+.arrow { color: var(--muted); font-family: var(--sans); text-align: center; line-height: 1; }
+
+/* The key verse */
+.verse { font-size: 1.3rem; line-height: 1.55; }
+.keys { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: 0.82rem/1.4 var(--sans); }
+.keys span::before {
+  content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem;
+  border-radius: 50%; vertical-align: -0.05em; background: currentColor;
+}
+.keys span > span { color: var(--text); }
+.keys span > span::before { display: none; }
+
+/* The thesis */
+.thesis .n { font: 700 2rem/1 var(--serif); }
+.thesis .claim { font-weight: 600; line-height: 1.45; }
+.pill {
+  align-self: flex-start; margin-top: auto; padding: 0.3rem 0.8rem; border-radius: 999px;
+  background: var(--text); color: var(--bg); border: 1.5px solid var(--text);
+  font: 600 0.75rem/1.2 var(--sans);
+}
+.pill.partial { background: none; color: var(--text); }
+
+/* How the paper unfolds: down on a phone, across on a wide screen */
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+.path li { position: relative; gap: 0.4rem; }
+.path li + li::before {
+  content: "›"; position: absolute; left: 50%; top: -1.35rem; transform: translateX(-50%) rotate(90deg);
+  color: var(--muted); font: 1.4rem/1 var(--sans);
+}
+.path .label { color: var(--mercy); }
+.path .ink .label { color: color-mix(in srgb, var(--on-ink) 72%, var(--ink)); }
+.path p:last-child { font-size: 0.9rem; line-height: 1.5; }
+
+/* Mercy and justice; one love, two expressions */
+.pair-cards .card { gap: 1rem; }
+.cite { padding: 0.9rem 1rem; border: 1px solid var(--rule); border-radius: 10px; }
+.cite p:last-child { margin-top: 0.25rem; line-height: 1.55; }
+.voices p { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; }
+.voices b { font-weight: 600; }
+.take { margin-top: auto; padding: 0.9rem 1rem; background: var(--bg); border-radius: 10px; font-weight: 600; line-height: 1.5; }
+.love { padding: 0.9rem; border: 2px solid var(--text); border-radius: 10px; text-align: center; }
+.love h3 { font-size: 1.3rem; }
+.fork { display: flex; justify-content: space-around; color: var(--muted); font: 1.3rem/1 var(--sans); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.two .card { padding: 1rem; gap: 0.5rem; }
+.two h3 { font-size: 1.2rem; }
+.two p { font-size: 0.9rem; line-height: 1.5; }
+.mercy-card { background: var(--mercy-bg); color: var(--on-mercy); border-color: var(--mercy-bg); }
+.mercy-card .small { color: color-mix(in srgb, var(--on-mercy) 80%, var(--mercy-bg)); }
+
+/* Hebrew words */
+.lemma { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--rule); }
+.heb { font-family: "Noto Serif Hebrew", var(--serif); font-style: normal; font-weight: 500; }
+.lemma .heb { font-size: 3.2rem; line-height: 1.25; color: var(--text); }
+.word { font: italic 600 1.45rem/1.2 var(--serif); color: var(--mercy); }
+.after { margin-top: 1rem !important; color: var(--muted); line-height: 1.55; }
+
+/* Scholars */
+.scholars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.scholars .card { padding: 1rem; gap: 0.5rem; }
+.scholars dl { margin: 0; font: 0.82rem/1.45 var(--sans); }
+.scholars dt { margin-top: 0.4rem; color: var(--muted); font-weight: 600; }
+.scholars dd { margin: 0; }
+
+/* Conclusion */
+.verdict { padding: 1.75rem 1.5rem; border-radius: 14px; gap: 1rem; }
+.verdict blockquote { margin: 0; padding: 0; border: 0; color: inherit; font-size: 1.1rem; font-style: normal; opacity: 0.85; }
+.verdict .claim { font-weight: 600; font-size: 1.35rem; line-height: 1.45; text-wrap: balance; }
+
+@media (min-width: 40rem) {
+  .poster .cover h1 { font-size: 3rem; }
+  .card { padding: 1.5rem; }
+  .verse { font-size: 1.5rem; }
+}
+@media (min-width: 52rem) {
+  .cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .path { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem; }
+  .path li + li::before { left: -1.25rem; top: 50%; transform: translateY(-50%); }
+  .scholars { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .verdict { padding: 2.5rem; }
+  .verdict .claim { font-size: 1.7rem; }
+}
 
 /* ---------- Print ---------- */
 @media print {
   :root { --size: 11pt; --bg: #fff; --text: #000; --muted: #444; --accent: #000; --rule: #bbb; }
-  .bar, .toc, .pdf, .sheet, .pop, .scrim, .skip { display: none !important; }
+  .bar, .toc, .pdf, .sheet, .pop, .scrim, .skip, .crumb { display: none !important; }
   main { padding: 0; }
   a { text-decoration: none; }
   h2, h3, h4 { break-after: avoid; }
