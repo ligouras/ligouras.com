@@ -2,6 +2,7 @@
 // Unlisted Greek Bible College hub (/grbc/). Not linked from the site; noindex.
 // Content lives in src/data/grbc.ts. Styles are shared with the papers: /grbc/assets/paper.css.
 import { certificate, semesters, show, works } from "../../data/grbc";
+import { paperCss } from "../../lib/grbc-assets";
 
 type Status = "done" | "progress" | "todo";
 
@@ -42,7 +43,7 @@ const courseTitle = new Map(semesters.flatMap((s) => s.courses.map((c) => [c.cod
     <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href="/grbc/fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/grbc/assets/paper.css" />
+    <link rel="stylesheet" href={paperCss} />
     <script is:inline>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   </head>
   <body class="hub">

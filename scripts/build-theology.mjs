@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
 
 const SRC = resolve(process.env.THEO_SRC ?? "/Users/ligouras/Desktop/GRBC/ARME101/theo1");
 const OUT_DIR = resolve(process.cwd(), "grbc/theology");
@@ -165,6 +166,13 @@ if (existsSync(join(SRC, "paper.pdf"))) {
   pdfLink = `<a class="pdf" href="${PDF_NAME}" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>PDF</a>`;
 }
 
+// Versioned asset URLs: the ?v= stamp changes with the file, so a cached old stylesheet or
+// script is never used with a newer page.
+const stamp = (file) =>
+  createHash("sha256").update(readFileSync(resolve(process.cwd(), file))).digest("hex").slice(0, 8);
+const cssHref = `../assets/paper.css?v=${stamp("grbc/assets/paper.css")}`;
+const jsHref = `../assets/paper.js?v=${stamp("grbc/assets/paper.js")}`;
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const description = `${meta.title}: ανάλυση της ιδιότητας του θείου ελέους (${meta.course}).`;
 
@@ -181,9 +189,9 @@ const page = `<!DOCTYPE html>
   <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="../fonts/noto-serif-greek-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/paper.css">
+  <link rel="stylesheet" href="${cssHref}">
   <script>try{var t=localStorage.getItem("theo-theme");if(t)document.documentElement.dataset.theme=t;var s=localStorage.getItem("theo-size");if(s)document.documentElement.style.setProperty("--size",s+"px");if(localStorage.getItem("theo-sidebar")==="closed")document.documentElement.classList.add("sidebar-closed")}catch(e){}</script>
-  <script src="../assets/paper.js" defer></script>
+  <script src="${jsHref}" defer></script>
 </head>
 <body class="paper">
 <a class="skip" href="#text">Μετάβαση στο κείμενο</a>
