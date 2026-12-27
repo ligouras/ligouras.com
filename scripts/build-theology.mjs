@@ -40,6 +40,8 @@ const meta = {
 const sections = [...paper.matchAll(/^#include "(sections\/[^"]+\.typ)"/gm)].map((m) => m[1]);
 // Text replacements paper.typ applies to the bibliography (e.g. TDNT «10 vols.»)
 const bibShows = [...paper.matchAll(/^#show "([^"]+)": "([^"]+)"/gm)].map((m) => [m[1], m[2]]);
+// The citation language rule (e.g. US English, for Chicago's «ed.», «trans.»), taken as paper.typ has it
+const citeRule = paper.match(/^#show cite: (set text\([^)\n]*\))/m)?.[1] ?? 'set text(lang: "en")';
 if (!meta.title || sections.length === 0) {
   console.error("Could not read title/sections from paper.typ");
   process.exit(1);
@@ -53,12 +55,16 @@ const wrapper = `
 #set text(lang: "el")
 #set heading(numbering: outline-numbering)
 #show " & ": " and "
-#show cite: set text(lang: "en")
+#show cite: ${citeRule}
 #show footnote.entry: it => {
   show "Theological Dictionary of the New Testament": m => m + [ (TDNT)]
   show regex("\\\\.\\\\.+"): m => if m.text.len() == 2 { "." } else { m }
   show regex("[Ii]bid\\\\."): "Αυτ."
   show regex(", vol\\\\. [IVX]+/[0-9]+, "): ", "
+  show regex(", vol\\\\. [0-9]+, [0-9]"): m => {   // multivolume work: «3:386»
+    let c = m.text.match(regex("vol\\\\. ([0-9]+), ([0-9])")).captures
+    ", " + c.at(0) + ":" + c.at(1)
+  }
   it
 }
 ${sections.map((s) => `#include ${q(abs(s))}`).join("\n")}
