@@ -51,7 +51,7 @@ if (!meta.title || sections.length === 0) {
 const q = (s) => JSON.stringify(s);
 const abs = (p) => resolve(SRC, p);
 const wrapper = `
-#import ${q(resolve(SRC, "../template/grbc.typ"))}: outline-numbering, grbc-prepare
+#import ${q(resolve(SRC, "../template/grbc.typ"))}: outline-numbering, grbc-prepare, _short-note
 #set text(lang: "el")
 #set heading(numbering: outline-numbering)
 #show " & ": " and "
@@ -78,6 +78,24 @@ ${sections.map((s) => `#include ${q(abs(s))}`).join("\n")}
   #heading(level: 1)[Βιβλιογραφία]
   #bibliography(grbc-prepare(read(${q(abs("refs.yml"))}, encoding: none)), title: none, style: ${q(abs("grbc-theo1.csl"))}, full: true)
 ]
+// For each note the CSL writes as «Αυτ.» (same source as the citation before it), the short form the
+// template uses when such a note opens a page: a popover shows one note alone, so it needs the source.
+#context {
+  let refs = yaml(read(${q(abs("refs.yml"))}, encoding: none))
+  let fns = query(footnote)
+  let out = ()
+  for (i, fn) in fns.enumerate() {
+    let loc = fn.location()
+    let own = if i == 0 { query(selector(cite).before(loc)) } else {
+      query(selector(cite).after(fns.at(i - 1).location()).before(loc))
+    }
+    let cites = query(selector(cite).before(loc))
+    if own.len() == 1 and cites.len() >= 2 and cites.at(-2).key == own.first().key and str(own.first().key) in refs {
+      out.push(html.elem("span", attrs: ("data-fn": str(i + 1)), _short-note(refs.at(str(own.first().key)), own.first().supplement)))
+    }
+  }
+  html.elem("div", attrs: (id: "standalone-notes"), out.join())
+}
 `;
 
 const tmp = mkdtempSync(join(tmpdir(), "theology-"));
@@ -96,6 +114,13 @@ try {
 
 // ---------- Post-process Typst's HTML ----------
 let body = html.match(/<body>([\s\S]*)<\/body>/)[1];
+
+// Standalone forms of the «Αυτ.» notes, from the wrapper's last block (taken out before <div>s become quotes)
+const standalone = new Map();
+body = body.replace(/<div id="standalone-notes">([\s\S]*?)<\/div>/, (_, inner) => {
+  for (const m of inner.matchAll(/<span data-fn="(\d+)">([\s\S]*?)<\/span>/g)) standalone.set(m[1], m[2].trim());
+  return "";
+});
 
 // Inline styles Typst adds; the stylesheet handles these
 body = body
@@ -134,6 +159,19 @@ notes = remap(notes).replace(/<sup role="doc-backlink"><a href="#(fnref-\d+)">(\
   // one flex item for the note text next to its number
   .replace(/(role="doc-backlink"[^>]*>\d+<\/a>)([\s\S]*?)<\/li>/g, '$1<div class="note">$2</div></li>');
 bib = remap(bib);
+
+// A note that is just «Αυτ., 212.» carries its standalone form, which the popover and sheet show
+let standaloneCount = 0;
+notes = notes.replace(/<li id="fn-(\d+)">([\s\S]*?)<\/li>/g, (li, n, inner) => {
+  const text = inner.replace(/<a class="backlink"[\s\S]*?<\/a>/, "").replace(/<[^>]+>/g, "").trim();
+  const ibid = /^Αυτ\.(,\s[^.]+)?\.?$/.test(text);
+  const full = standalone.get(n);
+  if (ibid && !full) console.warn(`note ${n}: «Αυτ.» without a standalone form`);
+  if (!ibid && full) console.warn(`note ${n}: has a standalone form but is not just «Αυτ.»; left as is`);
+  if (!ibid || !full) return li;
+  standaloneCount++;
+  return `<li id="fn-${n}">${inner}<template class="standalone">${full}</template></li>`;
+});
 
 // Heading ids, numbering spans and the table of contents
 const toc = [];
@@ -298,6 +336,6 @@ ${body}
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(join(OUT_DIR, "index.html"), page);
 console.log(
-  `grbc/theology/index.html: ${sections.length} sections, ${noteCount} notes, ${bibN} references, ${divs} block quotes, ~${words} words` +
+  `grbc/theology/index.html: ${sections.length} sections, ${noteCount} notes (${standaloneCount} «Αυτ.» resolved for popovers), ${bibN} references, ${divs} block quotes, ~${words} words` +
     (pdfLink ? `; copied ${PDF_NAME}` : ""),
 );

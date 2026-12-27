@@ -136,7 +136,10 @@
     return li && (li.querySelector(".note") || li);
   }
   function fillNote(target, a) {
-    var clone = noteFor(a).cloneNode(true);
+    // A note that only says «Αυτ.» carries the source in a <template>: shown alone, it needs it
+    var li = document.getElementById(a.getAttribute("href").slice(1));
+    var full = li && li.querySelector("template.standalone");
+    var clone = full ? full.content.cloneNode(true) : noteFor(a).cloneNode(true);
     target.innerHTML = "";
     while (clone.firstChild) target.appendChild(clone.firstChild);
   }
